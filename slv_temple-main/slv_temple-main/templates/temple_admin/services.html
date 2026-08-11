@@ -1,0 +1,107 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Temple Services — Temple Admin Portal{% endblock %}
+{% block page_title %}Temple Services{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader ta-flex--between" style="justify-content:space-between;">
+    <h1 class="ta-mb-0">Temple Services</h1>
+    <a href="{% url 'base:temple_admin_service_detail' %}" class="ta-btn ta-btn--primary ta-btn--sm">+ Add Service</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-seg" data-ta-filter-group>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="all" checked><span>All</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="pooja"><span>Pooja</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="homa"><span>Homa</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="abhisheka"><span>Abhisheka</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="festival"><span>Festival</span></label>
+</div>
+
+<div class="ta-cards-grid" data-ta-filter-target>
+
+  <div class="ta-card ta-service-card" data-cat="pooja">
+    <div class="ta-service-card-img"><img src="{% static 'images/1.png' %}" alt="Daily Pooja"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">🪔 Daily Pooja</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--pooja">Pooja</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+
+  <div class="ta-card ta-service-card" data-cat="pooja">
+    <div class="ta-service-card-img"><img src="{% static 'images/2.png' %}" alt="Satyanarayana Pooja"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">🪔 Special Pooja</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--pooja">Pooja</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+
+  <div class="ta-card ta-service-card" data-cat="abhisheka">
+    <div class="ta-service-card-img"><img src="{% static 'images/12.png' %}" alt="Rudrabhisheka"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">💧 Rudrabhisheka</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--abhisheka">Abhisheka</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+
+  <div class="ta-card ta-service-card" data-cat="homa">
+    <div class="ta-service-card-img"><img src="{% static 'images/3.png' %}" alt="Ganapathi Homa"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">🔥 Ganapathi Homa</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--homa">Homa</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+
+  <div class="ta-card ta-service-card" data-cat="homa">
+    <div class="ta-service-card-img"><img src="{% static 'images/5.png' %}" alt="Navagraha Homa"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">🔥 Navagraha Homa</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--homa">Homa</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+
+  <div class="ta-card ta-service-card" data-cat="festival">
+    <div class="ta-service-card-img"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="Navaratri Ritual"></div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">🎉 Festival Ritual</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--festival">Festival</span>
+        <span class="ta-badge ta-badge--pending">Inactive</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="ta-toggle"><input type="checkbox"><span class="ta-toggle-track"></span></label>
+  </div>
+
+</div>
+
+{% endblock %}

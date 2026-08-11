@@ -1,0 +1,75 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Earnings — Priest Portal{% endblock %}
+{% block page_title %}Earnings{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Payments &amp; Earnings</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-earnings-hero">
+  <div class="pr-earnings-hero-label">Total Earnings</div>
+  <div class="pr-earnings-hero-value">₹2,84,600</div>
+  <div class="pr-earnings-hero-row">
+    <div><strong>₹18,400</strong><span>This Month</span></div>
+    <div><strong>₹3,600</strong><span>Pending</span></div>
+    <div><strong>142</strong><span>Completed Payments</span></div>
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-section-head"><h3>Payment History</h3></div>
+  <div class="pr-card pr-card-pad">
+
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg></span>
+      <div class="pr-payment-row-body"><strong>Satyanarayana Pooja</strong><span>Ramesh Iyer · 14 Aug 2026</span></div>
+      <div class="pr-payment-row-amount"><strong>₹1,100</strong><span class="pr-badge pr-badge--upcoming">Pending</span></div>
+    </div>
+
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/></svg></span>
+      <div class="pr-payment-row-body"><strong>Rudrabhisheka</strong><span>Anitha Rao · 7 Aug 2026</span></div>
+      <div class="pr-payment-row-amount"><strong>₹1,800</strong><span class="pr-badge pr-badge--completed">Completed</span></div>
+    </div>
+
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/></svg></span>
+      <div class="pr-payment-row-body"><strong>Ayushya Homa</strong><span>Kavya Shastri · 3 Aug 2026</span></div>
+      <div class="pr-payment-row-amount"><strong>₹2,200</strong><span class="pr-badge pr-badge--cancelled">Refunded</span></div>
+    </div>
+
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 8.5 3 5 6.5 5 9 5 11 7 12 8.5 13 7 15 5 17.5 5 21 5 23 8.5 21.5 12.5 19 16.65 12 21 12 21z"/></svg></span>
+      <div class="pr-payment-row-body"><strong>Griha Pravesha</strong><span>Vinay Bhat · 28 Jul 2026</span></div>
+      <div class="pr-payment-row-amount"><strong>₹1,800</strong><span class="pr-badge pr-badge--completed">Completed</span></div>
+    </div>
+
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg></span>
+      <div class="pr-payment-row-body"><strong>Satyanarayana Pooja</strong><span>Meera Bhat · 21 Jul 2026</span></div>
+      <div class="pr-payment-row-amount"><strong>₹1,100</strong><span class="pr-badge pr-badge--completed">Completed</span></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-card pr-card-pad">
+    <h3>Payout Method</h3>
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Bank Account</span>
+      <span class="pr-list-row-value">HDFC •••• 4821</span>
+    </div>
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Payout Cycle</span>
+      <span class="pr-list-row-value">Weekly, every Monday</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,184 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}My Bookings — Priest Portal{% endblock %}
+{% block page_title %}Bookings{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>My Bookings</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-seg" data-pr-filter-group>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="all" checked><span>All</span></label>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="new"><span>New Requests</span></label>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="today"><span>Today</span></label>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="upcoming"><span>Upcoming</span></label>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="completed"><span>Completed</span></label>
+  <label class="pr-seg-option"><input type="radio" name="filter" data-pr-filter="cancelled"><span>Cancelled</span></label>
+</div>
+
+<div data-pr-filter-target style="display:flex; flex-direction:column; gap:14px;">
+
+  <div class="pr-request-card" data-cat="new today">
+    <div class="pr-request-header">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>New Booking Request</span>
+    </div>
+    <div class="pr-request-media"><img src="{% static 'images/11.png' %}" alt="Griha Pravesha"></div>
+    <div class="pr-request-body">
+      <div class="pr-request-title-row">
+        <h4>Griha Pravesha</h4>
+        <span class="pr-cat-tag pr-cat-tag--samskara">Samskara</span>
+      </div>
+      <div class="pr-request-meta">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Today, 7:15 PM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Home Service · HSR Layout</span>
+      </div>
+      <div class="pr-request-row"><span class="pr-request-row-label">Devotee</span><span class="pr-request-row-value">Suresh Kumar</span></div>
+      <div class="pr-request-row"><span class="pr-request-row-label">Pooja Items</span><span class="pr-request-row-value">Priest will provide</span></div>
+      <div class="pr-request-price">₹1,800</div>
+      <div class="pr-request-actions">
+        <a href="{% url 'base:priest_booking_detail' %}" class="pr-btn pr-btn--success">Accept Request</a>
+        <button type="button" class="pr-btn pr-btn--outline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="today">
+    <div class="pr-booking-card-img">
+      <img src="{% static 'images/1.png' %}" alt="Satyanarayana Pooja">
+      <span class="pr-booking-card-time">10:00 AM</span>
+    </div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Satyanarayana Pooja</h4>
+        <span class="pr-badge pr-badge--confirmed">Confirmed</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--pooja" style="margin-top:6px;">Pooja</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Ramesh Iyer</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Today, 10:00 AM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Priest will provide items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹1,100</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="today">
+    <div class="pr-booking-card-img">
+      <img src="{% static 'images/3.png' %}" alt="Ganapathi Homa">
+      <span class="pr-booking-card-time">5:30 PM</span>
+    </div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Ganapathi Homa</h4>
+        <span class="pr-badge pr-badge--confirmed">Confirmed</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--homa" style="margin-top:6px;">Homa</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Lakshmi Devi</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Today, 5:30 PM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Devotee will arrange items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹2,500</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="upcoming">
+    <div class="pr-booking-card-img"><img src="{% static 'images/5.png' %}" alt="Navagraha Homa"></div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Navagraha Homa</h4>
+        <span class="pr-badge pr-badge--upcoming">Upcoming</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--homa" style="margin-top:6px;">Homa</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Venkatesh Gowda</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 11 Aug 2026, 6:30 AM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Priest will provide items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹3,200</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="upcoming">
+    <div class="pr-booking-card-img"><img src="{% static 'images/9.png' %}" alt="Upanayanam"></div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Upanayanam</h4>
+        <span class="pr-badge pr-badge--upcoming">Upcoming</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--samskara" style="margin-top:6px;">Samskara</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Deepa Nair</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 16 Aug 2026, 8:00 AM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Devotee will arrange items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹4,500</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="completed">
+    <div class="pr-booking-card-img"><img src="{% static 'images/12.png' %}" alt="Rudrabhisheka"></div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Rudrabhisheka</h4>
+        <span class="pr-badge pr-badge--completed">Completed</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--pooja" style="margin-top:6px;">Pooja</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Anitha Rao</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 7 Aug 2026, 6:40 PM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Priest provided items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹1,800</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card" data-cat="cancelled">
+    <div class="pr-booking-card-img"><img src="{% static 'images/7.png' %}" alt="Ayushya Homa"></div>
+    <div class="pr-booking-card-body">
+      <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+        <h4 class="pr-mb-0">Ayushya Homa</h4>
+        <span class="pr-badge pr-badge--cancelled">Cancelled</span>
+      </div>
+      <span class="pr-cat-tag pr-cat-tag--homa" style="margin-top:6px;">Homa</span>
+      <div class="pr-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Kavya Shastri</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 3 Aug 2026, 7:00 AM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Devotee arranged items</span>
+      </div>
+      <div class="pr-booking-card-foot">
+        <span class="pr-booking-card-price">₹2,200</span>
+        <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="pr-empty" data-pr-empty-state style="display:none;">
+    <div class="pr-empty-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+    <strong>No bookings in this category</strong>
+    <span>Try a different filter above.</span>
+  </div>
+
+</div>
+
+{% endblock %}

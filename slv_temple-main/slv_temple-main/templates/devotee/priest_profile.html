@@ -1,0 +1,130 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+Priest Profile — SLV Consultancy
+{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_priests' %}" class="dv-subheader-back">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </a>
+      <h1>{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-hero-grid">
+
+      <div class="dv-reveal">
+
+        <div style="width:100%; aspect-ratio:4/3; background:var(--beige); border-radius:var(--r-lg); box-shadow:var(--shadow-md); overflow:hidden; display:flex; align-items:center; justify-content:center;">
+        {% if priest.profile_photo %}
+          <img
+            src="{{ priest.profile_photo.url }}"
+            alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}"
+            style="width:100%; height:100%; object-fit:contain; object-position:center;"
+          >
+        {% else %}
+          <img
+            src="{% static 'images/book_priest.png' %}"
+            alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}"
+            style="width:100%; height:100%; object-fit:contain; object-position:center;"
+          >
+        {% endif %}
+        </div>
+
+        <div style="margin-top:36px;">
+
+          <h3>About {{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</h3>
+
+          <p>
+            An experienced, verified priest performing home and temple rituals
+            with complete Agama-compliant procedure. Punctual, courteous,
+            and fluent in the languages listed on this profile.
+          </p>
+
+          <h3 style="margin-top:28px;">Specializes in</h3>
+
+          <div class="dv-grid dv-grid--2" style="gap:12px;">
+
+            {% for specialization in priest.specializations.splitlines %}
+              {% if specialization %}
+                <div class="dv-flex dv-gap-sm">
+                  <span class="dv-icon-badge" style="width:34px;height:34px;">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>{{ specialization }}</span>
+                </div>
+              {% endif %}
+            {% empty %}
+              <div class="dv-flex dv-gap-sm">
+                <span class="dv-icon-badge" style="width:34px;height:34px;">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Priest Services</span>
+              </div>
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="dv-reveal">
+
+        <div class="dv-wizard-card" style="position:sticky; top:calc(var(--nav-height) + 20px);">
+
+          <div class="dv-flex dv-flex--between" style="margin-bottom:6px;">
+
+            <span class="dv-badge dv-badge--completed">Verified Priest</span>
+
+            <div class="dv-testimonial-stars" style="margin:0;">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+              <span style="font-size:0.82rem; color:var(--text-muted); margin-left:4px;">Verified</span>
+            </div>
+
+          </div>
+
+          <h2 style="margin-bottom:4px;">
+            {{ priest.profile.user.get_full_name|default:priest.profile.user.username }}
+          </h2>
+
+          <p class="dv-text-muted" style="font-size:0.9rem;">
+            {{ priest.languages }}
+          </p>
+
+          <p class="dv-text-muted" style="font-size:0.9rem; margin-top:8px;">
+            <strong>Service Locations:</strong> {{ priest.service_locations }}
+          </p>
+
+          <a href="{% url 'base:devotee_book_pooja' %}?flow=priest&priest={{ priest.pk }}"
+             class="dv-btn dv-btn--primary dv-btn--block" style="margin-top:18px;">
+            Book This Priest
+          </a>
+
+          {% if priest.profile.phone_number %}
+            <a href="tel:{{ priest.profile.phone_number }}"
+               class="dv-btn dv-btn--outline dv-btn--block" style="margin-top:12px;">
+              Call to Ask a Question
+            </a>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

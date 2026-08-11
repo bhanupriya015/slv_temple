@@ -1,0 +1,208 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Homas & Yagnas{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span
+  class="breadcrumb-sep">/</span><span class="breadcrumb-item">Services</span><span class="breadcrumb-sep">/</span><span
+  class="breadcrumb-item">Homas & Yagnas</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Homas & Yagnas</h1>
+    <p class="page-subtitle">Manage large-scale fire rituals, homam packages, and venue requirements.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-primary" onclick="openDrawer('homaDrawer')">
+      <svg viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Add Homa
+    </button>
+  </div>
+</div>
+
+<div class="service-grid animate-in">
+
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" class="service-card-img" alt="Chandi Homam" loading="lazy">
+      <div class="service-card-index">01</div>
+      <div class="service-card-icon-badge">
+        🔥
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Chandi Homam</h3>
+        <div class="service-card-price">&#8377;15,000</div>
+      </div>
+      <p class="service-card-desc">Elaborate fire ritual performed for victory, success, and removal of obstacles
+        through divine invocation.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('homaDrawer')">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/homas-yagas.jpg' %}" class="service-card-img" alt="Sudarshana Homam" loading="lazy">
+      <div class="service-card-index">02</div>
+      <div class="service-card-icon-badge">
+        🌺
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Sudarshana Homam</h3>
+        <div class="service-card-price">&#8377;18,000</div>
+      </div>
+      <p class="service-card-desc">Powerful Vaishnava fire ritual invoking Lord Vishnu's Sudarshana Chakra for
+        protection and blessings.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('homaDrawer')">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/temple-ceremony.jpg' %}" class="service-card-img" alt="Maha Rudrabhishekam" loading="lazy">
+      <div class="service-card-index">03</div>
+      <div class="service-card-icon-badge">
+        🪔
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Maha Rudrabhishekam</h3>
+        <div class="service-card-price">&#8377;21,000</div>
+      </div>
+      <p class="service-card-desc">Grand Shaivite ritual with sacred fire and holy water abhisheka to Lord Shiva for
+        peace and prosperity.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('homaDrawer')">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('homaDrawer')"></div>
+<div class="drawer" id="homaDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Manage Homa & Yagna</h2>
+      <p class="drawer-subtitle">Configure homa details, venue, and pricing.</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('homaDrawer')">
+      <svg viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <form class="premium-form">
+
+      <div class="form-group">
+        <label class="form-label">Service Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Chandi Homam">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input type="number" class="form-input" placeholder="e.g. 15000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration</label>
+        <select class="form-input">
+          <option>1 Day</option>
+          <option>2 Days</option>
+          <option>3 Days</option>
+          <option>Full Week</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input form-textarea" rows="4" placeholder="Detailed description..."></textarea>
+      </div>
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-outline" onclick="closeDrawer('homaDrawer')">Cancel</button>
+    <button class="btn btn-primary">Save Changes</button>
+  </div>
+</div>
+
+
+<script>
+  function openDrawer(id) {
+    document.getElementById(id).classList.add('active');
+    document.getElementById('drawerOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(id) {
+    document.getElementById(id).classList.remove('active');
+    document.getElementById('drawerOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+</script>
+
+{% endblock %}

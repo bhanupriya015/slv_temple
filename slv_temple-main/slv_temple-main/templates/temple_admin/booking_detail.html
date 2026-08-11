@@ -1,0 +1,83 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Booking #SLV30217 — Temple Admin Portal{% endblock %}
+{% block page_title %}Booking Details{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_bookings' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div>
+      <h1>Special Pooja Enquiry</h1>
+      <p>#SLV30217</p>
+    </div>
+    <span class="ta-badge ta-badge--confirmed" style="margin-left:auto;">Confirmed</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-detail-grid">
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <!-- Service -->
+    <div class="ta-card">
+      <div class="ta-detail-media"><img src="{% static 'images/1.png' %}" alt="Special Pooja"></div>
+      <div class="ta-card-pad" style="padding-top:16px;">
+        <span class="ta-cat-tag ta-cat-tag--pooja">Pooja</span>
+        <h3 style="margin-top:8px;">Special Pooja</h3>
+        <p class="ta-text-muted ta-mb-0" style="font-size:0.9rem;">A dedicated pooja performed on request, offered as part of the temple's regular services.</p>
+      </div>
+    </div>
+
+    <!-- Devotee -->
+    <div class="ta-card ta-card-pad">
+      <h3>Devotee</h3>
+      <div class="ta-person-row" style="margin-top:14px;">
+        <span class="ta-person-avatar">L</span>
+        <div style="flex:1;">
+          <strong>Lakshmi Devi</strong>
+          <span>Booked on 5 Aug 2026</span>
+        </div>
+        <a href="tel:+919845098765" class="ta-btn ta-btn--outline ta-btn--sm">Call</a>
+      </div>
+    </div>
+
+    <!-- Priest -->
+    <div class="ta-card ta-card-pad">
+      <h3>Assigned Priest</h3>
+      <div class="ta-person-row" style="margin-top:14px;">
+        <img class="ta-priest-row-avatar" src="{% static 'images/author-1.jpg' %}" alt="Panditji Sharma" style="width:52px;height:52px;">
+        <div style="flex:1;">
+          <strong>Panditji Ramesh Sharma</strong>
+          <span>Verified Priest · Kannada, Sanskrit</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Booking summary -->
+  <div>
+    <div class="ta-card ta-card-pad" style="position:sticky; top:calc(var(--ta-topbar-h) + 16px);">
+      <h3>Booking Summary</h3>
+      <div class="ta-info-row"><span>Booking ID</span><span>#SLV30217</span></div>
+      <div class="ta-info-row"><span>Service</span><span>Special Pooja</span></div>
+      <div class="ta-info-row"><span>Location</span><span>Temple</span></div>
+      <div class="ta-info-row"><span>Date &amp; Time</span><span>14 Aug 2026, 7:00 AM</span></div>
+      <div class="ta-info-row"><span>Duration</span><span>1 Hour</span></div>
+      <div class="ta-info-row"><span>Payment</span><span>UPI — Paid</span></div>
+      <div class="ta-info-row"><span>Status</span><span>Confirmed</span></div>
+
+      <div class="ta-btn-row" style="margin-top:20px; flex-direction:column; align-items:stretch;">
+        <a href="tel:+919845098765" class="ta-btn ta-btn--outline ta-btn--block">Contact Devotee</a>
+        <button type="button" class="ta-btn ta-btn--danger ta-btn--block">Cancel Booking</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

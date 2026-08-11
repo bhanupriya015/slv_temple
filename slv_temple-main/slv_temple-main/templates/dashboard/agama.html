@@ -1,0 +1,169 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Agama Courses{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Services</span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Agama Courses</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Agama Courses</h1>
+    <p class="page-subtitle">Manage Agama Shastra courses, training programs, and certifications.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-primary" onclick="openDrawer('agamaDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Course
+    </button>
+  </div>
+</div>
+
+<div class="service-grid animate-in">
+
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/gallery-agama-study.jpg' %}" class="service-card-img" alt="Agama Shastra Foundation" loading="lazy">
+      <div class="service-card-index">01</div>
+      <div class="service-card-icon-badge">
+        📖
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Agama Shastra Foundation</h3>
+        <div class="service-card-price">&#8377;5,000</div>
+      </div>
+      <p class="service-card-desc">Comprehensive introduction to Agama Shastra, temple rituals, and the science of idol worship.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('agamaDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/agama-guidance.jpg' %}" class="service-card-img" alt="Temple Architecture" loading="lazy">
+      <div class="service-card-index">02</div>
+      <div class="service-card-icon-badge">
+        🛕
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Temple Architecture (Vastu)</h3>
+        <div class="service-card-price">&#8377;8,500</div>
+      </div>
+      <p class="service-card-desc">In-depth course on Vastu Shastra principles applied to temple design, consecration, and maintenance.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('agamaDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/priest-training-group.jpeg' %}" class="service-card-img" alt="Puja Vidhi Certification" loading="lazy">
+      <div class="service-card-index">03</div>
+      <div class="service-card-icon-badge">
+        🪬
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Puja Vidhi Certification</h3>
+        <div class="service-card-price">&#8377;3,500</div>
+      </div>
+      <p class="service-card-desc">Practical training in the correct performance of daily and festival puja rituals with full certification.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('agamaDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('agamaDrawer')"></div>
+<div class="drawer" id="agamaDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Manage Agama Course</h2>
+      <p class="drawer-subtitle">Configure course details, duration, and pricing.</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('agamaDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <form class="premium-form">
+
+      <div class="form-group">
+        <label class="form-label">Course Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Agama Shastra Foundation">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fee (₹)</label>
+        <input type="number" class="form-input" placeholder="e.g. 5000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration</label>
+        <select class="form-input"><option>1 Week</option><option>2 Weeks</option><option>1 Month</option><option>3 Months</option><option>6 Months</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Format</label>
+        <select class="form-input"><option>Online</option><option>In-Person</option><option>Hybrid</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input form-textarea" rows="4" placeholder="Detailed course description..."></textarea>
+      </div>
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-outline" onclick="closeDrawer('agamaDrawer')">Cancel</button>
+    <button class="btn btn-primary">Save Changes</button>
+  </div>
+</div>
+
+
+<script>
+function openDrawer(id) {
+  document.getElementById(id).classList.add('active');
+  document.getElementById('drawerOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(id) {
+  document.getElementById(id).classList.remove('active');
+  document.getElementById('drawerOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+
+{% endblock %}

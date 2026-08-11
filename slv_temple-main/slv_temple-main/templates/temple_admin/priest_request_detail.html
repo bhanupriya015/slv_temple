@@ -1,0 +1,104 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Navaratri Special Pooja — Priest Request{% endblock %}
+{% block page_title %}Priest Request{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div><h1>Navaratri Special Pooja</h1><p>Requirement #PR-1042</p></div>
+    <span class="ta-badge ta-badge--pending" style="margin-left:auto;">Pending</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-detail-grid">
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <!-- Requirement summary -->
+    <div class="ta-card ta-card-pad">
+      <span class="ta-cat-tag ta-cat-tag--festival">Festival</span>
+      <h3 style="margin-top:8px;">Requirement Details</h3>
+      <div class="ta-info-row"><span>Number of Priests</span><span>3</span></div>
+      <div class="ta-info-row"><span>Required Date</span><span>12 September 2026</span></div>
+      <div class="ta-info-row"><span>Time</span><span>6:00 AM</span></div>
+      <div class="ta-info-row"><span>Language</span><span>Kannada</span></div>
+      <div class="ta-info-row"><span>Experience Preferred</span><span>5+ years</span></div>
+      <div class="ta-info-row"><span>Location</span><span>Temple</span></div>
+      <div class="ta-info-row"><span>Additional Requirement</span><span>Agama-qualified priests preferred</span></div>
+    </div>
+
+    <!-- Suggested / responding priests -->
+    <div class="ta-card ta-card-pad">
+      <h3>Available Priests</h3>
+      <div style="margin-top:6px;">
+
+        <div class="ta-priest-row">
+          <img class="ta-priest-row-avatar" src="{% static 'images/author-1.jpg' %}" alt="Panditji Sharma">
+          <div class="ta-priest-row-body">
+            <strong>Panditji Ramesh Sharma</strong>
+            <span>18 yrs experience · Kannada, Sanskrit · 4.9★</span>
+          </div>
+          <a href="#" class="ta-btn ta-btn--success ta-btn--sm">Accept</a>
+        </div>
+
+        <div class="ta-priest-row">
+          <img class="ta-priest-row-avatar" src="{% static 'images/author-3.jpg' %}" alt="Panditji Rao">
+          <div class="ta-priest-row-body">
+            <strong>Panditji Venkatesh Rao</strong>
+            <span>12 yrs experience · Kannada, Telugu · 4.8★</span>
+          </div>
+          <a href="#" class="ta-btn ta-btn--success ta-btn--sm">Accept</a>
+        </div>
+
+        <div class="ta-priest-row">
+          <img class="ta-priest-row-avatar" src="{% static 'images/author-4.jpg' %}" alt="Panditji Bhat">
+          <div class="ta-priest-row-body">
+            <strong>Panditji Srinivasa Bhat</strong>
+            <span>9 yrs experience · Kannada, Sanskrit · 4.7★</span>
+          </div>
+          <a href="#" class="ta-btn ta-btn--success ta-btn--sm">Accept</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Status + actions -->
+  <div>
+    <div class="ta-card ta-card-pad" style="position:sticky; top:calc(var(--ta-topbar-h) + 16px);">
+      <h3>Request Status</h3>
+      <div class="ta-timeline" style="margin-top:14px;">
+        <div class="ta-timeline-item is-complete">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="ta-timeline-content"><strong>Requirement Created</strong><span>8 Aug 2026, 10:20 AM</span></div>
+        </div>
+        <div class="ta-timeline-item is-current">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+          <div class="ta-timeline-content"><strong>Priests Notified</strong><span>3 priests responded</span></div>
+        </div>
+        <div class="ta-timeline-item">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="ta-timeline-content"><strong>Confirmed</strong><span>Pending</span></div>
+        </div>
+        <div class="ta-timeline-item">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20"/><path d="M2 12h20"/></svg></span>
+          <div class="ta-timeline-content"><strong>Completed</strong><span>Pending</span></div>
+        </div>
+      </div>
+
+      <div class="ta-btn-row" style="margin-top:20px; flex-direction:column; align-items:stretch;">
+        <button type="button" class="ta-btn ta-btn--primary ta-btn--block">Confirm Priests</button>
+        <button type="button" class="ta-btn ta-btn--danger ta-btn--block">Cancel Requirement</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

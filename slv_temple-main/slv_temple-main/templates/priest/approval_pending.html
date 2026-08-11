@@ -1,0 +1,398 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% if priest_profile.status == "hold" %}
+            Account On Hold
+        {% else %}
+            Profile Under Review
+        {% endif %}
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f5ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #292929;
+        }
+
+        .approval-wrapper {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .approval-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 45px 40px;
+            text-align: center;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+            border: 1px solid #ece8dd;
+        }
+
+        .approval-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #fff3d8;
+            color: #d48700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .approval-card h1 {
+            font-size: 28px;
+            margin-bottom: 14px;
+            color: #252525;
+        }
+
+        .approval-card .subtitle {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .status-box {
+            background: #fffaf0;
+            border: 1px solid #f0dfb9;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .status-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .status {
+            color: #c77700;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .info-list {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 24px;
+            flex-shrink: 0;
+            color: #d48700;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 11px;
+            background: #d48700;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #b96f00;
+            transform: translateY(-1px);
+        }
+
+        .logout-form {
+            margin-top: 12px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #555;
+            padding: 13px 20px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 14px;
+            }
+
+            .approval-card {
+                padding: 32px 20px;
+                border-radius: 18px;
+            }
+
+            .approval-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 34px;
+                margin-bottom: 20px;
+            }
+
+            .approval-card h1 {
+                font-size: 23px;
+            }
+
+            .approval-card .subtitle {
+                font-size: 14px;
+            }
+
+            .status-box {
+                padding: 17px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="approval-wrapper">
+
+    <div class="approval-card">
+
+        {% if priest_profile.status == "hold" %}
+
+            <div class="approval-icon">
+                ⏸
+            </div>
+
+            <h1>
+                Account On Hold
+            </h1>
+
+            <p class="subtitle">
+                Your priest account has currently been
+                placed on hold by the administrator.
+                You cannot access the priest dashboard
+                or accept bookings while your account
+                is on hold.
+            </p>
+
+            <div class="status-box">
+
+                <span class="status-label">
+                    Current Status
+                </span>
+
+                <span class="status">
+                    Account On Hold
+                </span>
+
+            </div>
+
+            <div class="info-list">
+
+                <div class="info-item">
+                    <span class="info-icon">!</span>
+
+                    <span>
+                        Your priest profile is currently
+                        unavailable for bookings.
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">!</span>
+
+                    <span>
+                        You cannot access the priest
+                        dashboard while your account is
+                        on hold.
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+
+                    <span>
+                        Please contact the administrator
+                        if you need more information.
+                    </span>
+                </div>
+
+            </div>
+
+        {% elif priest_profile.status == "rejected" %}
+
+            <div class="approval-icon">
+                !
+            </div>
+
+            <h1>
+                Profile Rejected
+            </h1>
+
+            <p class="subtitle">
+                Your priest profile has not been approved
+                by the administrator.
+            </p>
+
+            <div class="status-box">
+
+                <span class="status-label">
+                    Current Status
+                </span>
+
+                <span class="status">
+                    Rejected
+                </span>
+
+            </div>
+
+            {% if priest_profile.rejection_reason %}
+
+                <div class="info-list">
+
+                    <div class="info-item">
+
+                        <span class="info-icon">
+                            !
+                        </span>
+
+                        <span>
+                            {{ priest_profile.rejection_reason }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="approval-icon">
+                ⏳
+            </div>
+
+            <h1>
+                Profile Under Review
+            </h1>
+
+            <p class="subtitle">
+                Thank you for completing your priest profile.
+                Your information has been successfully submitted
+                and is now waiting for admin approval.
+            </p>
+
+            <div class="status-box">
+
+                <span class="status-label">
+                    Current Status
+                </span>
+
+                <span class="status">
+                    Pending Approval
+                </span>
+
+            </div>
+
+            <div class="info-list">
+
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+
+                    <span>
+                        Your priest profile has been
+                        submitted successfully.
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+
+                    <span>
+                        Admin will review your photo,
+                        specializations, locations and
+                        other details.
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+
+                    <span>
+                        You cannot accept bookings until
+                        your profile is approved.
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">✓</span>
+
+                    <span>
+                        After approval, you can access
+                        the priest dashboard and bookings.
+                    </span>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <a
+            href="{% url 'base:login' %}"
+            class="login-btn"
+        >
+            Go to Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

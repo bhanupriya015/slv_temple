@@ -1,0 +1,50 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}My Profile — Temple Admin Portal{% endblock %}
+{% block page_title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="ta-card">
+  <div class="ta-profile-header">
+    <div class="ta-profile-avatar-wrap">
+      <img class="ta-profile-avatar" src="{% static 'images/author-2.jpg' %}" alt="Ravi Shankar Rao">
+      <span class="ta-profile-avatar-edit"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></span>
+    </div>
+    <h2 class="ta-mb-0">Ravi Shankar Rao</h2>
+    <span class="ta-verified" style="margin-top:6px;"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Temple Admin</span>
+
+    <div class="ta-profile-stats">
+      <div class="ta-profile-stat"><strong>1</strong><span>Temple Managed</span></div>
+      <div class="ta-profile-stat"><strong>38</strong><span>Priest Requests</span></div>
+      <div class="ta-profile-stat"><strong>4 yrs</strong><span>On Platform</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ta-section" style="margin-top:20px;">
+  <div class="ta-card ta-card-pad">
+    <h3>Contact Details</h3>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Mobile Number</span><span class="ta-list-row-value">+91 98450 67890</span></div>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>Email Address</span><span class="ta-list-row-value">ravi.rao@svtemple.org</span></div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <div class="ta-list-row">
+      <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M12 2 3 8v2h18V8z"/><path d="M5 10v10M9 10v10M15 10v10M19 10v10"/><path d="M3 20h18"/></svg>Temple Profile</span>
+      <a href="{% url 'base:temple_admin_temple_profile' %}" class="ta-flex ta-gap-sm" style="color:var(--gold); font-weight:600; font-size:0.86rem;">View<svg class="ta-list-row-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="ta-list-row">
+      <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Documents</span>
+      <a href="{% url 'base:temple_admin_documents' %}" class="ta-flex ta-gap-sm" style="color:var(--gold); font-weight:600; font-size:0.86rem;">View<svg class="ta-list-row-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<div class="ta-btn-row">
+  <a href="{% url 'base:temple_admin_settings' %}" class="ta-btn ta-btn--primary">Edit Profile</a>
+</div>
+
+{% endblock %}

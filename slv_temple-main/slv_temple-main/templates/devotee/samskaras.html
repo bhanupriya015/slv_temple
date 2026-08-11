@@ -1,0 +1,92 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Samskaras — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Samskaras</h1>
+        <p>Traditional life-cycle ceremonies, done right</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-grid dv-grid--3">
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Gruhapravesha&price=%E2%82%B91%2C800&duration=2+Hours" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/samskaras.png' %}" alt="Gruhapravesha"></div>
+        <div class="dv-service-card-body">
+          <h4>Gruhapravesha</h4>
+          <p>Housewarming ceremony for a new home.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹1,800<span> · 2 Hours</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Namakarana&price=%E2%82%B91%2C500&duration=1+Hour" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-home-altar.jpg' %}" alt="Namakarana"></div>
+        <div class="dv-service-card-body">
+          <h4>Namakarana</h4>
+          <p>Naming ceremony for a newborn.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹1,500<span> · 1 Hour</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Annaprashana&price=%E2%82%B91%2C200&duration=1+Hour" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-traditional-thali.jpg' %}" alt="Annaprashana"></div>
+        <div class="dv-service-card-body">
+          <h4>Annaprashana</h4>
+          <p>First solid-food ceremony for an infant.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹1,200<span> · 1 Hour</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Upanayana&price=%E2%82%B93%2C500&duration=Half+Day" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/priest-training-group.jpeg' %}" alt="Upanayana"></div>
+        <div class="dv-service-card-body">
+          <h4>Upanayana</h4>
+          <p>Sacred thread ceremony marking formal learning.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹3,500<span> · Half Day</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Vivaha&price=Custom+quote&duration=Full+Day" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="Vivaha"></div>
+        <div class="dv-service-card-body">
+          <h4>Vivaha</h4>
+          <p>Traditional Vedic wedding ceremony.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom<span> · Full Day</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Aksharabhyasa&price=%E2%82%B91%2C000&duration=1+Hour" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-agama-study.jpg' %}" alt="Aksharabhyasa"></div>
+        <div class="dv-service-card-body">
+          <h4>Aksharabhyasa</h4>
+          <p>Ceremony marking a child's first letters.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹1,000<span> · 1 Hour</span></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=samskara&service=Shraddha&price=%E2%82%B91%2C600&duration=2+Hours" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-evening-aarti.jpg' %}" alt="Shraddha"></div>
+        <div class="dv-service-card-body">
+          <h4>Shraddha</h4>
+          <p>Ancestral rites performed with proper vidhi.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹1,600<span> · 2 Hours</span></span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

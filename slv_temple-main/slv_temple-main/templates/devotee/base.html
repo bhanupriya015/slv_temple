@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{% block title %}SLV Consultancy{% endblock %}</title>
+  <meta name="description"
+    content="{% block meta_description %}Book verified priests, home poojas, homas, temple consultancy and Agama training with SLV Temple Consultancy.{% endblock %}">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon_io/favicon-16x16.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+  <meta name="theme-color" content="#FFFBF4">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Devotee Module CSS (independent of superadmin.css / priest.css) -->
+  <link rel="stylesheet" href="{% static 'css/devotee.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="devotee">
+
+  {% with active=request.resolver_match.url_name %}
+
+  <!-- ═══ TOP APP BAR ═══ -->
+  <header class="dv-appbar">
+    <div class="dv-appbar-inner">
+      <button class="dv-appbar-icon-btn" data-dv-burger aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+
+      <a href="{% url 'base:devotee_home' %}" class="dv-appbar-brand">
+        <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy">
+        <span>SLV Consultancy</span>
+      </a>
+
+      <div class="dv-appbar-actions">
+        <nav class="dv-appbar-nav">
+          <a href="{% url 'base:devotee_home' %}" class="dv-appbar-nav-item {% if active == 'devotee_home' %}is-active{% endif %}">
+            <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg> Home
+          </a>
+          <a href="{% url 'base:devotee_services' %}" class="dv-appbar-nav-item {% if active == 'devotee_services' or active == 'devotee_service_details' or active == 'devotee_poojas' or active == 'devotee_homas' or active == 'devotee_samskaras' or active == 'devotee_priests' or active == 'devotee_priest_profile' or active == 'devotee_temple_consultancy' or active == 'devotee_agama_training' or active == 'devotee_priest_registration' or active == 'devotee_temple_registration' %}is-active{% endif %}">
+            <svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg> Explore
+          </a>
+          <a href="{% url 'base:devotee_booking_history' %}" class="dv-appbar-nav-item {% if active == 'devotee_booking_history' or active == 'devotee_booking_details' or active == 'devotee_book_pooja' %}is-active{% endif %}">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Bookings
+          </a>
+          <a href="{% url 'base:devotee_profile' %}" class="dv-appbar-nav-item {% if active == 'devotee_profile' or active == 'devotee_payments' %}is-active{% endif %}">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Profile
+          </a>
+        </nav>
+        <a href="{% url 'base:devotee_notifications' %}" class="dv-appbar-icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="dv-nav-dot"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ DRAWER (full menu) ═══ -->
+  <div class="dv-drawer-overlay" data-dv-drawer-overlay></div>
+  <nav class="dv-drawer" data-dv-drawer>
+    <div class="dv-drawer-header">
+      <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy">
+      <strong>SLV Consultancy</strong>
+    </div>
+
+    <div class="dv-drawer-label">Book &amp; Explore</div>
+    <a href="{% url 'base:devotee_poojas' %}" class="{% if active == 'devotee_poojas' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg> Book a Pooja</a>
+    <a href="{% url 'base:devotee_homas' %}" class="{% if active == 'devotee_homas' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/></svg> Homas &amp; Yagnas</a>
+    <a href="{% url 'base:devotee_priests' %}" class="{% if active == 'devotee_priests' or active == 'devotee_priest_profile' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Book a Priest</a>
+    <a href="{% url 'base:devotee_temple_consultancy' %}" class="{% if active == 'devotee_temple_consultancy' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg> Temple Consultancy</a>
+    <a href="{% url 'base:devotee_agama_training' %}" class="{% if active == 'devotee_agama_training' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Agama Training</a>
+    <a href="{% url 'base:devotee_samskaras' %}" class="{% if active == 'devotee_samskaras' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 8.5 3 5 6.5 5 9 5 11 7 12 8.5 13 7 15 5 17.5 5 21 5 23 8.5 21.5 12.5 19 16.65 12 21 12 21z"/></svg> Samskaras</a>
+
+    <div class="dv-drawer-label">For Temples &amp; Priests</div>
+    <a href="{% url 'base:devotee_temple_registration' %}" class="{% if active == 'devotee_temple_registration' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Temple Registration</a>
+    <a href="{% url 'base:devotee_priest_registration' %}" class="{% if active == 'devotee_priest_registration' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Priest Registration</a>
+
+    <div class="dv-drawer-label">Account</div>
+    <a href="{% url 'base:devotee_payments' %}" class="{% if active == 'devotee_payments' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> Payments</a>
+    <a href="{% url 'base:devotee_about' %}" class="{% if active == 'devotee_about' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> About Us</a>
+    <a href="{% url 'base:devotee_contact' %}" class="{% if active == 'devotee_contact' %}is-active{% endif %}"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.65 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.27a2 2 0 0 1 2.11-.45c.86.31 1.75.53 2.65.65A2 2 0 0 1 22 16.92z"/></svg> Help &amp; Support</a>
+    <a href="{% url 'base:logout' %}"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</a>
+  </nav>
+
+  <!-- ═══ APP HEADER (per-page: greeting/search on Home, back+title elsewhere) ═══ -->
+  {% block app_header %}{% endblock %}
+
+  <!-- ═══ SCREEN CONTENT ═══ -->
+  <main class="dv-app-body">
+    {% block content %}{% endblock %}
+
+    <!-- ═══ COMPACT APP FOOTER ═══ -->
+    <footer class="dv-app-footer">
+      <strong>SLV Temple Consultancy &amp; Priest Services</strong>
+      <p>Connecting Temples, Priests &amp; Devotees</p>
+      <div class="dv-app-footer-links">
+        <a href="{% url 'base:devotee_about' %}">About</a>
+        <a href="{% url 'base:devotee_contact' %}">Contact</a>
+        <a href="{% url 'base:devotee_privacy' %}">Privacy</a>
+        <a href="{% url 'base:devotee_terms' %}">Terms</a>
+      </div>
+      <div class="dv-app-footer-copy">© {% now "Y" %} SLV Temple Consultancy</div>
+    </footer>
+  </main>
+
+  <!-- ═══ BOTTOM NAVIGATION ═══ -->
+  <nav class="dv-bottom-nav">
+    <a href="{% url 'base:devotee_home' %}" class="dv-bottom-nav-item {% if active == 'devotee_home' %}is-active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg><span>Home</span>
+    </a>
+    <a href="{% url 'base:devotee_services' %}" class="dv-bottom-nav-item {% if active == 'devotee_services' or active == 'devotee_service_details' or active == 'devotee_poojas' or active == 'devotee_homas' or active == 'devotee_samskaras' or active == 'devotee_priests' or active == 'devotee_priest_profile' or active == 'devotee_temple_consultancy' or active == 'devotee_agama_training' or active == 'devotee_priest_registration' or active == 'devotee_temple_registration' %}is-active{% endif %}">
+      <svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg><span>Explore</span>
+    </a>
+    <a href="{% url 'base:devotee_booking_history' %}" class="dv-bottom-nav-item {% if active == 'devotee_booking_history' or active == 'devotee_booking_details' or active == 'devotee_book_pooja' %}is-active{% endif %}">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Bookings</span>
+    </a>
+    <a href="{% url 'base:devotee_profile' %}" class="dv-bottom-nav-item {% if active == 'devotee_profile' or active == 'devotee_payments' %}is-active{% endif %}">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span>
+    </a>
+  </nav>
+
+  {% endwith %}
+
+  <script src="{% static 'js/devotee.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

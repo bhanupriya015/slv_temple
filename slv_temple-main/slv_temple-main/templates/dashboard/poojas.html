@@ -1,0 +1,203 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Pooja Services{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span
+  class="breadcrumb-sep">/</span><span class="breadcrumb-item">Services</span><span class="breadcrumb-sep">/</span><span
+  class="breadcrumb-item">Poojas</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Pooja Services</h1>
+    <p class="page-subtitle">Manage all types of poojas, configure pricing, and set up inclusions.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-primary" onclick="openDrawer('poojaDrawer')">
+      <svg viewBox="0 0 24 24">
+        <line x1="12" y1="5" x2="12" y2="19" />
+        <line x1="5" y1="12" x2="19" y2="12" />
+      </svg>
+      Add Pooja
+    </button>
+  </div>
+</div>
+
+<div class="service-grid animate-in">
+  {% for i in "123456" %}
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      {% if forloop.counter == 1 %}
+      <img src="{% static 'images/temple/home-poojas-sanskars.jpg' %}" class="service-card-img" alt="Satyanarayan Pooja" loading="lazy">
+      {% elif forloop.counter == 2 %}
+      <img src="{% static 'images/temple/pooja-essentials-flatlay.jpeg' %}" class="service-card-img" alt="Ganapathi Homam" loading="lazy">
+      {% elif forloop.counter == 3 %}
+      <img src="{% static 'images/temple/sacred-aarti.jpg' %}" class="service-card-img" alt="Durga Pooja" loading="lazy">
+      {% elif forloop.counter == 4 %}
+      <img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" class="service-card-img" alt="Navagraha Shanti" loading="lazy">
+      {% elif forloop.counter == 5 %}
+      <img src="{% static 'images/temple/home-altar.jpg' %}" class="service-card-img" alt="Lakshmi Pooja" loading="lazy">
+      {% else %}
+      <img src="{% static 'images/temple/temple-ceremony.jpg' %}" class="service-card-img" alt="Pooja" loading="lazy">
+      {% endif %}
+      <div class="service-card-index">0{{ forloop.counter }}</div>
+      <div class="service-card-icon-badge">
+        {% if forloop.counter == 1 %}🪔{% elif forloop.counter == 2 %}🥥{% elif forloop.counter == 3 %}🌸{% else %}✨{% endif %}
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">
+          {% if forloop.counter == 1 %}Satyanarayan Pooja
+          {% elif forloop.counter == 2 %}Ganapathi Homam
+          {% elif forloop.counter == 3 %}Durga Pooja
+          {% else %}Navagraha Shanti{% endif %}
+        </h3>
+        <div class="service-card-price">₹{% widthratio forloop.counter 1 1100 %}</div>
+      </div>
+      <p class="service-card-desc">
+        Traditional pooja performed by experienced priests for peace, prosperity and well-being of the family.
+      </p>
+      <div class="service-card-meta">
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <svg viewBox="0 0 24 24"
+            style="width: 13px; height: 13px; stroke: var(--gold-deep); fill: none; stroke-width: 1.8;">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          2–3 Hours
+        </div>
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <svg viewBox="0 0 24 24"
+            style="width: 13px; height: 13px; stroke: var(--gold-deep); fill: none; stroke-width: 1.8;">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+          </svg>
+          {{ forloop.counter }}–4 Priests
+        </div>
+      </div>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('poojaDrawer')">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Drawer for Add/Edit Pooja -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('poojaDrawer')"></div>
+<div class="drawer" id="poojaDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Manage Pooja</h2>
+      <p class="drawer-subtitle">Create or edit a pooja service offering.</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('poojaDrawer')">
+      <svg viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <form class="premium-form">
+      <div class="form-group">
+        <label class="form-label">Cover Image</label>
+        <div
+          style="border: 2px dashed var(--soft-beige); border-radius: var(--r-md); padding: 32px; text-align: center; background: var(--cream); cursor: pointer;">
+          <div
+            style="width: 48px; height: 48px; border-radius: 50%; background: var(--gold-tint); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; stroke: var(--gold-deep); fill: none;">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </div>
+          <div style="font-size: 13px; font-weight: 600; color: var(--ink);">Upload Pooja Image</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pooja Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Satyanarayan Pooja">
+      </div>
+
+      <div class="form-row-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label">Price (₹)</label>
+          <input type="number" class="form-input" placeholder="e.g. 2100">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration</label>
+          <input type="text" class="form-input" placeholder="e.g. 2-3 Hours">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input" rows="4" placeholder="Detailed description of the pooja..."></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 16px;">
+        Inclusions & Requirements</h3>
+
+      <div class="form-group">
+        <label class="form-label">Samagri Provided? (Yes/No)</label>
+        <select class="form-input"
+          style="appearance: none; background: var(--white) url('data:image/svg+xml;utf8,<svg viewBox=\" 0 0 24 24\"
+          fill=\"none\" stroke=\"%23333\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">
+          <polyline points=\"6 9 12 15 18 9\" /></svg>') no-repeat right 12px center/16px;">
+          <option>Yes, Full Samagri provided</option>
+          <option>No, Devotee must arrange</option>
+          <option>Partial (Pooja items only)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Special Instructions for Devotee</label>
+        <textarea class="form-input" rows="3"
+          placeholder="e.g. Fasting required, traditional attire mandatory..."></textarea>
+      </div>
+
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-outline" onclick="closeDrawer('poojaDrawer')">Cancel</button>
+    <button class="btn btn-primary">Save Pooja</button>
+  </div>
+</div>
+
+<script>
+  function openDrawer(id) {
+    document.getElementById(id).classList.add('active');
+    document.getElementById('drawerOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(id) {
+    document.getElementById(id).classList.remove('active');
+    document.getElementById('drawerOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+</script>
+{% endblock %}

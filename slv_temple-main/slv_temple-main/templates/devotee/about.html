@@ -1,0 +1,53 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}About Us — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_profile' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <h1>About Us</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:6px;">
+  <div class="dv-container">
+
+    <div class="dv-card dv-reveal" style="padding:20px; margin-bottom:14px;">
+      <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg></span>
+      <h4 style="margin-top:14px; margin-bottom:6px;">Our Mission</h4>
+      <p class="dv-mb-0 dv-text-muted">To make authentic, Agama-compliant spiritual services accessible to every devotee, in every city, in their own language.</p>
+    </div>
+
+    <div class="dv-card dv-reveal" style="padding:20px; margin-bottom:14px;">
+      <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <h4 style="margin-top:14px; margin-bottom:6px;">Our Vision</h4>
+      <p class="dv-mb-0 dv-text-muted">A future where devotees, priests and temples are connected through one trusted, respectful platform.</p>
+    </div>
+
+    <div class="dv-card dv-reveal" style="padding:20px; margin-bottom:14px;">
+      <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+      <h4 style="margin-top:14px; margin-bottom:6px;">Our Journey</h4>
+      <p class="dv-mb-0 dv-text-muted">Started as a small effort to connect a handful of families with trusted priests — now a network spanning cities, traditions and languages, without losing the reverence at its core.</p>
+    </div>
+
+    <div class="dv-section-app-head" style="margin-top:10px;"><h3>Why Choose Us</h3></div>
+    <div class="dv-card" style="padding:6px 20px;">
+      <div class="dv-summary-row"><span>Verified priests</span><span>180+</span></div>
+      <div class="dv-summary-row"><span>Years of experience</span><span>25+</span></div>
+      <div class="dv-summary-row"><span>Partner temples</span><span>40+</span></div>
+      <div class="dv-summary-row"><span>Poojas completed</span><span>12,000+</span></div>
+    </div>
+
+    <div class="dv-hero-actions" style="margin-top:24px;">
+      <a href="{% url 'base:devotee_poojas' %}" class="dv-btn dv-btn--primary dv-btn--block">Book a Pooja</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

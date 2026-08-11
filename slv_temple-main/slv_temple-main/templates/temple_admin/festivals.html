@@ -1,0 +1,54 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Festivals — Temple Admin Portal{% endblock %}
+{% block page_title %}Festival Activities{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader ta-flex--between" style="justify-content:space-between;">
+    <h1 class="ta-mb-0">Festival Activities</h1>
+    <a href="#" class="ta-btn ta-btn--primary ta-btn--sm">+ Add Activity</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Upcoming</h3></div>
+  <div class="ta-card ta-card-pad">
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>12</strong><span>Sep</span></span>
+      <div class="ta-festival-body"><strong>Navaratri</strong><span>9-day festival · Special poojas each evening · Priests requested</span></div>
+      <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-btn ta-btn--outline ta-btn--sm">Manage</a>
+    </div>
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>20</strong><span>Oct</span></span>
+      <div class="ta-festival-body"><strong>Deepavali Pooja</strong><span>Lakshmi Pooja · Temple lighting ceremony</span></div>
+      <a href="#" class="ta-btn ta-btn--outline ta-btn--sm">Manage</a>
+    </div>
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>04</strong><span>Nov</span></span>
+      <div class="ta-festival-body"><strong>Karthika Deepotsavam</strong><span>Monthly deepam ceremony</span></div>
+      <a href="#" class="ta-btn ta-btn--outline ta-btn--sm">Manage</a>
+    </div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Completed</h3></div>
+  <div class="ta-card ta-card-pad">
+    <div class="ta-festival-item">
+      <span class="ta-festival-date" style="background:var(--beige); color:var(--brown-600);"><strong>17</strong><span>Aug</span></span>
+      <div class="ta-festival-body"><strong>Krishna Janmashtami</strong><span>Midnight aarti · Completed successfully</span></div>
+      <span class="ta-badge ta-badge--completed">Done</span>
+    </div>
+    <div class="ta-festival-item">
+      <span class="ta-festival-date" style="background:var(--beige); color:var(--brown-600);"><strong>19</strong><span>Feb</span></span>
+      <div class="ta-festival-body"><strong>Maha Shivaratri</strong><span>All-night vigil &amp; abhisheka</span></div>
+      <span class="ta-badge ta-badge--completed">Done</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

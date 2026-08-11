@@ -1,0 +1,84 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Notifications — Priest Portal{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader pr-flex--between" style="justify-content:space-between;">
+    <h1 class="pr-mb-0">Notifications</h1>
+    <a href="#" style="font-size:0.82rem; font-weight:600; color:var(--gold);">Mark all read</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-card pr-card-pad">
+
+  <div class="pr-notif-item is-unread">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>New Booking Request</strong>
+      <span>Suresh Kumar requested Griha Pravesha for today, 7:15 PM</span>
+      <span class="pr-notif-time">20 minutes ago</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item is-unread">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Booking Accepted</strong>
+      <span>Your booking with Ramesh Iyer for Satyanarayana Pooja is confirmed</span>
+      <span class="pr-notif-time">2 hours ago</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Payment Received</strong>
+      <span>₹1,800 credited for Rudrabhisheka booking</span>
+      <span class="pr-notif-time">Yesterday, 6:40 PM</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Document Verified</strong>
+      <span>Your Identity Document has been verified by the Super Admin</span>
+      <span class="pr-notif-time">3 days ago</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Booking Cancelled</strong>
+      <span>Kavya Shastri cancelled the Ayushya Homa booking</span>
+      <span class="pr-notif-time">5 days ago</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Booking Reminder</strong>
+      <span>Upanayanam with Deepa Nair is scheduled for 16 Aug, 8:00 AM</span>
+      <span class="pr-notif-time">6 days ago</span>
+    </div>
+  </div>
+
+  <div class="pr-notif-item">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>Admin Approval</strong>
+      <span>Your Priest account was approved by the Super Admin</span>
+      <span class="pr-notif-time">2 Jul 2026</span>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}System Settings{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Settings</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">System Settings</h1>
+    <p class="page-subtitle">Configure platform branding, payment gateways, and global preferences.</p>
+  </div>
+</div>
+
+<div class="settings-layout" style="display: grid; grid-template-columns: 240px 1fr; gap: 32px;">
+  <!-- Settings Nav -->
+  <div class="settings-nav">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <button class="btn" style="justify-content: flex-start; padding: 10px 16px; background: var(--cream-card); color: var(--gold-deep); font-weight: 600; border: 1px solid var(--gold-tint);">General Settings</button>
+      <button class="btn" style="justify-content: flex-start; padding: 10px 16px; background: transparent; color: var(--ink-soft); font-weight: 500; border: 1px solid transparent;">Branding</button>
+      <button class="btn" style="justify-content: flex-start; padding: 10px 16px; background: transparent; color: var(--ink-soft); font-weight: 500; border: 1px solid transparent;">Payment Gateways</button>
+      <button class="btn" style="justify-content: flex-start; padding: 10px 16px; background: transparent; color: var(--ink-soft); font-weight: 500; border: 1px solid transparent;">Email Templates</button>
+      <button class="btn" style="justify-content: flex-start; padding: 10px 16px; background: transparent; color: var(--ink-soft); font-weight: 500; border: 1px solid transparent;">Security</button>
+    </div>
+  </div>
+
+  <!-- Settings Content -->
+  <div class="settings-content">
+    <div class="card animate-in">
+      <div class="card-header">
+        <h3 class="card-title">General Settings</h3>
+      </div>
+      <div class="card-body">
+        <form class="premium-form">
+          <div class="form-group">
+            <label class="form-label">Platform Name</label>
+            <input type="text" class="form-input" value="SLV Temple Consultancy">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Support Email</label>
+            <input type="email" class="form-input" value="support@slvtemple.com">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Support Phone</label>
+            <input type="text" class="form-input" value="+91 98765 43210">
+          </div>
+          
+          <div class="divider"></div>
+          
+          <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; margin-bottom: 16px;">Localization</h4>
+          
+          <div class="form-row-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label">Default Currency</label>
+              <select class="form-input" style="appearance: none; background: var(--white) url('data:image/svg+xml;utf8,<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23333\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg>') no-repeat right 12px center/16px;">
+                <option>INR (₹)</option>
+                <option>USD ($)</option>
+                <option>EUR (€)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Timezone</label>
+              <select class="form-input" style="appearance: none; background: var(--white) url('data:image/svg+xml;utf8,<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23333\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg>') no-repeat right 12px center/16px;">
+                <option>Asia/Kolkata (IST)</option>
+                <option>America/New_York (EST)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

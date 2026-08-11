@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Registration Status — SLV Consultancy</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+  <meta name="theme-color" content="#FFFBF4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/temple_admin.css' %}">
+</head>
+
+<body class="temple-admin" style="background:var(--ivory);">
+
+  <header style="display:flex; align-items:center; gap:10px; padding:16px; border-bottom:1px solid var(--border-soft); background:var(--bg-surface);">
+    <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+    <div>
+      <div style="font-family:var(--font-heading); font-weight:700; color:var(--text-heading); line-height:1.1;">SLV Consultancy</div>
+      <div style="font-family:var(--font-button); font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600;">Temple Admin Portal</div>
+    </div>
+  </header>
+
+  <main style="max-width:480px; margin-inline:auto; padding:24px 16px 60px;">
+
+    <div class="ta-card">
+      <div class="ta-status-hero">
+
+        <!-- Pending state (default) -->
+        <div class="ta-status-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h2 style="margin-bottom:6px;">Registration Submitted</h2>
+        <p class="ta-text-muted">Your temple registration is currently under review. We'll notify you as soon as our Super Admin team completes verification.</p>
+        <span class="ta-status-pill">Status: Pending Review</span>
+
+        <div class="ta-status-checklist">
+          <div class="ta-status-check-item is-done">
+            <span class="ta-status-check-dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Registration Submitted</span>
+          </div>
+          <div class="ta-status-check-item is-done">
+            <span class="ta-status-check-dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Documents Submitted</span>
+          </div>
+          <div class="ta-status-check-item is-current">
+            <span class="ta-status-check-dot"></span>
+            <span>Super Admin Review</span>
+          </div>
+          <div class="ta-status-check-item">
+            <span class="ta-status-check-dot"></span>
+            <span>Approval</span>
+          </div>
+        </div>
+
+        <p class="ta-text-muted" style="margin-top:24px; font-size:0.82rem;">This usually takes 24–48 hours. You'll receive an SMS and email once a decision is made.</p>
+
+      </div>
+    </div>
+
+    <div class="ta-text-center" style="margin-top:20px;">
+      <a href="{% url 'base:temple_admin_registration' %}" class="ta-btn ta-btn--outline">Update Information</a>
+    </div>
+
+    <!--
+      Approved state reference (shown once Super Admin approves):
+      <div class="ta-status-icon ta-status-icon--approved"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Your Temple Has Been Approved!</h2>
+      <p>You can now access your Temple Admin Dashboard and start managing your temple.</p>
+      <span class="ta-status-pill ta-status-pill--approved">Status: Approved</span>
+      <a href="{% url 'base:temple_admin_dashboard' %}" class="ta-btn ta-btn--primary">Go to Dashboard</a>
+
+      Rejected / action-required state reference:
+      <div class="ta-status-icon ta-status-icon--rejected"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+      <h2>Action Required</h2>
+      <p>Please update the requested information before your temple can be approved.</p>
+      <span class="ta-status-pill ta-status-pill--rejected">Status: Action Required</span>
+      <a href="{% url 'base:temple_admin_registration' %}" class="ta-btn ta-btn--primary">Update Information</a>
+    -->
+
+  </main>
+
+</body>
+
+</html>

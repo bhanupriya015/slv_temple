@@ -1,0 +1,83 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Temple Consultancy — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Temple Consultancy</h1>
+        <p>Planning, renovation &amp; Agama guidance</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-grid dv-grid--3">
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Temple+Planning&price=Custom+quote" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple_consultancy.png' %}" alt="Temple Planning"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Planning</h4>
+          <p>End-to-end guidance for new temple projects, from layout to sanction.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom quote</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Temple+Renovation&price=Custom+quote" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-temple-heritage.jpg' %}" alt="Temple Renovation"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Renovation</h4>
+          <p>Restore and renovate temple structures per Agama tradition.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom quote</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Temple+Construction+Guidance&price=Custom+quote" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/hero-temple-consultancy.jpg' %}" alt="Temple Construction Guidance"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Construction Guidance</h4>
+          <p>On-site guidance through every stage of construction.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom quote</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Temple+Vastu&price=%E2%82%B94%2C999" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/hero-sacred-rituals.jpg' %}" alt="Temple Vastu"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Vastu</h4>
+          <p>Vastu assessment and correction recommendations for temples.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹4,999</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Kumbhabhishekam+Consultancy&price=Custom+quote" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-sacred-aarti.jpg' %}" alt="Kumbhabhishekam Consultancy"></div>
+        <div class="dv-service-card-body">
+          <h4>Kumbhabhishekam Consultancy</h4>
+          <p>Complete planning and procedure guidance for Kumbhabhishekam.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom quote</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=consultancy&service=Temple+Management+Guidance&price=Custom+quote" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/gallery-devotee-consultation.jpg' %}" alt="Temple Management Guidance"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Management Guidance</h4>
+          <p>Staffing, festival calendars and day-to-day operations.</p>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">Custom quote</span><span class="dv-card-link">Book Consultation <svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

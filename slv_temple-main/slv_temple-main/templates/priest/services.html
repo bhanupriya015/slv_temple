@@ -1,0 +1,106 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}My Services — Priest Portal{% endblock %}
+{% block page_title %}My Services{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader pr-flex--between" style="justify-content:space-between;">
+    <h1 class="pr-mb-0">My Services</h1>
+    <a href="#" class="pr-btn pr-btn--primary pr-btn--sm">+ Add Service</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-chip-row" data-pr-filter-group style="margin-bottom:18px;">
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="all" checked><span>All</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="pooja"><span>Pooja</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="homa"><span>Homa &amp; Yagna</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="samskara"><span>Samskara</span></label>
+</div>
+
+<div class="pr-cards-grid" data-pr-filter-target>
+
+  <div class="pr-card pr-service-card" data-cat="pooja">
+    <div class="pr-service-card-img"><img src="{% static 'images/1.png' %}" alt="Satyanarayana Pooja"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🪔 Satyanarayana Pooja</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--pooja">Pooja</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox" checked><span class="pr-toggle-track"></span></label>
+  </div>
+
+  <div class="pr-card pr-service-card" data-cat="homa">
+    <div class="pr-service-card-img"><img src="{% static 'images/3.png' %}" alt="Ganapathi Homa"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🔥 Ganapathi Homa</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--homa">Homa</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox" checked><span class="pr-toggle-track"></span></label>
+  </div>
+
+  <div class="pr-card pr-service-card" data-cat="homa">
+    <div class="pr-service-card-img"><img src="{% static 'images/5.png' %}" alt="Navagraha Homa"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🔥 Navagraha Homa</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--homa">Homa</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox" checked><span class="pr-toggle-track"></span></label>
+  </div>
+
+  <div class="pr-card pr-service-card" data-cat="samskara">
+    <div class="pr-service-card-img"><img src="{% static 'images/11.png' %}" alt="Griha Pravesha"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🙏 Griha Pravesha</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--samskara">Samskara</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox" checked><span class="pr-toggle-track"></span></label>
+  </div>
+
+  <div class="pr-card pr-service-card" data-cat="samskara">
+    <div class="pr-service-card-img"><img src="{% static 'images/9.png' %}" alt="Upanayanam"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🙏 Upanayanam</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--samskara">Samskara</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox" checked><span class="pr-toggle-track"></span></label>
+  </div>
+
+  <div class="pr-card pr-service-card" data-cat="pooja">
+    <div class="pr-service-card-img"><img src="{% static 'images/12.png' %}" alt="Rudrabhisheka"></div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">🪔 Rudrabhisheka</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--pooja">Pooja</span>
+        <span class="pr-badge pr-badge--pending">Inactive</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">Edit →</a>
+    </div>
+    <label class="pr-toggle"><input type="checkbox"><span class="pr-toggle-track"></span></label>
+  </div>
+
+</div>
+
+{% endblock %}

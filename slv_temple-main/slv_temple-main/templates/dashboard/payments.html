@@ -1,0 +1,188 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Payments & Transactions{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Payments</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Payments & Transactions</h1>
+    <p class="page-subtitle">Monitor incoming payments for poojas, services, and consultancy.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-outline">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </button>
+  </div>
+</div>
+
+<div class="stats-grid animate-in" style="grid-template-columns: repeat(4, 1fr);">
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--success-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--success)"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><span class="stat-delta up">+15%</span></div>
+    <div class="stat-value">₹<span data-count="380000">0</span></div>
+    <div class="stat-label">Net Revenue (MTD)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div>
+    <div class="stat-value" data-count="452">0</div>
+    <div class="stat-label">Successful Transactions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--warning-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--warning)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+    <div class="stat-value">₹<span data-count="15000">0</span></div>
+    <div class="stat-label">Pending Settlements</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--danger-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--danger)"><path d="M3 3l18 18"/><path d="M10.5 10.5l-3 3"/><path d="M19.5 7.5L15 12"/></svg></div></div>
+    <div class="stat-value">₹<span data-count="4500">0</span></div>
+    <div class="stat-label">Refunds Processed</div>
+  </div>
+</div>
+
+<div class="table-wrap animate-in animate-in-delay-1">
+  <div class="table-toolbar">
+    <div class="table-toolbar-left">
+      <div class="table-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search by Transaction ID or user...">
+      </div>
+      <button class="table-filter-btn">
+        <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filter
+      </button>
+      <select class="form-input" style="width: auto; height: 36px; padding: 0 32px 0 12px; font-size: 13px; appearance: none; background: var(--white) url('data:image/svg+xml;utf8,<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23333\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg>') no-repeat right 10px center/14px;">
+        <option>All Types</option>
+        <option>Pooja Bookings</option>
+        <option>Consultancy</option>
+        <option>Agama Courses</option>
+      </select>
+    </div>
+  </div>
+  <table class="data-table" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Transaction ID</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Reference</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">User</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Amount</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Status</th>
+        <th style="padding: 16px 24px; text-align: right; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in "123456" %}
+      <tr style="transition: background var(--dur-fast);">
+        <td data-label="Transaction ID" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-weight: 600; color: var(--ink); font-size: 13px;">TXN_{{ forloop.counter }}8394{{ forloop.counter }}AB</div>
+          <div style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">Aug 1{{ forloop.counter }}, 2026 · 11:30 AM</div>
+        </td>
+        <td data-label="Reference" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">{% if forloop.counter|divisibleby:2 %}Booking #BK-409{{ forloop.counter }}{% else %}Consultancy #CS-992{{ forloop.counter }}{% endif %}</div>
+          <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">{% if forloop.counter|divisibleby:2 %}Satyanarayan Pooja{% else %}Astrology Session{% endif %}</div>
+        </td>
+        <td data-label="User" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">Rahul Sharma</div>
+          <div style="font-size: 12px; color: var(--ink-faint);">rahul@example.com</div>
+        </td>
+        <td data-label="Amount" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 14px; font-weight: 700; color: var(--ink);">₹{{ forloop.counter }},500</div>
+        </td>
+        <td data-label="Status" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          {% if forloop.counter == 4 %}
+          <span class="badge badge-danger">Failed</span>
+          {% elif forloop.counter == 5 %}
+          <span class="badge badge-warning">Refunded</span>
+          {% else %}
+          <span class="badge badge-success">Successful</span>
+          {% endif %}
+        </td>
+        <td data-label="Actions" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige); text-align: right;">
+          <div class="row-actions" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px;">
+            <button class="btn btn-icon" data-tooltip="View Details" onclick="openDrawer('paymentDrawer')">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="table-pagination" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-top: 1px solid var(--soft-beige);">
+    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Previous</button>
+    <div style="display: flex; gap: 4px;">
+      <button class="btn" style="width: 32px; height: 32px; padding: 0; justify-content: center; background: var(--green); color: white;">1</button>
+      <button class="btn btn-outline" style="width: 32px; height: 32px; padding: 0; justify-content: center; border: none;">2</button>
+      <button class="btn btn-outline" style="width: 32px; height: 32px; padding: 0; justify-content: center; border: none;">3</button>
+    </div>
+    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Next</button>
+  </div>
+</div>
+
+<!-- Slide-over Drawer for Payment Details -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('paymentDrawer')"></div>
+<div class="drawer" id="paymentDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Transaction Details</h2>
+      <p class="drawer-subtitle">TXN_183941AB</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('paymentDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div style="text-align: center; margin-bottom: 32px;">
+      <div style="font-size: 13px; color: var(--ink-soft); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;">Amount Received</div>
+      <div style="font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 700; color: var(--ink); line-height: 1;">₹1,500</div>
+      <div style="margin-top: 12px;"><span class="badge badge-success">Successful</span></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+      <div>
+        <div style="font-size: 12px; color: var(--ink-faint); margin-bottom: 4px;">User Name</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Rahul Sharma</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: var(--ink-faint); margin-bottom: 4px;">Email</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--ink);">rahul@example.com</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: var(--ink-faint); margin-bottom: 4px;">Date</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Aug 11, 2026, 11:30 AM</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: var(--ink-faint); margin-bottom: 4px;">Payment Method</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Credit Card (ending 4242)</div>
+      </div>
+      <div style="grid-column: span 2;">
+        <div style="font-size: 12px; color: var(--ink-faint); margin-bottom: 4px;">Reference</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--ink);">Booking #BK-4091 (Satyanarayan Pooja)</div>
+      </div>
+    </div>
+    
+  </div>
+  <div class="drawer-footer" style="justify-content: space-between;">
+    <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger-tint);">Issue Refund</button>
+    <button class="btn btn-primary">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Invoice
+    </button>
+  </div>
+</div>
+
+<script>
+function openDrawer(id) {
+  document.getElementById(id).classList.add('active');
+  document.getElementById('drawerOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(id) {
+  document.getElementById(id).classList.remove('active');
+  document.getElementById('drawerOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+{% endblock %}

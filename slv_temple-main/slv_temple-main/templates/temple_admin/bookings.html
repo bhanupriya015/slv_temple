@@ -1,0 +1,133 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Bookings — Temple Admin Portal{% endblock %}
+{% block page_title %}Bookings{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Bookings &amp; Enquiries</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-seg" data-ta-filter-group>
+  <label class="ta-seg-option"><input type="radio" name="filter" data-ta-filter="all" checked><span>All</span></label>
+  <label class="ta-seg-option"><input type="radio" name="filter" data-ta-filter="today"><span>Today</span></label>
+  <label class="ta-seg-option"><input type="radio" name="filter" data-ta-filter="upcoming"><span>Upcoming</span></label>
+  <label class="ta-seg-option"><input type="radio" name="filter" data-ta-filter="completed"><span>Completed</span></label>
+  <label class="ta-seg-option"><input type="radio" name="filter" data-ta-filter="cancelled"><span>Cancelled</span></label>
+</div>
+
+<div data-ta-filter-target style="display:flex; flex-direction:column; gap:14px;">
+
+  <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-booking-card" data-cat="today">
+    <div class="ta-booking-card-img">
+      <img src="{% static 'images/1.png' %}" alt="Special Pooja">
+      <span class="ta-booking-card-time">7:00 AM</span>
+    </div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Special Pooja Enquiry</h4>
+        <span class="ta-badge ta-badge--confirmed">Confirmed</span>
+      </div>
+      <span class="ta-cat-tag ta-cat-tag--pooja" style="margin-top:6px;">Pooja</span>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Lakshmi Devi</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Priest: Panditji Sharma</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-booking-card" data-cat="today">
+    <div class="ta-booking-card-img">
+      <img src="{% static 'images/12.png' %}" alt="Rudrabhisheka">
+      <span class="ta-booking-card-time">5:30 PM</span>
+    </div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Rudrabhisheka</h4>
+        <span class="ta-badge ta-badge--received">Received</span>
+      </div>
+      <span class="ta-cat-tag ta-cat-tag--abhisheka" style="margin-top:6px;">Abhisheka</span>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Suresh Kumar</span>
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Priest not yet assigned</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-booking-card" data-cat="upcoming">
+    <div class="ta-booking-card-img"><img src="{% static 'images/3.png' %}" alt="Ganapathi Homa"></div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Ganapathi Homa</h4>
+        <span class="ta-badge ta-badge--upcoming">Upcoming</span>
+      </div>
+      <span class="ta-cat-tag ta-cat-tag--homa" style="margin-top:6px;">Homa</span>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Venkatesh Gowda</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 16 Aug, 6:30 AM</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-booking-card" data-cat="completed">
+    <div class="ta-booking-card-img"><img src="{% static 'images/9.png' %}" alt="Upanayanam"></div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Upanayanam</h4>
+        <span class="ta-badge ta-badge--completed">Completed</span>
+      </div>
+      <span class="ta-cat-tag ta-cat-tag--pooja" style="margin-top:6px;">Ceremony</span>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Deepa Nair</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2 Aug, 8:00 AM</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-booking-card" data-cat="cancelled">
+    <div class="ta-booking-card-img"><img src="{% static 'images/7.png' %}" alt="Ayushya Homa"></div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Ayushya Homa</h4>
+        <span class="ta-badge ta-badge--cancelled">Cancelled</span>
+      </div>
+      <span class="ta-cat-tag ta-cat-tag--homa" style="margin-top:6px;">Homa</span>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Kavya Shastri</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 3 Aug, 7:00 AM</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Details</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="ta-empty" data-ta-empty-state style="display:none;">
+    <div class="ta-empty-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+    <strong>No bookings in this category</strong>
+    <span>Try a different filter above.</span>
+  </div>
+
+</div>
+
+{% endblock %}

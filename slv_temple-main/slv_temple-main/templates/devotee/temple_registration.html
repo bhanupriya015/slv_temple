@@ -1,0 +1,93 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Temple Registration — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Temple Registration</h1>
+        <p>Get access to staffing &amp; consultancy</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-hero-grid">
+
+      <div class="dv-wizard-card dv-reveal">
+        <h3>Temple Details</h3>
+        <form style="margin-top:14px;">
+          <div class="dv-form-row">
+            <div class="dv-field"><input type="text" placeholder=" " required><label>Temple Name</label></div>
+          </div>
+          <div class="dv-form-row dv-form-row--2">
+            <div class="dv-field"><input type="text" placeholder=" "><label>Presiding Deity</label></div>
+            <div class="dv-field"><input type="text" placeholder=" "><label>Year Established</label></div>
+          </div>
+
+          <h3 style="margin-top:26px;">Trust Information</h3>
+          <div class="dv-form-row dv-form-row--2">
+            <div class="dv-field"><input type="text" placeholder=" "><label>Trust / Registration Name</label></div>
+            <div class="dv-field"><input type="text" placeholder=" "><label>Trustee Name</label></div>
+          </div>
+          <div class="dv-form-row dv-form-row--2">
+            <div class="dv-field"><input type="tel" inputmode="numeric" maxlength="13" placeholder=" " required><label>Contact Number</label></div>
+            <div class="dv-field"><input type="email" placeholder=" "><label>Email Address</label></div>
+          </div>
+
+          <h3 style="margin-top:26px;">Address</h3>
+          <div class="dv-form-row">
+            <div class="dv-field"><input type="text" placeholder=" "><label>Street Address</label></div>
+          </div>
+          <div class="dv-form-row dv-form-row--2">
+            <div class="dv-field"><input type="text" placeholder=" "><label>City</label></div>
+            <div class="dv-field"><input type="text" placeholder=" "><label>Pincode</label></div>
+          </div>
+
+          <h3 style="margin-top:26px;">Facilities Available</h3>
+          <div class="dv-check-group" style="margin-top:12px;">
+            <label class="dv-chip-option"><input type="checkbox"><span>Parking</span></label>
+            <label class="dv-chip-option"><input type="checkbox"><span>Accommodation</span></label>
+            <label class="dv-chip-option"><input type="checkbox"><span>Kalyana Mantapa</span></label>
+            <label class="dv-chip-option"><input type="checkbox"><span>Annadanam Hall</span></label>
+            <label class="dv-chip-option"><input type="checkbox"><span>Wheelchair Access</span></label>
+          </div>
+
+          <h3 style="margin-top:26px;">Temple Images</h3>
+          <div class="dv-upload" style="margin-top:12px;">
+            <input type="file" multiple accept="image/*">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <strong data-dv-upload-text>Drag &amp; drop or click to upload photos</strong>
+          </div>
+
+          <button type="button" class="dv-btn dv-btn--primary dv-btn--block" style="margin-top:28px;">Submit for Review</button>
+        </form>
+      </div>
+
+      <div class="dv-reveal">
+        <div class="dv-card" style="position:sticky; top:calc(var(--nav-height) + 20px); overflow:hidden;">
+          <div class="dv-service-card-media" style="aspect-ratio:16/10;">
+            <img src="{% static 'images/7.png' %}" alt="Temple preview">
+          </div>
+          <div style="padding:22px;">
+            <span class="dv-badge dv-badge--upcoming">Pending Review</span>
+            <h4 style="margin-top:12px;">Preview</h4>
+            <p class="dv-text-muted" style="font-size:0.88rem;">This is how your temple listing will appear to devotees once approved. Fill the form to see it come to life.</p>
+            <div class="dv-summary-row"><span>Status</span><span>Awaiting Submission</span></div>
+            <div class="dv-summary-row"><span>Review Time</span><span>3–5 business days</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

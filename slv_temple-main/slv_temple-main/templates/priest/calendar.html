@@ -1,0 +1,129 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Calendar — Priest Portal{% endblock %}
+{% block page_title %}Calendar{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Calendar</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-cal-tabs">
+  <button type="button" class="pr-cal-tab is-active" data-pr-cal-tab="today">Today</button>
+  <button type="button" class="pr-cal-tab" data-pr-cal-tab="week">Week</button>
+  <button type="button" class="pr-cal-tab" data-pr-cal-tab="month">Month</button>
+</div>
+
+<div class="pr-cal-week">
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Mon</div><div class="pr-cal-day-num">3</div></div>
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Tue</div><div class="pr-cal-day-num">4</div></div>
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Wed</div><div class="pr-cal-day-num">5</div><div class="pr-cal-day-dot"></div></div>
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Thu</div><div class="pr-cal-day-num">6</div></div>
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Fri</div><div class="pr-cal-day-num">7</div><div class="pr-cal-day-dot"></div></div>
+  <div class="pr-cal-day is-today"><div class="pr-cal-day-name">Sat</div><div class="pr-cal-day-num">8</div><div class="pr-cal-day-dot"></div></div>
+  <div class="pr-cal-day"><div class="pr-cal-day-name">Sun</div><div class="pr-cal-day-num">9</div></div>
+</div>
+
+<!-- ═══ TODAY VIEW ═══ -->
+<div data-pr-cal-view="today">
+  <div class="pr-card pr-card-pad">
+    <h3>Saturday, 8 August 2026</h3>
+    <div style="margin-top:10px;">
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">10:00 AM</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body">
+          <strong>Satyanarayana Pooja</strong>
+          <span>Ramesh Iyer · Jayanagar</span>
+        </div>
+        <span class="pr-cat-tag pr-cat-tag--pooja">Pooja</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">5:30 PM</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body">
+          <strong>Ganapathi Homa</strong>
+          <span>Lakshmi Devi · Basavanagudi</span>
+        </div>
+        <span class="pr-cat-tag pr-cat-tag--homa">Homa</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">7:15 PM</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body">
+          <strong>Griha Pravesha</strong>
+          <span>Suresh Kumar · HSR Layout</span>
+        </div>
+        <span class="pr-cat-tag pr-cat-tag--samskara">Samskara</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WEEK VIEW ═══ -->
+<div data-pr-cal-view="week" style="display:none;">
+  <div class="pr-card pr-card-pad">
+    <h3>This Week</h3>
+    <div style="margin-top:10px;">
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">Wed, 5 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Rudrabhisheka</strong><span>Anitha Rao · 6:40 PM</span></div>
+        <span class="pr-cat-tag pr-cat-tag--pooja">Pooja</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">Fri, 7 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Ayushya Homa</strong><span>Kavya Shastri · 7:00 AM</span></div>
+        <span class="pr-cat-tag pr-cat-tag--homa">Homa</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">Sat, 8 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Satyanarayana Pooja + 2 more</strong><span>3 bookings today</span></div>
+        <span class="pr-cat-tag pr-cat-tag--pooja">Pooja</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">Tue, 11 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Navagraha Homa</strong><span>Venkatesh Gowda · 6:30 AM</span></div>
+        <span class="pr-cat-tag pr-cat-tag--homa">Homa</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MONTH VIEW ═══ -->
+<div data-pr-cal-view="month" style="display:none;">
+  <div class="pr-card pr-card-pad">
+    <h3>August 2026</h3>
+    <div class="pr-cal-empty" style="padding:24px 0;">
+      <p class="pr-mb-0">14 bookings this month · <strong style="color:var(--text-heading);">₹28,400</strong> expected earnings</p>
+    </div>
+    <div style="margin-top:6px;">
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">14 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Satyanarayana Pooja</strong><span>Ramesh Iyer</span></div>
+        <span class="pr-badge pr-badge--upcoming">Upcoming</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">16 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Upanayanam</strong><span>Deepa Nair</span></div>
+        <span class="pr-badge pr-badge--upcoming">Upcoming</span>
+      </div>
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">18 Aug</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Unavailable</strong><span>Personal leave</span></div>
+        <span class="pr-badge pr-badge--cancelled">Blocked</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,1449 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}Booking — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+
+  {% if flow == "homa" %}
+    <a href="{% url 'base:devotee_homas' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Book a Homa</h1>
+
+  {% elif flow == "priest" %}
+    <a href="{% url 'base:devotee_priests' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Book a Priest</h1>
+
+  {% elif flow == "consultancy" %}
+    <a href="{% url 'base:devotee_temple_consultancy' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Book a Consultation</h1>
+
+  {% elif flow == "agama" %}
+    <a href="{% url 'base:devotee_agama_training' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Enroll in Course</h1>
+
+  {% elif flow == "samskara" %}
+    <a href="{% url 'base:devotee_samskaras' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Book a Samskara</h1>
+
+  {% else %}
+    <a href="{% url 'base:devotee_poojas' %}" class="dv-subheader-back">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+    </a>
+    <h1>Book a Pooja</h1>
+  {% endif %}
+
+</div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:8px;">
+  <div class="dv-container" style="max-width:920px;">
+
+<!-- =======================================================
+     REAL BOOKING FORM
+     ======================================================= -->
+
+<form
+  method="POST"
+  action="{% url 'base:devotee_book_pooja' %}{% if flow %}?flow={{ flow }}{% endif %}"
+  id="poojaBookingForm"
+>
+
+  {% csrf_token %}
+
+  <!-- Service ID -->
+  {% if service %}
+    <input
+      type="hidden"
+      name="service_id"
+      value="{{ service.id }}"
+    >
+  {% endif %}
+
+  <!-- Flow -->
+  <input
+    type="hidden"
+    name="flow"
+    value="{{ flow }}"
+  >
+
+  <!-- Selected priest ID -->
+  {% if priest %}
+    <input
+      type="hidden"
+      name="selected_priest_id"
+      value="{{ priest.id }}"
+    >
+  {% endif %}
+
+
+  <div data-dv-wizard>
+
+    <!-- ===================================================
+         PROGRESS
+         =================================================== -->
+
+    <div class="dv-wizard-progress">
+
+      <div class="dv-wizard-step is-active">
+        <span class="dv-wizard-step-num">1</span>
+        <span class="dv-wizard-step-label">Service</span>
+      </div>
+
+      <div class="dv-wizard-step">
+        <span class="dv-wizard-step-num">2</span>
+        <span class="dv-wizard-step-label">Schedule</span>
+      </div>
+
+      <div class="dv-wizard-step">
+        <span class="dv-wizard-step-num">3</span>
+        <span class="dv-wizard-step-label">Details</span>
+      </div>
+
+      <div class="dv-wizard-step">
+        <span class="dv-wizard-step-num">4</span>
+        <span class="dv-wizard-step-label">Review</span>
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         STEP 1 - SERVICE
+         =================================================== -->
+
+    <div class="dv-wizard-panel is-active">
+
+      <div class="dv-wizard-card">
+
+        {% if flow == "priest" %}
+
+          <h3>Your selected priest</h3>
+
+          <p class="dv-text-muted">
+            Confirm the priest below, then continue to schedule your booking.
+          </p>
+
+          <div
+            class="dv-flex dv-gap"
+            style="
+              margin-top:20px;
+              padding:16px;
+              border:1.5px solid var(--gold);
+              border-radius:var(--r-md);
+              background:var(--gold-pale);
+            "
+          >
+
+            <span class="dv-icon-badge dv-icon-badge--lg">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+            </span>
+
+            <div>
+
+              <strong
+                style="
+                  display:block;
+                  color:var(--text-heading);
+                  font-size:1.05rem;
+                "
+              >
+                {{ priest.user.get_full_name|default:request.GET.priest|default:"Panditji Sharma" }}
+              </strong>
+
+              <span
+                class="dv-text-muted"
+                style="font-size:0.86rem;"
+              >
+                {{ request.GET.experience|default:"18 yrs experience" }}
+                ·
+                {{ request.GET.lang|default:"Kannada" }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <input
+            type="hidden"
+            name="priest"
+            value="{% if priest %}{{ priest.id }}{% endif %}"
+          >
+
+        {% else %}
+
+          <h3>Confirm your service</h3>
+
+          <p class="dv-text-muted">
+            Review the details below, then continue to schedule your booking.
+          </p>
+
+          <div
+            class="dv-option-card"
+            style="margin-top:20px;"
+          >
+
+            <input
+              type="radio"
+              name="service"
+              value="{{ service.id }}"
+              checked
+              required
+            >
+
+            <div class="dv-option-card-body">
+
+              {% if service.image %}
+              <div class="dv-service-preview-media">
+                <img src="{{ service.image.url }}" alt="{{ service.name }}">
+              </div>
+              {% endif %}
+
+              <h4>
+                {{ service.name|default:"Satyanarayana Pooja" }}
+              </h4>
+
+              <span>
+                {{ service.duration|default:"1 Hour" }}
+                ·
+                {% if service %}
+                  ₹{{ service.price }}
+                {% else %}
+                  {{ request.GET.price|default:"₹1,100" }}
+                {% endif %}
+              </span>
+
+              {% if service.short_description or service.description %}
+              <p class="dv-service-preview-about">
+                {{ service.short_description|default:service.description }}
+              </p>
+              {% endif %}
+
+            </div>
+
+          </div>
+
+          {% if service.included_items or service.excluded_items %}
+          <div class="dv-service-preview-lists">
+
+            {% if service.included_items %}
+            <div class="dv-service-preview-list">
+              <strong>What is Included</strong>
+              <ul>
+                {% for item in service.included_items.splitlines %}
+                  {% if item %}<li>{{ item }}</li>{% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            {% if service.excluded_items %}
+            <div class="dv-service-preview-list dv-service-preview-list--excluded">
+              <strong>What is Not Included</strong>
+              <ul>
+                {% for item in service.excluded_items.splitlines %}
+                  {% if item %}<li>{{ item }}</li>{% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+          </div>
+          {% endif %}
+
+        {% endif %}
+
+
+        <div
+          class="dv-wizard-nav"
+          style="justify-content:flex-end;"
+        >
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--primary"
+            data-dv-next
+          >
+            Continue
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         STEP 2 - SCHEDULE
+         =================================================== -->
+
+    <div class="dv-wizard-panel">
+
+      <div class="dv-wizard-card">
+
+        <h3>Select date &amp; time</h3>
+
+        <p class="dv-text-muted">
+          Pick a date at least 24 hours from now,
+          and a convenient time slot.
+        </p>
+
+
+        <div
+          class="dv-form-row"
+          style="
+            max-width:320px;
+            margin-top:16px;
+          "
+        >
+
+          <div class="dv-field">
+
+            <input
+              type="date"
+              name="date"
+              id="bookingDate"
+              placeholder=" "
+              required
+            >
+
+            <label>
+              Preferred Date
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <div
+          class="dv-check-group"
+          style="margin-top:8px;"
+        >
+
+          <label class="dv-chip-option">
+
+            <input
+              type="radio"
+              name="time"
+              value="6:00 – 8:00 AM"
+              checked
+              required
+            >
+
+            <span>
+              6:00 – 8:00 AM
+            </span>
+
+          </label>
+
+
+          <label class="dv-chip-option">
+
+            <input
+              type="radio"
+              name="time"
+              value="8:00 – 10:00 AM"
+            >
+
+            <span>
+              8:00 – 10:00 AM
+            </span>
+
+          </label>
+
+
+          <label class="dv-chip-option">
+
+            <input
+              type="radio"
+              name="time"
+              value="10:00 AM – 12:00 PM"
+            >
+
+            <span>
+              10:00 AM – 12:00 PM
+            </span>
+
+          </label>
+
+
+          <label class="dv-chip-option">
+
+            <input
+              type="radio"
+              name="time"
+              value="4:00 – 6:00 PM"
+            >
+
+            <span>
+              4:00 – 6:00 PM
+            </span>
+
+          </label>
+
+
+          <label class="dv-chip-option">
+
+            <input
+              type="radio"
+              name="time"
+              value="6:00 – 8:00 PM"
+            >
+
+            <span>
+              6:00 – 8:00 PM
+            </span>
+
+          </label>
+
+        </div>
+
+
+        <div class="dv-wizard-nav">
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--outline"
+            data-dv-prev
+          >
+            Back
+          </button>
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--primary"
+            data-dv-next
+          >
+            Continue
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         STEP 3 - DETAILS
+         =================================================== -->
+
+    <div class="dv-wizard-panel">
+
+      <div class="dv-wizard-card">
+
+        <h3>Your details</h3>
+
+
+        {% if flow != "priest" %}
+
+          <div
+            class="dv-form-row"
+            style="margin-top:12px;"
+          >
+
+            <div class="dv-field">
+
+              <select
+                name="language"
+                required
+              >
+
+                {% for lang in service_languages %}
+
+                  <option value="{{ lang }}">
+                    {{ lang }}
+                  </option>
+
+                {% empty %}
+
+                  <option value="Kannada">
+                    Kannada
+                  </option>
+
+                  <option value="Telugu">
+                    Telugu
+                  </option>
+
+                  <option value="Tamil">
+                    Tamil
+                  </option>
+
+                  <option value="Hindi">
+                    Hindi
+                  </option>
+
+                  <option value="Sanskrit">
+                    Sanskrit
+                  </option>
+
+                  <option value="English">
+                    English
+                  </option>
+
+                {% endfor %}
+
+              </select>
+
+              <label>
+                Preferred Language
+              </label>
+
+              <svg
+                class="dv-field-icon"
+                viewBox="0 0 24 24"
+                style="
+                  fill:none;
+                  stroke:currentColor;
+                  stroke-width:2
+                "
+              >
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+
+            </div>
+
+          </div>
+
+        {% else %}
+
+          <input
+            type="hidden"
+            name="language"
+            value="{{ request.GET.lang|default:'Kannada' }}"
+          >
+
+        {% endif %}
+
+
+        {% if flow == "pooja" or flow == "homa" or flow == "samskara" %}
+
+          <div class="dv-form-row">
+
+            <div class="dv-field">
+
+              <select name="priest">
+
+                <option value="">
+                  Any Available Priest
+                </option>
+
+                {% for p in priests %}
+
+                  <option value="{{ p.id }}">
+                    {{ p.user.get_full_name|default:p.user.username }}
+                  </option>
+
+                {% endfor %}
+
+              </select>
+
+              <label>
+                Priest Preference
+              </label>
+
+              <svg
+                class="dv-field-icon"
+                viewBox="0 0 24 24"
+                style="
+                  fill:none;
+                  stroke:currentColor;
+                  stroke-width:2
+                "
+              >
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+
+            </div>
+
+          </div>
+
+
+          <div class="dv-form-row">
+
+            <label
+              style="
+                display:block;
+                font-family:var(--font-button);
+                font-weight:600;
+                font-size:0.86rem;
+                color:var(--text-heading);
+                margin-bottom:10px;
+              "
+            >
+              Pooja Items
+            </label>
+
+
+            <div class="dv-check-group">
+
+              <label class="dv-chip-option">
+
+                <input
+                  type="radio"
+                  name="pooja_items"
+                  value="Priest will provide"
+                  checked
+                  required
+                >
+
+                <span>
+                  Priest will provide items
+                </span>
+
+              </label>
+
+
+              <label class="dv-chip-option">
+
+                <input
+                  type="radio"
+                  name="pooja_items"
+                  value="Devotee will arrange"
+                >
+
+                <span>
+                  Devotee will arrange items
+                </span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+        {% else %}
+
+          <input
+            type="hidden"
+            name="pooja_items"
+            value="Not applicable"
+          >
+
+        {% endif %}
+
+
+        <div class="dv-form-row">
+
+          <div class="dv-field">
+
+            <input
+              type="text"
+              name="address"
+              placeholder=" "
+              required
+            >
+
+            <label>
+              {% if flow == "consultancy" %}
+                Temple / Site Address
+              {% else %}
+                Address
+              {% endif %}
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <div class="dv-form-row dv-form-row--2">
+
+          <div class="dv-field">
+
+            <input
+              type="tel"
+              name="contact"
+              placeholder=" "
+              required
+            >
+
+            <label>
+              Contact Number
+            </label>
+
+          </div>
+
+
+          <div class="dv-field">
+
+            <input
+              type="text"
+              name="notes"
+              placeholder=" "
+            >
+
+            <label>
+              Additional Notes (optional)
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <div class="dv-wizard-nav">
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--outline"
+            data-dv-prev
+          >
+            Back
+          </button>
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--primary"
+            data-dv-next
+          >
+            Continue
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         STEP 4 - REVIEW & PAYMENT
+         =================================================== -->
+
+    <div class="dv-wizard-panel">
+
+      <div class="dv-wizard-card">
+
+        <h3>
+          Review &amp; Payment
+        </h3>
+
+
+        <div style="margin-top:10px;">
+
+          <div class="dv-summary-row">
+            <span>Service</span>
+            <span data-dv-summary-target="service">
+              —
+            </span>
+          </div>
+
+
+          <div class="dv-summary-row">
+            <span>Date</span>
+            <span data-dv-summary-target="date">
+              —
+            </span>
+          </div>
+
+
+          <div class="dv-summary-row">
+            <span>Time</span>
+            <span data-dv-summary-target="time">
+              —
+            </span>
+          </div>
+
+
+          <div class="dv-summary-row">
+            <span>Language</span>
+            <span data-dv-summary-target="language">
+              —
+            </span>
+          </div>
+
+
+          <div class="dv-summary-row">
+            <span>Priest</span>
+            <span data-dv-summary-target="priest">
+              —
+            </span>
+          </div>
+
+
+          {% if flow == "pooja" or flow == "homa" or flow == "samskara" %}
+
+            <div class="dv-summary-row">
+
+              <span>
+                Pooja Items
+              </span>
+
+              <span data-dv-summary-target="pooja_items">
+                —
+              </span>
+
+            </div>
+
+          {% endif %}
+
+
+          <div class="dv-summary-row">
+
+            <span>
+              Address
+            </span>
+
+            <span data-dv-summary-target="address">
+              —
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PAYMENT OPTIONS
+             ================================================= -->
+
+        <p
+          class="dv-text-muted"
+          style="margin-top:18px;"
+        >
+          Choose how you'd like to pay.
+        </p>
+
+
+      <div
+  class="dv-check-group"
+  style="
+    margin-top:12px;
+    margin-bottom:6px;
+  "
+>
+
+  <!-- ONLINE PAYMENT -->
+  <label class="dv-chip-option">
+
+    <input
+      type="radio"
+      name="payment"
+      value="Online"
+      checked
+      required
+    >
+
+    <span>
+      Online Payment
+    </span>
+
+  </label>
+
+  <!-- PAY AT DOORSTEP -->
+  <label class="dv-chip-option">
+
+    <input
+      type="radio"
+      name="payment"
+      value="Pay at Doorstep"
+    >
+
+    <span>
+      Pay at Doorstep
+    </span>
+
+  </label>
+
+</div>
+
+
+        <!-- =================================================
+             AMOUNT
+             ================================================= -->
+
+        <div class="dv-summary-total">
+
+          <span class="dv-text-muted">
+            Amount Payable
+          </span>
+
+          <strong>
+            {% if service %}
+              ₹{{ service.price }}
+            {% else %}
+              {{ request.GET.price|default:"₹1,100" }}
+            {% endif %}
+          </strong>
+
+        </div>
+
+
+        <div class="dv-wizard-nav">
+
+          <button
+            type="button"
+            class="dv-btn dv-btn--outline"
+            data-dv-prev
+          >
+            Back
+          </button>
+
+
+          <!-- IMPORTANT:
+               This is now SUBMIT -->
+          <button
+            type="submit"
+            class="dv-btn dv-btn--primary"
+            id="paymentSubmitButton"
+          >
+            Pay &amp; Confirm Booking
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         CONFIRMATION SCREEN
+         =================================================== -->
+
+    <div class="dv-wizard-panel">
+
+      <div class="dv-wizard-card dv-success-screen">
+
+        <span class="dv-success-icon">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"/>
+          </svg>
+
+        </span>
+
+
+        <h2>
+          Booking Confirmed!
+        </h2>
+
+
+        <p class="dv-text-muted">
+
+          Your booking has been successfully created.
+
+          {% if service %}
+            Your {{ service.name }} booking is being processed.
+          {% endif %}
+
+        </p>
+
+
+        <div
+          class="dv-hero-actions"
+          style="justify-content:center;"
+        >
+
+          <a
+            href="{% url 'base:devotee_home' %}"
+            class="dv-btn dv-btn--outline"
+          >
+            Back to Home
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</form>
+
+  </div>
+</section>
+
+<!-- ===========================================================
+     BOOKING FORM JAVASCRIPT
+     =========================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("poojaBookingForm");
+
+    if (!form) {
+        return;
+    }
+
+    const panels = Array.from(
+        form.querySelectorAll(".dv-wizard-panel")
+    );
+
+    const steps = Array.from(
+        form.querySelectorAll(".dv-wizard-step")
+    );
+
+    let currentStep = 0;
+
+
+    function showStep(index) {
+
+        panels.forEach(function(panel, i) {
+
+            panel.classList.toggle(
+                "is-active",
+                i === index
+            );
+
+        });
+
+
+        steps.forEach(function(step, i) {
+
+            step.classList.toggle(
+                "is-active",
+                i === index
+            );
+
+            if (i < index) {
+
+                step.classList.add(
+                    "is-done"
+                );
+
+            } else {
+
+                step.classList.remove(
+                    "is-done"
+                );
+
+            }
+
+        });
+
+
+        currentStep = index;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    function getValue(name) {
+
+        const element = form.querySelector(
+            '[name="' + name + '"]'
+        );
+
+        if (!element) {
+            return "";
+        }
+
+        return element.value || "";
+
+    }
+
+
+    function getCheckedValue(name) {
+
+        const element = form.querySelector(
+            'input[name="' + name + '"]:checked'
+        );
+
+        if (!element) {
+            return "";
+        }
+
+        return element.value || "";
+
+    }
+
+
+    function updateSummary() {
+
+        const summary = {
+
+            service:
+                {% if service %}
+                "{{ service.name|escapejs }}"
+                {% else %}
+                getValue("service")
+                {% endif %},
+
+            date:
+                getValue("date"),
+
+            time:
+                getCheckedValue("time"),
+
+            language:
+                getValue("language"),
+
+            priest:
+                getValue("priest"),
+
+            pooja_items:
+                getCheckedValue("pooja_items"),
+
+            address:
+                getValue("address")
+
+        };
+
+
+        Object.keys(summary).forEach(function(key) {
+
+            const target = form.querySelector(
+                '[data-dv-summary-target="' + key + '"]'
+            );
+
+            if (target) {
+
+                target.textContent =
+                    summary[key] || "—";
+
+            }
+
+        });
+
+    }
+
+
+    /*
+     * The error message is always inserted after the FIELD CONTAINER
+     * (.dv-field / .dv-check-group), never after the <input> itself —
+     * doing the latter would break the "input + label" adjacent-sibling
+     * CSS selector that the floating label depends on.
+     */
+    function fieldErrorEl(container) {
+
+        let msg = container.nextElementSibling;
+
+        if (!msg || !msg.classList.contains("dv-field-error")) {
+
+            msg = document.createElement("span");
+            msg.className = "dv-field-error";
+            container.insertAdjacentElement("afterend", msg);
+
+        }
+
+        return msg;
+
+    }
+
+
+    function markInvalid(container, message) {
+
+        container.classList.add("is-invalid");
+
+        const msg = fieldErrorEl(container);
+
+        msg.textContent = message;
+        msg.classList.add("is-visible");
+
+    }
+
+
+    function clearInvalid(container) {
+
+        container.classList.remove("is-invalid");
+
+        const msg = container.nextElementSibling;
+
+        if (msg && msg.classList.contains("dv-field-error")) {
+
+            msg.classList.remove("is-visible");
+
+        }
+
+    }
+
+
+    function clearPanelErrors(panel) {
+
+        panel.querySelectorAll(".dv-field.is-invalid").forEach(clearInvalid);
+
+        panel.querySelectorAll(".dv-check-group.is-invalid").forEach(clearInvalid);
+
+    }
+
+
+    function validateCurrentStep() {
+
+        const panel = panels[currentStep];
+
+        if (!panel) {
+            return true;
+        }
+
+
+        clearPanelErrors(panel);
+
+        let firstInvalid = null;
+
+
+        // Text / select / date / tel / textarea fields
+        const fields = panel.querySelectorAll(
+            ".dv-field input:not([type=radio]):not([type=checkbox])[required], " +
+            ".dv-field select[required], " +
+            ".dv-field textarea[required]"
+        );
+
+        fields.forEach(function(field) {
+
+            if (!field.value.trim()) {
+
+                markInvalid(field.closest(".dv-field"), "This field is required.");
+
+                if (!firstInvalid) {
+                    firstInvalid = field;
+                }
+
+            }
+
+        });
+
+
+        // Required radio groups (e.g. time slot, pooja items, payment method)
+        const seenGroups = {};
+
+        panel.querySelectorAll('input[type="radio"][required]').forEach(function(radio) {
+
+            const name = radio.name;
+
+            if (seenGroups[name]) {
+                return;
+            }
+
+            seenGroups[name] = true;
+
+            const groupChecked = panel.querySelector(
+                'input[type="radio"][name="' + name + '"]:checked'
+            );
+
+            if (!groupChecked) {
+
+                const group = radio.closest(".dv-check-group") || radio.parentElement;
+
+                markInvalid(group, "Please select an option to continue.");
+
+                if (!firstInvalid) {
+                    firstInvalid = radio;
+                }
+
+            }
+
+        });
+
+
+        if (firstInvalid) {
+
+            firstInvalid.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            if (typeof firstInvalid.focus === "function") {
+                firstInvalid.focus({ preventScroll: true });
+            }
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    // Clear a field's error state as soon as the devotee fixes it.
+    form.addEventListener("input", function(e) {
+
+        const field = e.target.closest(".dv-field");
+
+        if (field && field.classList.contains("is-invalid") && e.target.value.trim()) {
+
+            clearInvalid(field);
+
+        }
+
+    });
+
+    form.addEventListener("change", function(e) {
+
+        if (e.target.type !== "radio") {
+            return;
+        }
+
+        const group = e.target.closest(".dv-check-group.is-invalid");
+
+        if (group) {
+
+            clearInvalid(group);
+
+        }
+
+    });
+
+
+    form.querySelectorAll("[data-dv-next]").forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    if (!validateCurrentStep()) {
+                        return;
+                    }
+
+
+                    updateSummary();
+
+
+                    if (currentStep < panels.length - 2) {
+
+                        showStep(
+                            currentStep + 1
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    form.querySelectorAll("[data-dv-prev]").forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    if (currentStep > 0) {
+
+                        showStep(
+                            currentStep - 1
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    /*
+     * Prevent accidental double payment.
+     */
+    form.addEventListener(
+        "submit",
+        function() {
+
+            const button =
+                document.getElementById(
+                    "paymentSubmitButton"
+                );
+
+            if (button) {
+
+                button.disabled = true;
+
+                button.innerHTML =
+                    "Processing Payment...";
+
+            }
+
+        }
+    );
+
+
+    /*
+     * Minimum booking date:
+     * tomorrow.
+     */
+    const dateInput =
+        document.getElementById("bookingDate");
+
+    if (dateInput) {
+
+        const tomorrow =
+            new Date();
+
+        tomorrow.setDate(
+            tomorrow.getDate() + 1
+        );
+
+
+        const year =
+            tomorrow.getFullYear();
+
+        const month =
+            String(
+                tomorrow.getMonth() + 1
+            ).padStart(2, "0");
+
+        const day =
+            String(
+                tomorrow.getDate()
+            ).padStart(2, "0");
+
+
+        dateInput.min =
+            year + "-" + month + "-" + day;
+
+    }
+
+
+    showStep(0);
+
+});
+
+</script>
+
+{% endblock %}

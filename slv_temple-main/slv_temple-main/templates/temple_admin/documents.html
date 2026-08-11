@@ -1,0 +1,63 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Documents — Temple Admin Portal{% endblock %}
+{% block page_title %}Documents{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Documents</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad">
+  <div class="ta-doc-item">
+    <span class="ta-doc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+    <div class="ta-doc-body">
+      <strong>Temple Registration Document</strong>
+      <span>Submitted 1 Jul 2026</span>
+    </div>
+    <span class="ta-doc-status ta-doc-status--verified"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Verified</span>
+  </div>
+
+  <div class="ta-doc-item">
+    <span class="ta-doc-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+    <div class="ta-doc-body">
+      <strong>Trust / Management Document</strong>
+      <span>Submitted 1 Jul 2026</span>
+    </div>
+    <span class="ta-doc-status ta-doc-status--verified"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Verified</span>
+  </div>
+
+  <div class="ta-doc-item">
+    <span class="ta-doc-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg></span>
+    <div class="ta-doc-body">
+      <strong>Temple Certificate</strong>
+      <span>Submitted 3 Jul 2026</span>
+    </div>
+    <span class="ta-doc-status ta-doc-status--pending"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Pending Review</span>
+  </div>
+
+  <div class="ta-doc-item">
+    <span class="ta-doc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h6M14 13h6M4 18h16"/></svg></span>
+    <div class="ta-doc-body">
+      <strong>Admin Identity Document</strong>
+      <span>Submitted 1 Jul 2026 — needs re-upload, expired</span>
+    </div>
+    <span class="ta-doc-status ta-doc-status--rejected"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Action Needed</span>
+  </div>
+</div>
+
+<div class="ta-section" style="margin-top:20px;">
+  <div class="ta-card ta-card-pad">
+    <h3>Upload New Document</h3>
+    <div class="ta-upload" style="margin-top:12px;">
+      <input type="file">
+      <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
+      <div><strong data-ta-upload-text>Click to upload a document</strong></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

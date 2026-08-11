@@ -1,0 +1,137 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}All Priests{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="page-eyebrow">Platform Admin</div>
+      <div class="page-title">All Priests</div>
+      <div class="page-count">{{ total_count }} priest{{ total_count|pluralize }} registered</div>
+    </div>
+
+    <form class="search-form" method="get">
+      <input class="search-input" type="text" name="q" value="{{ query }}" placeholder="Search name, phone, or email">
+      <button class="search-btn" type="submit">Search</button>
+      {% if query %}<a class="clear-link" href="{% url 'base:priests_list' %}">Clear</a>{% endif %}
+    </form>
+  </div>
+
+  <div class="list-panel">
+    {% if page_obj.object_list %}
+      <div class="table-scroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Priest</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Languages</th>
+            <th>Specializations</th>
+            <th>Locations</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for priest in page_obj %}
+            <tr>
+              <td data-label="Priest">
+                <div class="cell-person">
+                  <div class="cell-avatar">
+                    {% if priest.profile_photo %}
+                      <img src="{{ priest.profile_photo.url }}" alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}" style="width:100%;height:100%;object-fit:cover;border-radius:9px;">
+                    {% else %}
+                      {{ priest.profile.user.first_name|default:priest.profile.user.username|first|upper }}
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div class="cell-name">{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</div>
+                    <div class="cell-sub">@{{ priest.profile.user.username }}</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Phone">{{ priest.profile.phone_number|default:"—" }}</td>
+              <td data-label="Email">{{ priest.profile.user.email|default:"—" }}</td>
+              <td data-label="Languages">{{ priest.languages|default:"—" }}</td>
+              <td data-label="Specializations">{{ priest.specializations|default:"—" }}</td>
+              <td data-label="Locations">{{ priest.service_locations|default:"—" }}</td>
+              <td data-label="Status">
+                {% if priest.status == "pending" %}
+                  <span class="status-tag pending">Pending Approval</span>
+                {% elif priest.status == "approved" %}
+                  <span class="status-tag ok">Approved</span>
+                {% elif priest.status == "hold" %}
+                  <span class="status-tag hold">On Hold</span>
+                {% elif priest.status == "rejected" %}
+                  <span class="status-tag warn">Rejected</span>
+                {% else %}
+                  <span class="status-tag role">{{ priest.get_status_display }}</span>
+                {% endif %}
+              </td>
+              <td data-label="Action">
+                <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;">
+                  {% if priest.status != "approved" %}
+                    <form method="post" action="{% url 'base:approve_priest' priest.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:11px;">Approve</button>
+                    </form>
+                  {% endif %}
+                  {% if priest.status != "hold" %}
+                    <form method="post" action="{% url 'base:hold_priest' priest.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:11px;">Hold</button>
+                    </form>
+                  {% endif %}
+                  {% if priest.status != "rejected" %}
+                    <form method="post" action="{% url 'base:reject_priest' priest.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:11px;">Reject</button>
+                    </form>
+                  {% endif %}
+                  <form method="post" action="{% url 'base:delete_priest' priest.pk %}" onsubmit="return confirm('Are you sure you want to delete this priest?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline" style="padding:4px 10px;font-size:11px;color:#b42318;">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if page_obj.has_previous %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">&larr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&larr;</span>
+          {% endif %}
+
+          {% for num in elided_range %}
+            {% if num == page_obj.paginator.ELLIPSIS %}
+              <span class="page-ellipsis">&hellip;</span>
+            {% elif num == page_obj.number %}
+              <span class="page-link current" aria-current="page">{{ num }}</span>
+            {% else %}
+              <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ num }}">{{ num }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">&rarr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&rarr;</span>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M6 8c0-2 2-4 6-4s6 2 6 4"/></svg></div>
+        <div class="title">No priests found</div>
+        <div class="sub">{% if query %}No results for "{{ query }}". Try a different search.{% else %}No priests have registered yet.{% endif %}</div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

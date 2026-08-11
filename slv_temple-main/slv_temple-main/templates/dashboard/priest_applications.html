@@ -1,0 +1,538 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Priest Applications{% endblock %}
+{% block breadcrumb %}Priest Applications{% endblock %}
+
+{% block content %}
+
+<style>
+    .priest-app-page {
+        width: 100%;
+    }
+
+    .priest-app-header {
+        margin-bottom: 24px;
+    }
+
+    .priest-app-header h2 {
+        margin: 0 0 6px;
+        color: var(--ink);
+        font-size: 26px;
+    }
+
+    .priest-app-header p {
+        margin: 0;
+        color: var(--ink-faint);
+        font-size: 14px;
+    }
+
+    .priest-app-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .priest-application-card {
+        background: var(--cream-card, #FFFDF8);
+        border: 1px solid var(--soft-beige, #e8e1d5);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(53, 39, 31, .06);
+        transition: .25s ease;
+    }
+
+    .priest-application-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    }
+
+    .priest-profile-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .priest-photo,
+    .priest-avatar {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        border-radius: 50%;
+    }
+
+    .priest-photo {
+        object-fit: cover;
+        border: 2px solid rgba(201, 162, 75, 0.35);
+    }
+
+    .priest-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--maroon, #7A1526), var(--maroon-deep, #5A0E1B));
+        color: var(--gold-bright, #E8C878);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 24px;
+        font-weight: 700;
+        border: 1.5px solid rgba(201, 162, 75, 0.35);
+    }
+
+    .priest-profile-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .priest-name {
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 700;
+        word-break: break-word;
+    }
+
+    .priest-phone {
+        margin-top: 4px;
+        color: var(--ink-faint);
+        font-size: 13px;
+        word-break: break-word;
+    }
+
+    .priest-status {
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .priest-status.pending {
+        background: var(--warning-tint, #FBF0D8);
+        color: var(--warning, #9C7A32);
+    }
+
+    .priest-status.approved {
+        background: var(--success-tint, #E8F2EC);
+        color: var(--success, #3E7A56);
+    }
+
+    .priest-status.rejected {
+        background: var(--danger-tint, #FBEAE8);
+        color: var(--danger, #9A3B35);
+    }
+
+    .priest-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .priest-detail {
+        padding: 13px;
+        border-radius: 11px;
+        background: rgba(53, 39, 31, .035);
+    }
+
+    .priest-detail.full {
+        grid-column: 1 / -1;
+    }
+
+    .priest-detail-label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--ink-faint);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .priest-detail-value {
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+    .priest-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .priest-actions form {
+        margin: 0;
+    }
+
+    .priest-action-btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 17px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .priest-approve {
+        background: var(--success, #3E7A56);
+        color: #fff;
+    }
+
+    .priest-approve:hover {
+        background: #336347;
+    }
+
+    .priest-reject {
+        background: var(--danger, #9A3B35);
+        color: #fff;
+    }
+
+    .priest-reject:hover {
+        background: #7E2F2A;
+    }
+
+    .priest-empty {
+        padding: 60px 20px;
+        background: var(--cream-card, #FFFDF8);
+        border: 1px solid var(--soft-beige, #e8e1d5);
+        border-radius: 18px;
+        text-align: center;
+    }
+
+    .priest-empty h3 {
+        margin-bottom: 8px;
+        color: var(--ink);
+    }
+
+    .priest-empty p {
+        color: var(--ink-faint);
+        font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+        .priest-app-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .priest-app-header h2 {
+            font-size: 22px;
+        }
+
+        .priest-application-card {
+            padding: 17px;
+        }
+
+        .priest-profile-top {
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .priest-status {
+            margin-left: 0;
+        }
+
+        .priest-details {
+            grid-template-columns: 1fr;
+        }
+
+        .priest-detail.full {
+            grid-column: auto;
+        }
+
+        .priest-actions {
+            flex-direction: column;
+        }
+
+        .priest-actions form,
+        .priest-action-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="priest-app-page">
+
+    <!-- HEADER -->
+
+    <div class="priest-app-header">
+
+        <h2>Priest Applications</h2>
+
+        <p>
+            Review priest profiles and approve or reject applications.
+        </p>
+
+    </div>
+
+
+    <!-- APPLICATIONS -->
+
+    {% if applications %}
+
+        <div class="priest-app-grid">
+
+            {% for application in applications %}
+
+                <div class="priest-application-card">
+
+                    <!-- PROFILE HEADER -->
+
+                    <div class="priest-profile-top">
+
+                        {% if application.profile_photo %}
+
+                            <img
+                                src="{{ application.profile_photo.url }}"
+                                class="priest-photo"
+                                alt="Priest Profile"
+                            >
+
+                        {% else %}
+
+                            <div class="priest-avatar">
+
+                                {{ application.profile.user.first_name|default:application.profile.user.username|slice:":1"|upper }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="priest-profile-info">
+
+                            <div class="priest-name">
+
+                                {{ application.profile.user.get_full_name|default:application.profile.user.username }}
+
+                            </div>
+
+                            <div class="priest-phone">
+
+                                {{ application.profile.phone_number|default:application.profile.user.username }}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        {% if application.status == "approved" %}
+
+                            <span class="priest-status approved">
+                                Approved
+                            </span>
+
+                        {% elif application.status == "rejected" %}
+
+                            <span class="priest-status rejected">
+                                Rejected
+                            </span>
+
+                        {% else %}
+
+                            <span class="priest-status pending">
+                                Pending Approval
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- DETAILS -->
+
+                    <div class="priest-details">
+
+                        <!-- LANGUAGES -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                Languages
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.languages|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- SERVICE LOCATIONS -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                Service Locations
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.service_locations|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- SPECIALIZATIONS -->
+
+                        <div class="priest-detail full">
+
+                            <span class="priest-detail-label">
+                                Specializations
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.specializations|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- BANK -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                Bank Name
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.bank_name|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACCOUNT HOLDER -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                Account Holder
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.account_holder_name|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACCOUNT NUMBER -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                Account Number
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.account_number|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- IFSC -->
+
+                        <div class="priest-detail">
+
+                            <span class="priest-detail-label">
+                                IFSC Code
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.ifsc_code|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- UPI -->
+
+                        <div class="priest-detail full">
+
+                            <span class="priest-detail-label">
+                                UPI ID
+                            </span>
+
+                            <div class="priest-detail-value">
+                                {{ application.upi_id|default:"Not provided" }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    {% if application.status == "pending" %}
+
+                        <div class="priest-actions">
+
+                            <form
+                                method="POST"
+                                action="{% url 'base:approve_priest' application.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="priest-action-btn priest-approve"
+                                >
+                                    Approve Priest
+                                </button>
+
+                            </form>
+
+
+                            <form
+                                method="POST"
+                                action="{% url 'base:reject_priest' application.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="priest-action-btn priest-reject"
+                                >
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="priest-empty">
+
+            <h3>No Priest Applications</h3>
+
+            <p>
+                There are currently no priest applications to review.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

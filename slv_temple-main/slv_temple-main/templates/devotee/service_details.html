@@ -1,0 +1,98 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Satyanarayana Pooja — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <h1>Satyanarayana Pooja</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-hero-grid">
+
+      <div class="dv-reveal">
+        <img src="{% static 'images/1.png' %}" alt="Satyanarayana Pooja" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); box-shadow:var(--shadow-md);">
+        <div class="dv-grid dv-grid--4" style="margin-top:14px; gap:12px;">
+          <img src="{% static 'images/2.png' %}" alt="" style="aspect-ratio:1/1; object-fit:cover; border-radius:var(--r-sm);">
+          <img src="{% static 'images/3.png' %}" alt="" style="aspect-ratio:1/1; object-fit:cover; border-radius:var(--r-sm);">
+          <img src="{% static 'images/11.png' %}" alt="" style="aspect-ratio:1/1; object-fit:cover; border-radius:var(--r-sm);">
+          <img src="{% static 'images/12.png' %}" alt="" style="aspect-ratio:1/1; object-fit:cover; border-radius:var(--r-sm);">
+        </div>
+
+        <div style="margin-top:36px;">
+          <h3>About this pooja</h3>
+          <p>The Satyanarayana Pooja is performed to seek blessings from Lord Vishnu for prosperity, well-being and the fulfillment of wishes. It is commonly performed on auspicious occasions — housewarmings, birthdays, anniversaries, or simply as an act of gratitude.</p>
+          <h3 style="margin-top:28px;">What's included</h3>
+          <div class="dv-grid dv-grid--2" style="gap:12px;">
+            <div class="dv-flex dv-gap-sm"><span class="dv-icon-badge" style="width:34px;height:34px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg></span><span>Verified, experienced priest</span></div>
+            <div class="dv-flex dv-gap-sm"><span class="dv-icon-badge" style="width:34px;height:34px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg></span><span>Complete pooja samagri</span></div>
+            <div class="dv-flex dv-gap-sm"><span class="dv-icon-badge" style="width:34px;height:34px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg></span><span>Prasadam arrangement guidance</span></div>
+            <div class="dv-flex dv-gap-sm"><span class="dv-icon-badge" style="width:34px;height:34px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg></span><span>Choice of language</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dv-reveal">
+        <div class="dv-wizard-card" style="position:sticky; top:calc(var(--nav-height) + 20px);">
+          <div class="dv-flex dv-flex--between" style="margin-bottom:6px;">
+            <span class="dv-badge dv-badge--completed">Bestseller</span>
+            <div class="dv-testimonial-stars" style="margin:0;">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg>
+              <span style="font-size:0.82rem; color:var(--text-muted); margin-left:4px;">4.9 (860)</span>
+            </div>
+          </div>
+          <h2 style="margin-bottom:4px;">Satyanarayana Pooja</h2>
+          <p class="dv-text-muted" style="font-size:0.9rem;">Home Poojas &amp; Samskaras</p>
+          <div class="dv-summary-total" style="margin-top:0; border-top:none; padding-top:0;">
+            <strong>₹1,100</strong>
+            <span class="dv-text-muted" style="font-size:0.84rem;">onwards, samagri included</span>
+          </div>
+          <a href="{% url 'base:devotee_book_pooja' %}?flow=pooja&service=Satyanarayana+Pooja&price=%E2%82%B91%2C100&duration=1+Hour" class="dv-btn dv-btn--primary dv-btn--block" style="margin-top:18px;">Book This Pooja</a>
+          <a href="tel:+918919929627" class="dv-btn dv-btn--outline dv-btn--block" style="margin-top:12px;">Call to Ask a Question</a>
+
+          <div style="margin-top:26px; padding-top:22px; border-top:1px solid var(--border-soft);">
+            <div class="dv-flex dv-gap-sm" style="margin-bottom:14px;">
+              <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <div>
+                <strong style="display:block; font-size:0.92rem; color:var(--text-heading);">Panditji Sharma</strong>
+                <span style="font-size:0.78rem; color:var(--text-muted);">18 yrs experience · Kannada, Hindi, Sanskrit</span>
+              </div>
+            </div>
+            <p class="dv-mb-0" style="font-size:0.82rem; color:var(--text-muted);">Exact priest assignment is confirmed after booking, based on your date and location.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dv-section dv-section--alt">
+  <div class="dv-container">
+    <div class="dv-section-head dv-section-head--center dv-reveal">
+      <div class="devotee-eyebrow">You may also like</div>
+      <h2>Related services</h2>
+    </div>
+    <div class="dv-grid dv-grid--4">
+      {% for p in "2356" %}
+      <a href="{% url 'base:devotee_service_details' %}" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media" style="aspect-ratio:1/1;"><img src="{% static 'images/'|add:p|add:'.png' %}" alt="Related service"></div>
+        <div class="dv-service-card-body">
+          <h4>Ganapathi Homa</h4>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">From ₹2,000</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Temple Profile — Temple Admin Portal{% endblock %}
+{% block page_title %}Temple Profile{% endblock %}
+
+{% block content %}
+
+<div class="ta-card">
+  <div class="ta-detail-media" style="aspect-ratio:21/9;"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="Sri Venkateshwara Temple"></div>
+  <div class="ta-card-pad" style="text-align:center;">
+    <h2 class="ta-mb-0">Sri Venkateshwara Temple</h2>
+    <span class="ta-verified" style="margin-top:6px;"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Verified Temple</span>
+  </div>
+</div>
+
+<div class="ta-section" style="margin-top:20px;">
+  <div class="ta-card ta-card-pad">
+    <h3>Overview</h3>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</span><span class="ta-list-row-value">Jayanagar, Bengaluru, Karnataka</span></div>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Contact</span><span class="ta-list-row-value">+91 80 4123 5678</span></div>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Temple Timings</span><span class="ta-list-row-value">6:00 AM – 12:30 PM, 4:00 PM – 8:30 PM</span></div>
+    <div class="ta-list-row"><span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Established</span><span class="ta-list-row-value">1962</span></div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <h3>Description</h3>
+    <p class="ta-mb-0" style="margin-top:8px;">Sri Venkateshwara Temple is a centuries-old shrine dedicated to Lord Venkateshwara, serving the local community with daily poojas, weekly abhishekams and seasonal festivals following Vaikhanasa Agama tradition.</p>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <h3>Deities</h3>
+    <div class="ta-tag-list">
+      <span class="ta-tag">Sri Venkateshwara</span>
+      <span class="ta-tag">Sri Padmavathi Devi</span>
+      <span class="ta-tag">Sri Ganesha</span>
+    </div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <h3>Languages</h3>
+    <div class="ta-tag-list">
+      <span class="ta-tag">Kannada</span>
+      <span class="ta-tag">Sanskrit</span>
+      <span class="ta-tag">Telugu</span>
+    </div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <h3>Services Offered</h3>
+    <div class="ta-tag-list">
+      <span class="ta-tag">Daily Pooja</span>
+      <span class="ta-tag">Special Pooja</span>
+      <span class="ta-tag">Rudrabhisheka</span>
+      <span class="ta-tag">Ganapathi Homa</span>
+      <span class="ta-tag">Navagraha Homa</span>
+    </div>
+  </div>
+</div>
+
+<div class="ta-btn-row">
+  <a href="{% url 'base:temple_admin_settings' %}" class="ta-btn ta-btn--primary">Edit Temple Profile</a>
+</div>
+
+{% endblock %}

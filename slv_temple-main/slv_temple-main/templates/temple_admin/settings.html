@@ -1,0 +1,75 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Settings — Temple Admin Portal{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Settings</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Edit Profile</h3>
+  <div class="ta-form-row ta-form-row--2" style="margin-top:14px;">
+    <div class="ta-field"><input type="text" placeholder=" " value="Ravi Shankar Rao"><label>Full Name</label></div>
+    <div class="ta-field"><input type="tel" placeholder=" " value="+91 98450 67890"><label>Mobile Number</label></div>
+  </div>
+  <div class="ta-form-row">
+    <div class="ta-field"><input type="email" placeholder=" " value="ravi.rao@svtemple.org"><label>Email Address</label></div>
+  </div>
+  <div class="ta-btn-row">
+    <button type="button" class="ta-btn ta-btn--primary">Save Changes</button>
+  </div>
+</div>
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Language</h3>
+  <div class="ta-form-row" style="margin-top:14px;">
+    <div class="ta-field">
+      <select class="has-value">
+        <option>English</option>
+        <option>ಕನ್ನಡ (Kannada)</option>
+        <option>తెలుగు (Telugu)</option>
+        <option>தமிழ் (Tamil)</option>
+      </select>
+      <label>App Language</label>
+    </div>
+  </div>
+</div>
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Notification Preferences</h3>
+  <div class="ta-list-row">
+    <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>Priest Request Updates</span>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+  <div class="ta-list-row">
+    <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Booking Alerts</span>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+  <div class="ta-list-row">
+    <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.35A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg>Consultancy Updates</span>
+    <label class="ta-toggle"><input type="checkbox" checked><span class="ta-toggle-track"></span></label>
+  </div>
+  <div class="ta-list-row">
+    <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>SMS Notifications</span>
+    <label class="ta-toggle"><input type="checkbox"><span class="ta-toggle-track"></span></label>
+  </div>
+</div>
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Security</h3>
+  <div class="ta-list-row">
+    <span class="ta-list-row-label"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Change Password</span>
+    <svg class="ta-list-row-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+  </div>
+</div>
+
+<div class="ta-btn-row">
+  <a href="{% url 'base:logout' %}" class="ta-btn ta-btn--danger">Sign Out</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Samskaras{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Services</span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Samskaras</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Samskaras</h1>
+    <p class="page-subtitle">Manage life-cycle rituals from birth to marriage and beyond.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-primary" onclick="openDrawer('samskaraDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add Samskara
+    </button>
+  </div>
+</div>
+
+<div class="service-grid animate-in">
+
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/home-poojas-sanskars.jpg' %}" class="service-card-img" alt="Namakarana" loading="lazy">
+      <div class="service-card-index">01</div>
+      <div class="service-card-icon-badge">
+        👶
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Namakarana</h3>
+        <div class="service-card-price">&#8377;2,100</div>
+      </div>
+      <p class="service-card-desc">Sacred naming ceremony performed on the 11th or 12th day after birth as per Vedic tradition.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('samskaraDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/gallery-sacred-aarti.jpg' %}" class="service-card-img" alt="Annaprashana" loading="lazy">
+      <div class="service-card-index">02</div>
+      <div class="service-card-icon-badge">
+        🍚
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Annaprashana</h3>
+        <div class="service-card-price">&#8377;3,100</div>
+      </div>
+      <p class="service-card-desc">First solid food feeding ceremony (rice initiation) marking a significant milestone in the child's life.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('samskaraDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/gallery-traditional-thali.jpg' %}" class="service-card-img" alt="Upanayana" loading="lazy">
+      <div class="service-card-index">03</div>
+      <div class="service-card-icon-badge">
+        📿
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Upanayana</h3>
+        <div class="service-card-price">&#8377;11,000</div>
+      </div>
+      <p class="service-card-desc">Sacred thread ceremony marking a boy's initiation into Vedic education and spiritual life.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('samskaraDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-card-image-wrap">
+      <img src="{% static 'images/temple/temple-ceremony.jpg' %}" class="service-card-img" alt="Vivaha" loading="lazy">
+      <div class="service-card-index">04</div>
+      <div class="service-card-icon-badge">
+        💒
+      </div>
+    </div>
+    <div class="service-card-body">
+      <div>
+        <h3 class="service-card-title">Vivaha (Marriage)</h3>
+        <div class="service-card-price">&#8377;51,000</div>
+      </div>
+      <p class="service-card-desc">Traditional Vedic marriage ceremony with full sapta-padi, mangalya dharanam, and all customary rites.</p>
+      <div class="service-card-actions">
+        <button class="btn btn-outline" onclick="openDrawer('samskaraDrawer')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+        <button class="btn btn-outline" style="color: var(--ink-soft);">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn-icon-del" title="Delete">
+          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('samskaraDrawer')"></div>
+<div class="drawer" id="samskaraDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Manage Samskara</h2>
+      <p class="drawer-subtitle">Configure life cycle ritual details.</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('samskaraDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <form class="premium-form">
+
+      <div class="form-group">
+        <label class="form-label">Service Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Namakarana">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input type="number" class="form-input" placeholder="e.g. 2100">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-input"><option>Birth Rites</option><option>Childhood</option><option>Coming of Age</option><option>Marriage</option><option>Last Rites</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input form-textarea" rows="4" placeholder="Detailed description..."></textarea>
+      </div>
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-outline" onclick="closeDrawer('samskaraDrawer')">Cancel</button>
+    <button class="btn btn-primary">Save Changes</button>
+  </div>
+</div>
+
+
+<script>
+function openDrawer(id) {
+  document.getElementById(id).classList.add('active');
+  document.getElementById('drawerOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(id) {
+  document.getElementById(id).classList.remove('active');
+  document.getElementById('drawerOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+
+{% endblock %}

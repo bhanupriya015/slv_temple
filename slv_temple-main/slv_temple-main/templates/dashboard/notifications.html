@@ -1,0 +1,129 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Notifications{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Notifications</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Notifications</h1>
+    <p class="page-subtitle">Send announcements and manage system alerts.</p>
+  </div>
+  <div class="page-header-actions">
+    <button class="btn btn-primary" onclick="openDrawer('notificationDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Create Notification
+    </button>
+  </div>
+</div>
+
+<div class="card animate-in" style="max-width: 800px; margin: 0 auto;">
+  <div class="card-header">
+    <h3 class="card-title">Recent Notifications</h3>
+    <button class="btn btn-outline btn-sm">Mark All as Read</button>
+  </div>
+  <div class="card-body card-body-flush">
+    {% for i in "12345" %}
+    <div style="padding: 20px 24px; border-bottom: 1px solid var(--soft-beige); display: flex; gap: 16px; align-items: flex-start; transition: background var(--dur-fast); {% if forloop.counter <= 2 %}background: rgba(201,162,75,0.03);{% endif %}">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: {% if forloop.counter == 1 %}var(--gold-tint){% elif forloop.counter == 2 %}var(--success-tint){% else %}var(--cream){% endif %}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--soft-beige);">
+        {% if forloop.counter == 1 %}
+        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: var(--gold-deep); fill: none;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        {% elif forloop.counter == 2 %}
+        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: var(--success); fill: none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke: var(--ink-soft); fill: none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {% endif %}
+      </div>
+      <div style="flex: 1;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+          <div style="font-weight: 600; color: var(--ink);">
+            {% if forloop.counter == 1 %}New Donation Received
+            {% elif forloop.counter == 2 %}Booking Confirmed
+            {% else %}System Update{% endif %}
+          </div>
+          <div style="font-size: 11px; color: var(--ink-faint);">
+            {% if forloop.counter == 1 %}2 mins ago
+            {% elif forloop.counter == 2 %}1 hour ago
+            {% else %}Yesterday{% endif %}
+          </div>
+        </div>
+        <div style="font-size: 13px; color: var(--ink-soft); line-height: 1.5;">
+          {% if forloop.counter == 1 %}A new donation of ₹10,000 was received for the Annadanam campaign from Rahul Sharma.
+          {% elif forloop.counter == 2 %}Griha Pravesh booking #BK-4091 has been confirmed and assigned to Acharya Vidyasagar.
+          {% else %}The platform will undergo scheduled maintenance on Sunday at 2:00 AM IST. Expect 30 mins of downtime.{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Drawer for Create Notification -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer('notificationDrawer')"></div>
+<div class="drawer" id="notificationDrawer">
+  <div class="drawer-header">
+    <div>
+      <h2 class="drawer-title">Create Notification</h2>
+      <p class="drawer-subtitle">Send alerts to users on the platform.</p>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer('notificationDrawer')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <form class="premium-form">
+      <div class="form-group">
+        <label class="form-label">Send To</label>
+        <select class="form-input" style="appearance: none; background: var(--white) url('data:image/svg+xml;utf8,<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23333\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"/></svg>') no-repeat right 12px center/16px;">
+          <option>All Users</option>
+          <option>All Priests</option>
+          <option>All Devotees</option>
+          <option>Specific Temple Admins</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-input" placeholder="e.g. System Maintenance Notice">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" rows="6" placeholder="Enter the notification message..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Notification Type</label>
+        <div style="display: flex; gap: 12px;">
+          <label style="flex: 1; border: 1px solid var(--soft-beige); border-radius: var(--r-md); padding: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="radio" name="type" checked>
+            <span style="font-size: 13px; font-weight: 600;">Info</span>
+          </label>
+          <label style="flex: 1; border: 1px solid var(--soft-beige); border-radius: var(--r-md); padding: 12px; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="radio" name="type">
+            <span style="font-size: 13px; font-weight: 600;">Alert / Warning</span>
+          </label>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn btn-outline" onclick="closeDrawer('notificationDrawer')">Cancel</button>
+    <button class="btn btn-primary">Send Notification</button>
+  </div>
+</div>
+
+<script>
+function openDrawer(id) {
+  document.getElementById(id).classList.add('active');
+  document.getElementById('drawerOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer(id) {
+  document.getElementById(id).classList.remove('active');
+  document.getElementById('drawerOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+</script>
+{% endblock %}

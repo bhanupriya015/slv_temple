@@ -1,0 +1,105 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Agama Training — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Agama Training</h1>
+        <p>Courses taught by senior Acharyas</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-grid dv-grid--3">
+
+      <div class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/priest-training-group.jpeg' %}" alt="Agama Foundation"></div>
+        <div class="dv-service-card-body">
+          <h4>Agama Foundation</h4>
+          <p>An introduction to Agama Shastra, temple worship structure and daily ritual practice.</p>
+          <div class="dv-summary-row"><span>Duration</span><span>8 weeks</span></div>
+          <div class="dv-summary-row"><span>Trainer</span><span>Acharya Venkatesh</span></div>
+          <div class="dv-summary-row"><span>Language</span><span>Kannada, Sanskrit</span></div>
+          <div class="dv-service-card-foot">
+            <span class="dv-service-card-price">₹4,999</span>
+            <a href="{% url 'base:devotee_book_pooja' %}?flow=agama&service=Agama+Foundation&price=%E2%82%B94%2C999&duration=8+weeks" class="dv-btn dv-btn--primary dv-btn--sm">Enroll</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" alt="Advanced Ritual Practice"></div>
+        <div class="dv-service-card-body">
+          <h4>Advanced Ritual Practice</h4>
+          <p>Deep-dive into homas, abhishekas and festival procedures.</p>
+          <div class="dv-summary-row"><span>Duration</span><span>12 weeks</span></div>
+          <div class="dv-summary-row"><span>Trainer</span><span>Acharya Subramanya</span></div>
+          <div class="dv-summary-row"><span>Language</span><span>Sanskrit, Telugu</span></div>
+          <div class="dv-service-card-foot">
+            <span class="dv-service-card-price">₹8,999</span>
+            <a href="{% url 'base:devotee_book_pooja' %}?flow=agama&service=Advanced+Ritual+Practice&price=%E2%82%B98%2C999&duration=12+weeks" class="dv-btn dv-btn--primary dv-btn--sm">Enroll</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media"><img src="{% static 'images/temple/temple-services-projects.jpg' %}" alt="Temple Administration"></div>
+        <div class="dv-service-card-body">
+          <h4>Temple Administration</h4>
+          <p>For trustees and staff — Agama compliance and festival planning.</p>
+          <div class="dv-summary-row"><span>Duration</span><span>4 weeks</span></div>
+          <div class="dv-summary-row"><span>Trainer</span><span>Acharya Ramaswamy</span></div>
+          <div class="dv-summary-row"><span>Language</span><span>English, Kannada</span></div>
+          <div class="dv-service-card-foot">
+            <span class="dv-service-card-price">₹3,499</span>
+            <a href="{% url 'base:devotee_book_pooja' %}?flow=agama&service=Temple+Administration&price=%E2%82%B93%2C499&duration=4+weeks" class="dv-btn dv-btn--primary dv-btn--sm">Enroll</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="dv-section dv-section--alt">
+  <div class="dv-container">
+    <div class="dv-section-head dv-section-head--center dv-reveal">
+      <div class="devotee-eyebrow">Our faculty</div>
+      <h2>Learn from senior Acharyas</h2>
+    </div>
+    <div class="dv-grid dv-grid--4">
+      <div class="dv-text-center dv-reveal">
+        <span class="dv-icon-badge" style="width:90px; height:90px; margin-inline:auto;"><svg viewBox="0 0 24 24" style="width:40px;height:40px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <h4 style="margin-top:14px; margin-bottom:2px;">Acharya Venkatesh</h4>
+        <p class="dv-mb-0 dv-text-muted" style="font-size:0.84rem;">Agama Shastra, 30 yrs</p>
+      </div>
+      <div class="dv-text-center dv-reveal">
+        <span class="dv-icon-badge" style="width:90px; height:90px; margin-inline:auto;"><svg viewBox="0 0 24 24" style="width:40px;height:40px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <h4 style="margin-top:14px; margin-bottom:2px;">Acharya Subramanya</h4>
+        <p class="dv-mb-0 dv-text-muted" style="font-size:0.84rem;">Homa &amp; Yagna Rituals</p>
+      </div>
+      <div class="dv-text-center dv-reveal">
+        <span class="dv-icon-badge" style="width:90px; height:90px; margin-inline:auto;"><svg viewBox="0 0 24 24" style="width:40px;height:40px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <h4 style="margin-top:14px; margin-bottom:2px;">Panditji Sharma</h4>
+        <p class="dv-mb-0 dv-text-muted" style="font-size:0.84rem;">Temple Procedures</p>
+      </div>
+      <div class="dv-text-center dv-reveal">
+        <span class="dv-icon-badge" style="width:90px; height:90px; margin-inline:auto;"><svg viewBox="0 0 24 24" style="width:40px;height:40px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <h4 style="margin-top:14px; margin-bottom:2px;">Acharya Ramaswamy</h4>
+        <p class="dv-mb-0 dv-text-muted" style="font-size:0.84rem;">Temple Administration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

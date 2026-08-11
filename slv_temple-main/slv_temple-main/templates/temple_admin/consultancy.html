@@ -1,0 +1,95 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Consultancy — Temple Admin Portal{% endblock %}
+{% block page_title %}Consultancy Requests{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Temple Consultancy</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ═══ ACTIVE REQUEST STATUS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Your Requests</h3></div>
+
+  <div class="ta-card ta-card-pad">
+    <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+      <h4 class="ta-mb-0">Kumbhabhishekam Consultancy</h4>
+      <span class="ta-badge ta-badge--received">Under Review</span>
+    </div>
+    <p class="ta-text-muted" style="font-size:0.86rem; margin:8px 0 16px;">Submitted 2 Aug 2026 · Requested for October 2026</p>
+
+    <div class="ta-timeline">
+      <div class="ta-timeline-item is-complete">
+        <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="ta-timeline-content"><strong>Submitted</strong><span>2 Aug 2026</span></div>
+      </div>
+      <div class="ta-timeline-item is-current">
+        <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <div class="ta-timeline-content"><strong>Under Review</strong><span>SLV team reviewing your request</span></div>
+      </div>
+      <div class="ta-timeline-item">
+        <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <div class="ta-timeline-content"><strong>Consultant Assigned</strong><span>Pending</span></div>
+      </div>
+      <div class="ta-timeline-item">
+        <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20"/><path d="M2 12h20"/></svg></span>
+        <div class="ta-timeline-content"><strong>In Progress</strong><span>Pending</span></div>
+      </div>
+      <div class="ta-timeline-item">
+        <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="ta-timeline-content"><strong>Completed</strong><span>Pending</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ta-section">
+  <div class="ta-card ta-card-pad">
+    <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+      <h4 class="ta-mb-0">Temple Vastu Consultation</h4>
+      <span class="ta-badge ta-badge--completed">Completed</span>
+    </div>
+    <p class="ta-text-muted ta-mb-0" style="font-size:0.86rem; margin-top:8px;">Completed 14 Jun 2026 · Consultant: Sri Narayana Acharya</p>
+  </div>
+</div>
+
+<!-- ═══ NEW REQUEST FORM ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Submit a New Request</h3></div>
+  <div class="ta-card ta-card-pad">
+    <div class="ta-form-row" style="margin-top:4px;">
+      <div class="ta-field">
+        <select>
+          <option value="" selected disabled hidden></option>
+          <option>Temple Construction</option>
+          <option>Temple Renovation</option>
+          <option>Temple Vastu</option>
+          <option>Agama Guidance</option>
+          <option>Kumbhabhishekam</option>
+          <option>Temple Management</option>
+        </select>
+        <label>Consultancy Type</label>
+      </div>
+    </div>
+    <div class="ta-form-row">
+      <div class="ta-field"><textarea placeholder=" "></textarea><label>Description</label></div>
+    </div>
+    <div class="ta-form-row ta-form-row--2">
+      <div class="ta-field"><input type="date" placeholder=" "><label>Preferred Date</label></div>
+      <div class="ta-field"><input type="text" placeholder=" "><label>Contact Person</label></div>
+    </div>
+    <div class="ta-form-row ta-form-row--2">
+      <div class="ta-field"><input type="tel" placeholder=" "><label>Phone</label></div>
+      <div class="ta-field"><input type="text" placeholder=" "><label>Additional Requirements</label></div>
+    </div>
+    <div class="ta-btn-row">
+      <button type="button" class="ta-btn ta-btn--primary">Submit Consultancy Request</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Dashboard — Priest Portal{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-greeting">Good Morning, Panditji <span>🙏</span></div>
+  <div class="pr-greeting-sub">Friday, 8 August 2026 · You have 3 bookings today</div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-stat-grid">
+  <div class="pr-stat-card">
+    <span class="pr-stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+    <span class="pr-stat-value">3</span>
+    <span class="pr-stat-label">Today's Bookings</span>
+  </div>
+  <div class="pr-stat-card">
+    <span class="pr-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+    <span class="pr-stat-value">7</span>
+    <span class="pr-stat-label">Upcoming</span>
+  </div>
+  <div class="pr-stat-card">
+    <span class="pr-stat-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+    <span class="pr-stat-value">2</span>
+    <span class="pr-stat-label">Pending Requests</span>
+  </div>
+  <div class="pr-stat-card">
+    <span class="pr-stat-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <span class="pr-stat-value">146</span>
+    <span class="pr-stat-label">Completed</span>
+  </div>
+</div>
+
+<!-- ═══ TODAY'S BOOKINGS ═══ -->
+<div class="pr-section">
+  <div class="pr-section-head"><h3>Today's Bookings</h3><a href="{% url 'base:priest_bookings' %}">See all</a></div>
+
+  <div style="display:flex; flex-direction:column; gap:14px;">
+
+    <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card pr-booking-card--today">
+      <div class="pr-booking-card-img">
+        <img src="{% static 'images/1.png' %}" alt="Satyanarayana Pooja">
+        <span class="pr-booking-card-time">10:00 AM</span>
+      </div>
+      <div class="pr-booking-card-body">
+        <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+          <h4 class="pr-mb-0">Satyanarayana Pooja</h4>
+          <span class="pr-badge pr-badge--confirmed">Confirmed</span>
+        </div>
+        <span class="pr-cat-tag pr-cat-tag--pooja" style="margin-top:6px;">Pooja</span>
+        <div class="pr-booking-card-meta">
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Ramesh Iyer</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Jayanagar, Bengaluru</span>
+          <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Priest will provide items</span>
+        </div>
+        <div class="pr-booking-card-foot">
+          <span class="pr-booking-card-price">₹1,100</span>
+          <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="{% url 'base:priest_booking_detail' %}" class="pr-booking-card pr-booking-card--today">
+      <div class="pr-booking-card-img">
+        <img src="{% static 'images/3.png' %}" alt="Ganapathi Homa">
+        <span class="pr-booking-card-time">5:30 PM</span>
+      </div>
+      <div class="pr-booking-card-body">
+        <div class="pr-flex pr-flex--between pr-flex--wrap pr-gap-sm">
+          <h4 class="pr-mb-0">Ganapathi Homa</h4>
+          <span class="pr-badge pr-badge--confirmed">Confirmed</span>
+        </div>
+        <span class="pr-cat-tag pr-cat-tag--homa" style="margin-top:6px;">Homa</span>
+        <div class="pr-booking-card-meta">
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Lakshmi Devi</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Basavanagudi, Bengaluru</span>
+          <span><svg viewBox="0 0 24 24"><path d="M20 7 12 3 4 7"/><path d="M20 7v10l-8 4-8-4V7"/><path d="M12 11v10"/><path d="M4 7l8 4 8-4"/></svg> Devotee will arrange items</span>
+        </div>
+        <div class="pr-booking-card-foot">
+          <span class="pr-booking-card-price">₹2,500</span>
+          <span class="pr-btn pr-btn--outline pr-btn--sm">View Details</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="pr-request-card">
+      <div class="pr-request-header">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>New Booking Request</span>
+      </div>
+      <div class="pr-request-media"><img src="{% static 'images/11.png' %}" alt="Griha Pravesha"></div>
+      <div class="pr-request-body">
+        <div class="pr-request-title-row">
+          <h4>Griha Pravesha</h4>
+          <span class="pr-cat-tag pr-cat-tag--samskara">Samskara</span>
+        </div>
+        <div class="pr-request-meta">
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Today, 7:15 PM</span>
+          <span><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> HSR Layout, Bengaluru</span>
+        </div>
+        <div class="pr-request-row"><span class="pr-request-row-label">Devotee</span><span class="pr-request-row-value">Suresh Kumar</span></div>
+        <div class="pr-request-row"><span class="pr-request-row-label">Pooja Items</span><span class="pr-request-row-value">Priest will provide</span></div>
+        <div class="pr-request-price">₹1,800</div>
+        <div class="pr-request-actions">
+          <a href="{% url 'base:priest_booking_detail' %}" class="pr-btn pr-btn--success">Accept Request</a>
+          <button type="button" class="pr-btn pr-btn--outline">Decline</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ QUICK ACTIONS ═══ -->
+<div class="pr-section">
+  <div class="pr-section-head"><h3>Quick Actions</h3></div>
+  <div class="pr-grid pr-grid--4">
+    <a href="{% url 'base:priest_availability' %}" class="pr-card pr-card-pad pr-text-center" style="padding:16px;">
+      <span class="pr-stat-icon" style="margin-inline:auto;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+      <div style="font-size:0.82rem; font-weight:600; color:var(--brown-800);">Set Availability</div>
+    </a>
+    <a href="{% url 'base:priest_services' %}" class="pr-card pr-card-pad pr-text-center" style="padding:16px;">
+      <span class="pr-stat-icon" style="margin-inline:auto;"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20"/><path d="M2 12h20"/></svg></span>
+      <div style="font-size:0.82rem; font-weight:600; color:var(--brown-800);">My Services</div>
+    </a>
+    <a href="{% url 'base:priest_payments' %}" class="pr-card pr-card-pad pr-text-center" style="padding:16px;">
+      <span class="pr-stat-icon" style="margin-inline:auto;"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+      <div style="font-size:0.82rem; font-weight:600; color:var(--brown-800);">Earnings</div>
+    </a>
+    <a href="{% url 'base:priest_documents' %}" class="pr-card pr-card-pad pr-text-center" style="padding:16px;">
+      <span class="pr-stat-icon" style="margin-inline:auto;"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+      <div style="font-size:0.82rem; font-weight:600; color:var(--brown-800);">Documents</div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ RECENT ACTIVITY ═══ -->
+<div class="pr-section">
+  <div class="pr-section-head"><h3>Recent Activity</h3><a href="{% url 'base:priest_notifications' %}">See all</a></div>
+  <div class="pr-card pr-card-pad">
+    <div class="pr-notif-item is-unread">
+      <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <div class="pr-notif-body">
+        <strong>New booking request — Griha Pravesha</strong>
+        <span>Suresh Kumar requested a booking for today, 7:15 PM</span>
+        <span class="pr-notif-time">20 minutes ago</span>
+      </div>
+    </div>
+    <div class="pr-notif-item">
+      <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+      <div class="pr-notif-body">
+        <strong>Payment received — ₹1,800</strong>
+        <span>Rudrabhisheka booking marked completed</span>
+        <span class="pr-notif-time">Yesterday, 6:40 PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

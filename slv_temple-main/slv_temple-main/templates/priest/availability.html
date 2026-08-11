@@ -1,0 +1,72 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Availability — Priest Portal{% endblock %}
+{% block page_title %}Availability{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Availability</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-card pr-card-pad pr-section">
+  <h3>Available Days</h3>
+  <p class="pr-text-muted" style="font-size:0.86rem;">Select the days you're generally available for bookings.</p>
+  <div class="pr-avail-days">
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Mon</span></label>
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Tue</span></label>
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Wed</span></label>
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Thu</span></label>
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Fri</span></label>
+    <label class="pr-avail-day"><input type="checkbox" checked><span>Sat</span></label>
+    <label class="pr-avail-day"><input type="checkbox"><span>Sun</span></label>
+  </div>
+
+  <h3>Working Hours</h3>
+  <p class="pr-text-muted" style="font-size:0.86rem;">Preferred time slots for accepting bookings.</p>
+  <div class="pr-time-slot-grid">
+    <label class="pr-time-slot"><input type="checkbox" checked><span>6 – 8 AM</span></label>
+    <label class="pr-time-slot"><input type="checkbox" checked><span>8 – 10 AM</span></label>
+    <label class="pr-time-slot"><input type="checkbox" checked><span>10 AM – 12 PM</span></label>
+    <label class="pr-time-slot"><input type="checkbox"><span>12 – 2 PM</span></label>
+    <label class="pr-time-slot"><input type="checkbox" checked><span>4 – 6 PM</span></label>
+    <label class="pr-time-slot"><input type="checkbox" checked><span>6 – 8 PM</span></label>
+    <label class="pr-time-slot"><input type="checkbox"><span>8 – 10 PM</span></label>
+  </div>
+</div>
+
+<div class="pr-card pr-card-pad pr-section">
+  <h3>Service Locations</h3>
+  <p class="pr-text-muted" style="font-size:0.86rem;">Areas you're willing to travel to for home services.</p>
+  <div class="pr-form-row">
+    <div class="pr-field">
+      <input type="text" placeholder=" " value="Jayanagar, Basavanagudi, HSR Layout, JP Nagar, Bengaluru">
+      <label>Service Areas</label>
+    </div>
+  </div>
+</div>
+
+<div class="pr-card pr-card-pad pr-section">
+  <div class="pr-flex pr-flex--between">
+    <h3 class="pr-mb-0">Blocked / Leave Dates</h3>
+    <button type="button" class="pr-btn pr-btn--outline pr-btn--sm">+ Add Date</button>
+  </div>
+  <div style="margin-top:12px;">
+    <div class="pr-blocked-date">
+      <span>18 Aug 2026 — Personal leave</span>
+      <span class="pr-blocked-date-remove"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+    </div>
+    <div class="pr-blocked-date">
+      <span>25–27 Aug 2026 — Out of town</span>
+      <span class="pr-blocked-date-remove"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="pr-btn-row">
+  <button type="button" class="pr-btn pr-btn--primary">Save Availability</button>
+</div>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Dashboard — Temple Admin Portal{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-greeting">Good Morning <span>🙏</span></div>
+  <div class="ta-greeting-sub">Monday, 10 August 2026 · Here's what's happening at your temple today</div>
+
+  <div class="ta-temple-card">
+    <span class="ta-temple-card-icon"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="Sri Venkateshwara Temple"></span>
+    <div class="ta-temple-card-body">
+      <strong>Sri Venkateshwara Temple</strong>
+      <span>Jayanagar, Bengaluru, Karnataka</span>
+    </div>
+    <span class="ta-verified"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Verified</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-stat-grid">
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+    <span class="ta-stat-value">12</span>
+    <span class="ta-stat-label">Today's Requests</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+    <span class="ta-stat-value">4</span>
+    <span class="ta-stat-label">Priest Requests</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2c2 3-1 4-1 7a3 3 0 0 0 6 0c0-1-.5-2-1-3 1.5 1 3 3.5 3 6a7 7 0 0 1-14 0c0-4 3-6 4-7 .5-1 1.5-2 3-3z"/></svg></span>
+    <span class="ta-stat-value">6</span>
+    <span class="ta-stat-label">Upcoming Activities</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2.5 2.5"/></svg></span>
+    <span class="ta-stat-value">3</span>
+    <span class="ta-stat-label">Pending Actions</span>
+  </div>
+</div>
+
+<!-- ═══ PENDING ACTIONS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Pending Actions</h3></div>
+  <div class="ta-card ta-card-pad">
+
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-action-row">
+      <span class="ta-action-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+      <div class="ta-action-body">
+        <strong>Priest Requirement</strong>
+        <span>3 priests requested for Navaratri Special Pooja</span>
+      </div>
+      <span class="ta-action-arrow">View →</span>
+    </a>
+
+    <a href="{% url 'base:temple_admin_consultancy' %}" class="ta-action-row">
+      <span class="ta-action-icon ta-action-icon--info"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.35A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg></span>
+      <div class="ta-action-body">
+        <strong>Consultancy Request</strong>
+        <span>Kumbhabhishekam consultancy — awaiting SLV response</span>
+      </div>
+      <span class="ta-action-arrow">View →</span>
+    </a>
+
+    <a href="{% url 'base:temple_admin_documents' %}" class="ta-action-row">
+      <span class="ta-action-icon ta-action-icon--danger"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+      <div class="ta-action-body">
+        <strong>Document Verification</strong>
+        <span>1 document requires an update</span>
+      </div>
+      <span class="ta-action-arrow">View →</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- ═══ PRIEST REQUIREMENTS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Priest Requirements</h3><a href="{% url 'base:temple_admin_priest_requests' %}">See all</a></div>
+
+  <div style="display:flex; flex-direction:column; gap:14px;">
+    <a href="{% url 'base:temple_admin_priest_request_detail' %}" class="ta-req-card">
+      <div class="ta-req-card-head">
+        <div>
+          <h4>Navaratri Special Pooja</h4>
+          <span class="ta-cat-tag ta-cat-tag--festival" style="margin-top:4px;">Festival</span>
+        </div>
+        <span class="ta-badge ta-badge--pending">Pending</span>
+      </div>
+      <div class="ta-req-card-meta">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 12 Sep, 6:00 AM</span>
+        <span><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg> Kannada</span>
+      </div>
+      <div class="ta-req-card-foot">
+        <span class="ta-req-priest-count">3 Priests Needed</span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Request</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ UPCOMING TEMPLE ACTIVITIES ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Upcoming Temple Activities</h3><a href="{% url 'base:temple_admin_festivals' %}">See all</a></div>
+  <div class="ta-card ta-card-pad">
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>12</strong><span>Sep</span></span>
+      <div class="ta-festival-body"><strong>Navaratri</strong><span>9-day festival · Special poojas each evening</span></div>
+    </div>
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>20</strong><span>Oct</span></span>
+      <div class="ta-festival-body"><strong>Deepavali Pooja</strong><span>Lakshmi Pooja · Temple lighting</span></div>
+    </div>
+    <div class="ta-festival-item">
+      <span class="ta-festival-date"><strong>04</strong><span>Nov</span></span>
+      <div class="ta-festival-body"><strong>Karthika Deepotsavam</strong><span>Monthly deepam ceremony</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REQUESTS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Recent Requests</h3><a href="{% url 'base:temple_admin_bookings' %}">See all</a></div>
+  <div class="ta-card pr-card ta-booking-card" style="display:flex;">
+    <div class="ta-booking-card-img"><img src="{% static 'images/1.png' %}" alt="Special Pooja"></div>
+    <div class="ta-booking-card-body">
+      <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+        <h4 class="ta-mb-0">Special Pooja Enquiry</h4>
+        <span class="ta-badge ta-badge--received">Received</span>
+      </div>
+      <div class="ta-booking-card-meta">
+        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Lakshmi Devi</span>
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 14 Aug, 7:00 AM</span>
+      </div>
+      <div class="ta-booking-card-foot">
+        <span></span>
+        <a href="{% url 'base:temple_admin_booking_detail' %}" class="ta-btn ta-btn--outline ta-btn--sm">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

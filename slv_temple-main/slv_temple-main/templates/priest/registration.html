@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Priest Registration — SLV Consultancy</title>
+  <meta name="description" content="Register as a priest with SLV Temple Consultancy — submit your profile for Super Admin verification.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+  <meta name="theme-color" content="#FFFBF4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/priest.css' %}">
+</head>
+
+<body class="priest" style="background:var(--ivory);">
+
+  <header style="display:flex; align-items:center; gap:10px; padding:16px; border-bottom:1px solid var(--border-soft); background:var(--bg-surface);">
+    <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+    <div>
+      <div style="font-family:var(--font-heading); font-weight:700; color:var(--text-heading); line-height:1.1;">SLV Consultancy</div>
+      <div style="font-family:var(--font-button); font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600;">Priest Registration</div>
+    </div>
+    <a href="{% url 'base:login' %}" style="margin-left:auto; font-family:var(--font-button); font-size:0.84rem; font-weight:600; color:var(--brown-800);">Already registered? Log in</a>
+  </header>
+
+  <main style="max-width:760px; margin-inline:auto; padding:24px 14px 60px;">
+
+    <div class="pr-text-center" style="margin-bottom:24px;">
+      <h1 style="font-size:1.6rem;">Join as a Priest</h1>
+      <p class="pr-text-muted pr-mb-0">Submit your profile for Super Admin verification and start receiving bookings.</p>
+    </div>
+
+    <div data-pr-wizard>
+      <div class="pr-wizard-progress">
+        <div class="pr-wizard-step is-active">
+          <span class="pr-wizard-step-num">1</span><span class="pr-wizard-step-label">Personal</span>
+        </div>
+        <div class="pr-wizard-step">
+          <span class="pr-wizard-step-num">2</span><span class="pr-wizard-step-label">Priest Info</span>
+        </div>
+        <div class="pr-wizard-step">
+          <span class="pr-wizard-step-num">3</span><span class="pr-wizard-step-label">Services</span>
+        </div>
+        <div class="pr-wizard-step">
+          <span class="pr-wizard-step-num">4</span><span class="pr-wizard-step-label">Documents</span>
+        </div>
+        <div class="pr-wizard-step">
+          <span class="pr-wizard-step-num">5</span><span class="pr-wizard-step-label">Availability</span>
+        </div>
+      </div>
+
+      <div class="pr-card pr-card-pad">
+
+        <!-- Step 1: Personal Information -->
+        <div class="pr-wizard-panel is-active">
+          <h3>Personal Information</h3>
+          <div class="pr-form-row" style="margin-top:16px;">
+            <div class="pr-field"><input type="text" placeholder=" "><label>Full Name</label></div>
+          </div>
+          <div class="pr-form-row pr-form-row--2">
+            <div class="pr-field"><input type="tel" placeholder=" "><label>Mobile Number</label></div>
+            <div class="pr-field"><input type="email" placeholder=" "><label>Email Address</label></div>
+          </div>
+          <div class="pr-form-row pr-form-row--2">
+            <div class="pr-field"><input type="date" placeholder=" "><label>Date of Birth</label></div>
+            <div class="pr-field"><input type="text" placeholder=" "><label>City / Location</label></div>
+          </div>
+          <div class="pr-upload">
+            <input type="file" accept="image/*">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <div><strong data-pr-upload-text>Upload Profile Photo</strong></div>
+          </div>
+          <div class="pr-wizard-nav">
+            <span></span>
+            <button type="button" class="pr-btn pr-btn--primary" data-pr-next>Next: Priest Information</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Priest Information -->
+        <div class="pr-wizard-panel">
+          <h3>Priest Information</h3>
+          <div class="pr-form-row pr-form-row--2" style="margin-top:16px;">
+            <div class="pr-field"><input type="text" placeholder=" "><label>Specialization</label></div>
+            <div class="pr-field"><input type="text" placeholder=" "><label>Years of Experience</label></div>
+          </div>
+          <div class="pr-form-row pr-form-row--2">
+            <div class="pr-field"><input type="text" placeholder=" "><label>Qualification</label></div>
+            <div class="pr-field"><input type="text" placeholder=" "><label>Agama Knowledge</label></div>
+          </div>
+          <div class="pr-form-row">
+            <div class="pr-field"><input type="text" placeholder=" "><label>Languages Known</label></div>
+          </div>
+          <div class="pr-form-row">
+            <div class="pr-field"><input type="text" placeholder=" "><label>Preferred Service Locations</label></div>
+          </div>
+          <div class="pr-wizard-nav">
+            <button type="button" class="pr-btn pr-btn--outline" data-pr-prev>Back</button>
+            <button type="button" class="pr-btn pr-btn--primary" data-pr-next>Next: Services</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Services -->
+        <div class="pr-wizard-panel">
+          <h3>Services You Provide</h3>
+          <p class="pr-text-muted" style="font-size:0.88rem;">Select all services you're qualified to perform.</p>
+          <div class="pr-check-group" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
+            <label class="pr-chip-option"><input type="checkbox" checked><span>Pooja</span></label>
+            <label class="pr-chip-option"><input type="checkbox" checked><span>Homas &amp; Yagnas</span></label>
+            <label class="pr-chip-option"><input type="checkbox"><span>Samskaras</span></label>
+            <label class="pr-chip-option"><input type="checkbox"><span>Temple Rituals</span></label>
+            <label class="pr-chip-option"><input type="checkbox"><span>Agama Training</span></label>
+            <label class="pr-chip-option"><input type="checkbox"><span>Temple Consultancy</span></label>
+          </div>
+          <div class="pr-wizard-nav">
+            <button type="button" class="pr-btn pr-btn--outline" data-pr-prev>Back</button>
+            <button type="button" class="pr-btn pr-btn--primary" data-pr-next>Next: Documents</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Documents -->
+        <div class="pr-wizard-panel">
+          <h3>Documents</h3>
+          <p class="pr-text-muted" style="font-size:0.88rem;">Upload the following for Super Admin verification.</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="pr-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <div><strong data-pr-upload-text>Qualification Documents</strong></div>
+            </div>
+            <div class="pr-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h6M14 13h6M4 18h16"/></svg>
+              <div><strong data-pr-upload-text>Identity Document (Aadhaar / PAN)</strong></div>
+            </div>
+            <div class="pr-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg>
+              <div><strong data-pr-upload-text>Priest / Agama Certificates</strong></div>
+            </div>
+          </div>
+          <div class="pr-wizard-nav">
+            <button type="button" class="pr-btn pr-btn--outline" data-pr-prev>Back</button>
+            <button type="button" class="pr-btn pr-btn--primary" data-pr-next>Next: Availability</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Availability -->
+        <div class="pr-wizard-panel">
+          <h3>Availability</h3>
+          <p class="pr-text-muted" style="font-size:0.88rem;">Let devotees know when you're generally available.</p>
+          <div class="pr-avail-days" style="margin-top:6px;">
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Mon</span></label>
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Tue</span></label>
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Wed</span></label>
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Thu</span></label>
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Fri</span></label>
+            <label class="pr-avail-day"><input type="checkbox" checked><span>Sat</span></label>
+            <label class="pr-avail-day"><input type="checkbox"><span>Sun</span></label>
+          </div>
+          <div class="pr-time-slot-grid">
+            <label class="pr-time-slot"><input type="checkbox" checked><span>Morning</span></label>
+            <label class="pr-time-slot"><input type="checkbox"><span>Afternoon</span></label>
+            <label class="pr-time-slot"><input type="checkbox" checked><span>Evening</span></label>
+          </div>
+          <div class="pr-wizard-nav">
+            <button type="button" class="pr-btn pr-btn--outline" data-pr-prev>Back</button>
+            <a href="{% url 'base:priest_registration_status' %}" class="pr-btn pr-btn--primary">Submit Registration</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="{% static 'js/priest.js' %}"></script>
+</body>
+
+</html>

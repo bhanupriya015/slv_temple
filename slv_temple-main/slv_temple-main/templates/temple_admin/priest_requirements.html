@@ -1,0 +1,67 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Create Priest Requirement — Temple Admin Portal{% endblock %}
+{% block page_title %}Create Priest Requirement{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div><h1>Need Priests</h1><p>Tell us what your temple needs and we'll match available priests</p></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad">
+  <h3>Requirement Details</h3>
+
+  <div class="ta-form-row" style="margin-top:16px;">
+    <div class="ta-field"><input type="text" placeholder=" "><label>Service (e.g. Navaratri Special Pooja)</label></div>
+  </div>
+
+  <div class="ta-form-row ta-form-row--2">
+    <div class="ta-field"><input type="number" min="1" placeholder=" "><label>Number of Priests</label></div>
+    <div class="ta-field">
+      <select>
+        <option value="" selected disabled hidden></option>
+        <option>Pooja</option>
+        <option>Homa</option>
+        <option>Abhisheka</option>
+        <option>Festival</option>
+        <option>Ceremony</option>
+      </select>
+      <label>Service Category</label>
+    </div>
+  </div>
+
+  <div class="ta-form-row ta-form-row--2">
+    <div class="ta-field"><input type="date" placeholder=" "><label>Required Date</label></div>
+    <div class="ta-field"><input type="time" placeholder=" "><label>Time</label></div>
+  </div>
+
+  <div class="ta-form-row ta-form-row--2">
+    <div class="ta-field"><input type="text" placeholder=" "><label>Language</label></div>
+    <div class="ta-field"><input type="text" placeholder=" "><label>Experience Preferred (e.g. 5+ years)</label></div>
+  </div>
+
+  <div class="ta-form-row">
+    <div class="ta-check-group" style="display:flex; gap:12px; flex-wrap:wrap;">
+      <label class="ta-chip-option"><input type="radio" name="ta-req-loc" checked><span>Temple</span></label>
+      <label class="ta-chip-option"><input type="radio" name="ta-req-loc"><span>Devotee's Home</span></label>
+      <label class="ta-chip-option"><input type="radio" name="ta-req-loc"><span>Either</span></label>
+    </div>
+  </div>
+
+  <div class="ta-form-row">
+    <div class="ta-field"><textarea placeholder=" "></textarea><label>Additional Requirement (e.g. Agama-qualified priests preferred)</label></div>
+  </div>
+
+  <div class="ta-btn-row" style="margin-top:8px;">
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-btn ta-btn--primary">Create Priest Requirement</a>
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-btn ta-btn--outline">Cancel</a>
+  </div>
+</div>
+
+{% endblock %}
