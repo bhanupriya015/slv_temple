@@ -1,0 +1,122 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Payments & Transactions{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Payments</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Payments & Transactions</h1>
+    <p class="page-subtitle">Monitor incoming payments for poojas, services, and consultancy.</p>
+  </div>
+</div>
+
+<div class="stats-grid animate-in" style="grid-template-columns: repeat(4, 1fr);">
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--success-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--success)"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div></div>
+    <div class="stat-value">₹{{ successful_amount|floatformat:0 }}</div>
+    <div class="stat-label">Total Received</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div></div>
+    <div class="stat-value">{{ successful_count }}</div>
+    <div class="stat-label">Successful Transactions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--warning-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--warning)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+    <div class="stat-value">{{ pending_count }}</div>
+    <div class="stat-label">Pending Payments</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--danger-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--danger)"><path d="M3 3l18 18"/><path d="M10.5 10.5l-3 3"/><path d="M19.5 7.5L15 12"/></svg></div></div>
+    <div class="stat-value">{{ failed_count }}</div>
+    <div class="stat-label">Failed Payments</div>
+  </div>
+</div>
+
+<div class="table-wrap animate-in animate-in-delay-1">
+  <div class="table-toolbar">
+    <form class="table-toolbar-left" method="get">
+      <div class="table-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by Transaction ID or user...">
+      </div>
+      <select name="payment_status" class="form-input" style="width: auto; height: 36px; padding: 0 32px 0 12px; font-size: 13px;">
+        <option value="">All Statuses</option>
+        {% for value, label in payment_status_choices %}
+        <option value="{{ value }}" {% if payment_status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-outline">Apply</button>
+    </form>
+  </div>
+  <table class="data-table" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Transaction</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Reference</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">User</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Amount</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Method</th>
+        <th style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td data-label="Transaction" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-weight: 600; color: var(--ink); font-size: 13px;">{{ b.transaction_id|default:"—" }}</div>
+          <div style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">{{ b.created_at|date:"d M Y, g:i A" }}</div>
+        </td>
+        <td data-label="Reference" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">Booking #{{ b.booking_id }}</div>
+          <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">{% if b.service %}{{ b.service.name }}{% elif b.samskara %}{{ b.samskara.name }}{% else %}{{ b.flow|title }}{% endif %}</div>
+        </td>
+        <td data-label="User" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">{{ b.user.get_full_name|default:b.user.username }}</div>
+          <div style="font-size: 12px; color: var(--ink-faint);">{{ b.user.email }}</div>
+        </td>
+        <td data-label="Amount" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 14px; font-weight: 700; color: var(--ink);">₹{{ b.amount }}</div>
+        </td>
+        <td data-label="Method" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige); font-size:13px;">{{ b.payment_method|default:"—"|upper }}</td>
+        <td data-label="Status" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          {% if b.payment_status == "SUCCESS" %}<span class="badge badge-success">Successful</span>
+          {% elif b.payment_status == "FAILED" %}<span class="badge badge-danger">Failed</span>
+          {% else %}<span class="badge badge-warning">Pending</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      {% for e in enrollments %}
+      <tr>
+        <td data-label="Transaction" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-weight: 600; color: var(--ink); font-size: 13px;">{{ e.transaction_id|default:"—" }}</div>
+          <div style="font-size: 11px; color: var(--ink-faint); margin-top: 2px;">{{ e.created_at|date:"d M Y, g:i A" }}</div>
+        </td>
+        <td data-label="Reference" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">Agama Enrollment</div>
+          <div style="font-size: 12px; color: var(--ink-faint); margin-top: 2px;">{{ e.course.name }}</div>
+        </td>
+        <td data-label="User" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 13px; color: var(--ink);">{{ e.name }}</div>
+          <div style="font-size: 12px; color: var(--ink-faint);">{{ e.email }}</div>
+        </td>
+        <td data-label="Amount" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          <div style="font-size: 14px; font-weight: 700; color: var(--ink);">₹{{ e.amount }}</div>
+        </td>
+        <td data-label="Method" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige); font-size:13px;">PhonePe</td>
+        <td data-label="Status" style="padding: 16px 24px; border-bottom: 1px solid var(--soft-beige);">
+          {% if e.payment_status == "SUCCESS" %}<span class="badge badge-success">Successful</span>
+          {% elif e.payment_status == "FAILED" %}<span class="badge badge-danger">Failed</span>
+          {% else %}<span class="badge badge-warning">Pending</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      {% if not bookings and not enrollments %}
+      <tr><td colspan="6" style="padding:50px 24px; text-align:center; color:var(--ink-faint);">No transactions found.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

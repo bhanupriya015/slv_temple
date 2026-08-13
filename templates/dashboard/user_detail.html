@@ -1,0 +1,91 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}{{ profile.user.get_full_name|default:profile.user.username }}{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item"><a href="{% url 'base:users_list' %}">Users</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">{{ profile.user.get_full_name|default:profile.user.username }}</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">{{ profile.user.get_full_name|default:profile.user.username }}</h1>
+    <p class="page-subtitle">
+      {% if profile.user.is_active %}<span class="status-tag ok">Active</span>{% else %}<span class="status-tag warn">Inactive</span>{% endif %}
+      &middot; Joined {{ profile.user.date_joined|date:"d M Y" }}
+    </p>
+  </div>
+  <div class="page-header-actions">
+    <form method="post" action="{% url 'base:toggle_user_active' profile.pk %}" onsubmit="return confirm('{% if profile.user.is_active %}Deactivate{% else %}Activate{% endif %} this user?')">
+      {% csrf_token %}
+      <button type="submit" class="btn {% if profile.user.is_active %}btn-outline{% else %}btn-primary{% endif %}">
+        {% if profile.user.is_active %}Deactivate User{% else %}Activate User{% endif %}
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="widget-grid animate-in" style="grid-template-columns: 1fr 2fr;">
+  <div class="card">
+    <div class="card-header"><h3 class="card-title">Edit Details</h3></div>
+    <div class="card-body">
+      <form method="post" class="premium-form">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" name="first_name" class="form-input" value="{{ profile.user.first_name }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" name="last_name" class="form-input" value="{{ profile.user.last_name }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-input" value="{{ profile.user.email }}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="text" name="phone_number" class="form-input" value="{{ profile.phone_number }}">
+        </div>
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3 class="card-title">Bookings ({{ bookings|length }})</h3></div>
+    <div class="card-body card-body-flush">
+      {% if bookings %}
+        <div class="table-scroll">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Priest</th>
+              <th>Payment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bookings %}
+              <tr>
+                <td data-label="Booking ID"><a href="{% url 'base:bookings' %}">{{ b.booking_id }}</a></td>
+                <td data-label="Service">{% if b.service %}{{ b.service.name }}{% elif b.samskara %}{{ b.samskara.name }}{% else %}{{ b.flow|title }}{% endif %}</td>
+                <td data-label="Date">{{ b.date|date:"d M Y" }}</td>
+                <td data-label="Priest">{{ b.priest.user.get_full_name|default:"—" }}</td>
+                <td data-label="Payment"><span class="status-tag {% if b.payment_status == 'SUCCESS' %}ok{% elif b.payment_status == 'FAILED' %}warn{% else %}pending{% endif %}">{{ b.get_payment_status_display }}</span></td>
+                <td data-label="Status"><span class="status-tag role">{{ b.get_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="title">No bookings yet</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

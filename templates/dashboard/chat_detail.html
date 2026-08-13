@@ -1,0 +1,32 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Chat — {{ devotee.get_full_name|default:devotee.username }}{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item"><a href="{% url 'base:admin_chat_list' %}">Support Chat</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">{{ devotee.get_full_name|default:devotee.username }}</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">{{ devotee.get_full_name|default:devotee.username }}</h1>
+    <p class="page-subtitle">{{ devotee.email }} {% if devotee.profile.phone_number %}&middot; {{ devotee.profile.phone_number }}{% endif %}</p>
+  </div>
+</div>
+
+<div class="card animate-in" style="max-width: 800px; margin: 0 auto;">
+  <div class="card-body" style="display:flex; flex-direction:column; gap:14px; max-height:520px; overflow-y:auto;">
+    {% for m in chat_messages %}
+      <div style="max-width:70%; {% if m.sender_role == 'admin' %}align-self:flex-end; background:var(--gold-tint);{% else %}align-self:flex-start; background:var(--cream);{% endif %} border-radius:12px; padding:10px 14px;">
+        <div style="font-size:13px; color:var(--ink); line-height:1.5;">{{ m.message }}</div>
+        <div style="font-size:11px; color:var(--ink-faint); margin-top:4px;">{{ m.sender_role|title }} &middot; {{ m.created_at|date:"d M, H:i" }}</div>
+      </div>
+    {% empty %}
+      <div style="text-align:center; color:var(--ink-faint); padding:24px;">No messages yet.</div>
+    {% endfor %}
+  </div>
+  <div class="card-footer" style="padding:16px 24px;">
+    <form method="post" style="display:flex; gap:10px;">
+      {% csrf_token %}
+      <input type="text" name="message" class="form-input" placeholder="Type a reply…" required style="flex:1;">
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

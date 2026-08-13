@@ -1,0 +1,92 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Temple Consultancy{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">Consultancy</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Temple Consultancy</h1>
+    <p class="page-subtitle">Consultation requests submitted by devotees for temple planning, renovation and Agama guidance.</p>
+  </div>
+</div>
+
+<div class="page-head">
+  <div></div>
+  <form class="search-form" method="get">
+    <input class="search-input" type="text" name="q" value="{{ query }}" placeholder="Search booking ID, devotee, or request">
+    <select name="status" class="form-input" style="width:auto;">
+      <option value="">All Statuses</option>
+      {% for value, label in status_choices %}
+      <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="search-btn" type="submit">Search</button>
+    {% if query or status %}<a class="clear-link" href="{% url 'base:consultancy' %}">Clear</a>{% endif %}
+  </form>
+</div>
+
+<div class="list-panel">
+  {% if page_obj.object_list %}
+    <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Devotee</th>
+          <th>Request</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in page_obj %}
+          <tr>
+            <td data-label="Booking ID">#{{ b.booking_id }}</td>
+            <td data-label="Devotee">{{ b.user.get_full_name|default:b.user.username }}</td>
+            <td data-label="Request">{{ b.notes|default:"—"|truncatechars:80 }}</td>
+            <td data-label="Date">{{ b.date|date:"d M Y" }}</td>
+            <td data-label="Status"><span class="status-tag role">{{ b.get_status_display }}</span></td>
+            <td data-label="">
+              <form method="post" action="{% url 'base:update_booking' %}" style="display:flex;gap:6px;align-items:center;">
+                {% csrf_token %}
+                <input type="hidden" name="booking_id" value="{{ b.booking_id }}">
+                <input type="hidden" name="next" value="{% url 'base:consultancy' %}">
+                <input type="hidden" name="notes" value="{{ b.notes }}">
+                <input type="hidden" name="priest" value="{{ b.priest_id|default:'' }}">
+                <select name="status" class="form-input" style="width:auto;height:32px;font-size:12px;">
+                  {% for value, label in status_choices %}
+                  <option value="{{ value }}" {% if b.status == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-outline btn-sm">Update</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Pagination">
+        {% if page_obj.has_previous %}
+          <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if status %}status={{ status }}&{% endif %}page={{ page_obj.previous_page_number }}">&larr;</a>
+        {% endif %}
+        <span class="page-link current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}{% if status %}status={{ status }}&{% endif %}page={{ page_obj.next_page_number }}">&rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+      <div class="title">No consultancy requests found</div>
+      <div class="sub">{% if query or status %}No results match your filters.{% else %}Devotee consultancy requests will appear here.{% endif %}</div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

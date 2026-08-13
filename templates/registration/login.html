@@ -1,0 +1,349 @@
+{% load widget_tweaks %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - SLV Temple Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Marcellus&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --maroon-deep:   #5A0E1B;
+    --maroon:        #7A1526;
+    --gold:          #C9A24B;
+    --gold-bright:   #E8C878;
+    --ivory:         #FBF5E9;
+    --ivory-card:    #FFFCF5;
+    --ink:           #2B1B13;
+    --ink-soft:      #6B5A4C;
+    --err:           #B0323B;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(201,162,75,0.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(90,14,27,0.08), transparent 50%),
+      var(--ivory);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 16px;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image: radial-gradient(var(--gold) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity:0.07;
+    pointer-events:none;
+  }
+
+  .stage{ width:100%; max-width:440px; position:relative; }
+
+  .frame{
+    position:relative;
+    background:var(--ivory-card);
+    border-radius:4px;
+    padding:48px 40px 36px;
+    box-shadow:
+      0 2px 0 var(--gold),
+      0 30px 60px -20px rgba(90,14,27,0.35),
+      0 10px 30px -10px rgba(0,0,0,0.15);
+  }
+
+  .frame::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid var(--gold);
+    pointer-events:none;
+  }
+
+  .corner{ position:absolute; width:26px; height:26px; border:2px solid var(--gold); opacity:0.9; }
+  .corner.tl{ top:-3px; left:-3px; border-right:none; border-bottom:none; }
+  .corner.tr{ top:-3px; right:-3px; border-left:none; border-bottom:none; }
+  .corner.bl{ bottom:-3px; left:-3px; border-right:none; border-top:none; }
+  .corner.br{ bottom:-3px; right:-3px; border-left:none; border-top:none; }
+
+  .emblem-wrap{ display:flex; flex-direction:column; align-items:center; margin-bottom:16px; }
+
+  .logo{
+    width:64px;
+    height:64px;
+    object-fit:contain;
+    margin-bottom:12px;
+    filter: drop-shadow(0 3px 6px rgba(90,14,27,0.25));
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  .brand{
+    font-family:'Marcellus', serif;
+    font-size:26px;
+    letter-spacing:0.5px;
+    color:var(--maroon-deep);
+    text-align:center;
+    line-height:1.15;
+  }
+
+  .brand-sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--gold);
+    letter-spacing:1px;
+    margin-top:4px;
+  }
+
+  .divider{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:20px 0 24px;
+  }
+  .divider .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider .dot{ width:5px; height:5px; border-radius:50%; background:var(--gold); }
+
+  /* ---------- Fields ---------- */
+  .field{ position:relative; margin-bottom:20px; }
+
+  .field input{
+    width:100%;
+    padding:14px 16px;
+    padding-right:44px;
+    border:1.3px solid #E2D6B8;
+    border-radius:4px;
+    outline:none;
+    font-size:15px;
+    font-family:'Poppins', sans-serif;
+    background:#fff;
+    color:var(--ink);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .field input:focus{
+    border-color:var(--maroon);
+    box-shadow: 0 0 0 3px rgba(122,21,38,0.10);
+  }
+
+  .field.has-error input{
+    border-color:var(--err);
+    background:#FDF4F3;
+  }
+
+  .field label{
+    position:absolute;
+    left:15px;
+    top:14px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    background:#fff;
+    padding:0 6px;
+    pointer-events:none;
+    transition: .18s ease;
+  }
+
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label{
+    top:-9px;
+    left:11px;
+    font-size:11.5px;
+    color:var(--maroon-deep);
+    letter-spacing:0.3px;
+  }
+
+  .field.has-error label,
+  .field.has-error input:focus + label,
+  .field.has-error input:not(:placeholder-shown) + label{
+    color:var(--err);
+  }
+
+  .toggle-password{
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    padding:4px;
+    cursor:pointer;
+    color:var(--ink-soft);
+    display:flex;
+    transition:color .2s ease;
+  }
+  .toggle-password:hover{ color:var(--maroon-deep); }
+  .toggle-password svg{ width:17px; height:17px; }
+
+  .field-error{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    margin-top:6px;
+    margin-left:3px;
+    font-size:12px;
+    color:var(--err);
+  }
+
+  .non-field-error{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#FDF4F3;
+    border:1px solid #EBC3C3;
+    border-radius:4px;
+    padding:11px 14px;
+    font-size:12.5px;
+    color:var(--err);
+    margin-bottom:16px;
+  }
+
+  /* ---------- CTA ---------- */
+  .btn-submit{
+    width:100%;
+    margin-top:4px;
+    padding:15px;
+    border:none;
+    border-radius:4px;
+    background: linear-gradient(180deg, var(--maroon), var(--maroon-deep));
+    color: var(--gold-bright);
+    font-family:'Poppins', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    cursor:pointer;
+    position:relative;
+    box-shadow: 0 10px 24px -10px rgba(90,14,27,0.55);
+    transition: box-shadow .25s ease, transform .15s ease;
+  }
+  .btn-submit::before{
+    content:"";
+    position:absolute; inset:2px;
+    border:1px solid rgba(232,200,120,0.35);
+    border-radius:3px;
+    pointer-events:none;
+  }
+  .btn-submit:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px -10px rgba(90,14,27,0.65); }
+  .btn-submit:active{ transform: translateY(0); }
+
+  .signup-link{
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:20px;
+  }
+  .signup-link a{
+    color:var(--maroon-deep);
+    font-weight:600;
+    text-decoration:none;
+  }
+  .signup-link a:hover{ text-decoration:underline; }
+
+  .footnote{
+    text-align:center;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:20px;
+    letter-spacing:0.3px;
+  }
+
+  @media (max-width:480px){
+    .frame{ padding:40px 24px 30px; }
+    .brand{ font-size:22px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="frame">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <div class="emblem-wrap">
+      <img src="{% static 'images/logo.jpeg' %}" alt="SLV Temple Consultancy" class="logo">
+      <div class="eyebrow">Welcome to</div>
+      <div class="brand">SLV Temple<br/>Consultancy</div>
+      <div class="brand-sub">Connecting Temples, Priests &amp; Devotees</div>
+    </div>
+
+    <div class="divider"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- Phone Number -->
+      <div class="field {% if form.username.errors %}has-error{% endif %}">
+        {% render_field form.username class="form-control" placeholder=" " %}
+        <label>Phone Number</label>
+        {% if form.username.errors %}
+          <div class="field-error">{{ form.username.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Password -->
+      <div class="field {% if form.password.errors %}has-error{% endif %}">
+        {% render_field form.password id="passwordInput" class="form-control" placeholder=" " %}
+        <label>Password</label>
+        <button type="button" class="toggle-password" onclick="togglePassword()" tabindex="-1" aria-label="Toggle password visibility">
+          <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eyeOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+        {% if form.password.errors %}
+          <div class="field-error">{{ form.password.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="non-field-error">{{ form.non_field_errors.0 }}</div>
+      {% endif %}
+
+      <button type="submit" class="btn-submit">Login</button>
+
+      <div class="signup-link">
+        Don't have an account? <a href="{% url 'base:choose_role' %}">Create Account</a>
+      </div>
+
+    </form>
+
+    <div class="footnote">With Trust &amp; Devotion</div>
+  </div>
+</div>
+
+<script>
+function togglePassword() {
+    const input = document.getElementById('passwordInput');
+    const eyeIcon = document.getElementById('eyeIcon');
+    const eyeOffIcon = document.getElementById('eyeOffIcon');
+
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    eyeIcon.style.display = isHidden ? 'none' : 'block';
+    eyeOffIcon.style.display = isHidden ? 'block' : 'none';
+}
+</script>
+
+</body>
+</html>

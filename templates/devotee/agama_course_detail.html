@@ -1,0 +1,284 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ course.name }} — SLV Consultancy
+{% endblock %}
+
+
+{% block app_header %}
+
+<div class="dv-app-header">
+
+    <div class="dv-container">
+
+        <div class="dv-subheader">
+
+            <a
+                href="{% url 'base:devotee_home' %}"
+                class="dv-subheader-back"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+            <div>
+
+                <h1>
+                    {{ course.name }}
+                </h1>
+
+                <p>
+                    Agama Training
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dv-section-app">
+
+    <div class="dv-container">
+
+        <div class="dv-grid dv-grid--2">
+
+
+            <!-- COURSE IMAGE -->
+
+            <div class="dv-reveal">
+
+                {% if course.image %}
+
+                <img
+                    src="{{ course.image.url }}"
+                    alt="{{ course.name }}"
+                    style="
+                        width:100%;
+                        aspect-ratio:4/3;
+                        object-fit:cover;
+                        border-radius:var(--r-lg);
+                        box-shadow:var(--shadow-md);
+                    "
+                >
+
+                {% else %}
+
+                <img
+                    src="{% static 'images/agama_training.png' %}"
+                    alt="{{ course.name }}"
+                    style="
+                        width:100%;
+                        aspect-ratio:4/3;
+                        object-fit:cover;
+                        border-radius:var(--r-lg);
+                        box-shadow:var(--shadow-md);
+                    "
+                >
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- COURSE DETAILS -->
+
+            <div class="dv-reveal">
+
+                <div class="dv-wizard-card">
+
+                    <span class="dv-badge dv-badge--completed">
+                        Agama Training
+                    </span>
+
+
+                    <h2 style="margin-top:14px;">
+                        {{ course.name }}
+                    </h2>
+
+
+                    {% if course.description %}
+
+                    <p
+                        class="dv-text-muted"
+                        style="
+                            line-height:1.7;
+                            margin-top:12px;
+                        "
+                    >
+                        {{ course.description }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <!-- DETAILS -->
+
+                    <div style="margin-top:24px;">
+
+                        <div
+                            class="dv-flex dv-flex--between"
+                            style="
+                                padding:12px 0;
+                                border-bottom:1px solid var(--border);
+                            "
+                        >
+
+                            <span class="dv-text-muted">
+                                Duration
+                            </span>
+
+                            <strong>
+                                {{ course.duration }}
+                            </strong>
+
+                        </div>
+
+
+                        {% if course.trainer %}
+
+                        <div
+                            class="dv-flex dv-flex--between"
+                            style="
+                                padding:12px 0;
+                                border-bottom:1px solid var(--border);
+                            "
+                        >
+
+                            <span class="dv-text-muted">
+                                Trainer
+                            </span>
+
+                            <strong>
+                                {{ course.trainer }}
+                            </strong>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        {% if course.language %}
+
+                        <div
+                            class="dv-flex dv-flex--between"
+                            style="
+                                padding:12px 0;
+                                border-bottom:1px solid var(--border);
+                            "
+                        >
+
+                            <span class="dv-text-muted">
+                                Language
+                            </span>
+
+                            <strong>
+                                {{ course.language }}
+                            </strong>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <div
+                            class="dv-flex dv-flex--between"
+                            style="
+                                padding:12px 0;
+                            "
+                        >
+
+                            <span class="dv-text-muted">
+                                Course Fee
+                            </span>
+
+                            <strong
+                                style="
+                                    font-size:1.25rem;
+                                    color:var(--text-heading);
+                                "
+                            >
+                                ₹{{ course.price }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ENROLL BUTTON -->
+
+                    <a
+    href="{% url 'base:agama_enroll' course.pk %}"
+    class="dv-btn dv-btn--primary dv-btn--block"
+    style="margin-top:20px;"
+>
+    Enroll Now
+</a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT COURSE -->
+
+<section class="dv-section dv-section--alt">
+
+    <div class="dv-container">
+
+        <div class="dv-section-head">
+
+            <div class="devotee-eyebrow">
+                Agama Training
+            </div>
+
+            <h2>
+                About This Course
+            </h2>
+
+        </div>
+
+
+        {% if course.description %}
+
+        <p
+            class="dv-text-muted"
+            style="
+                max-width:800px;
+                line-height:1.8;
+            "
+        >
+            {{ course.description }}
+        </p>
+
+        {% else %}
+
+        <p class="dv-text-muted">
+            Course details will be available soon.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

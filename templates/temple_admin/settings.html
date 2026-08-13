@@ -1,0 +1,55 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Settings — Temple Admin Portal{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Settings</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Edit Profile</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="ta-form-row ta-form-row--2" style="margin-top:14px;">
+      <div class="ta-field"><input type="text" name="full_name" placeholder=" " value="{{ request.user.get_full_name }}"><label>Full Name</label></div>
+      <div class="ta-field"><input type="tel" name="phone_number" placeholder=" " value="{{ request.user.profile.phone_number }}"><label>Mobile Number</label></div>
+    </div>
+    <div class="ta-form-row">
+      <div class="ta-field"><input type="email" name="email" placeholder=" " value="{{ request.user.email }}"><label>Email Address</label></div>
+    </div>
+    <div class="ta-btn-row">
+      <button type="submit" name="update_profile" class="ta-btn ta-btn--primary">Save Changes</button>
+    </div>
+  </form>
+</div>
+
+<div class="ta-card ta-card-pad ta-section">
+  <h3>Change Password</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="ta-form-row">
+      <div class="ta-field">{{ password_form.old_password }}<label>Current Password</label></div>
+    </div>
+    <div class="ta-form-row ta-form-row--2">
+      <div class="ta-field">{{ password_form.new_password1 }}<label>New Password</label></div>
+      <div class="ta-field">{{ password_form.new_password2 }}<label>Confirm New Password</label></div>
+    </div>
+    {% if password_form.errors %}
+    <div style="color:var(--error, #b0323b); font-size:0.82rem;">{{ password_form.errors }}</div>
+    {% endif %}
+    <div class="ta-btn-row">
+      <button type="submit" name="change_password" class="ta-btn ta-btn--outline">Change Password</button>
+    </div>
+  </form>
+</div>
+
+<div class="ta-btn-row">
+  <a href="{% url 'base:logout' %}" class="ta-btn ta-btn--danger">Sign Out</a>
+</div>
+
+{% endblock %}

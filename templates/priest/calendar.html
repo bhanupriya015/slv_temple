@@ -1,0 +1,102 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Calendar — Priest Portal{% endblock %}
+{% block page_title %}Calendar{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Calendar</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-cal-tabs">
+  <button type="button" class="pr-cal-tab is-active" data-pr-cal-tab="today">Today</button>
+  <button type="button" class="pr-cal-tab" data-pr-cal-tab="week">Week</button>
+  <button type="button" class="pr-cal-tab" data-pr-cal-tab="month">Month</button>
+</div>
+
+<div class="pr-cal-week">
+  {% for day in week_days %}
+  <div class="pr-cal-day {% if day.is_today %}is-today{% endif %}">
+    <div class="pr-cal-day-name">{{ day.date|date:"D" }}</div>
+    <div class="pr-cal-day-num">{{ day.date|date:"j" }}</div>
+    {% if day.has_booking %}<div class="pr-cal-day-dot"></div>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ═══ TODAY VIEW ═══ -->
+<div data-pr-cal-view="today">
+  <div class="pr-card pr-card-pad">
+    <h3>{{ today|date:"l, j F Y" }}</h3>
+    <div style="margin-top:10px;">
+      {% for booking in today_entries %}
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">{{ booking.time_slot|default:"—" }}</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body">
+          <strong>{{ booking.display_name }}</strong>
+          <span>{{ booking.user.get_full_name|default:booking.user.username }} · {{ booking.address }}</span>
+        </div>
+        {% if booking.service %}<span class="pr-cat-tag pr-cat-tag--{{ booking.service.category }}">{{ booking.service.get_category_display }}</span>{% endif %}
+      </div>
+      {% empty %}
+      <p class="pr-text-muted">No bookings scheduled for today.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WEEK VIEW ═══ -->
+<div data-pr-cal-view="week" style="display:none;">
+  <div class="pr-card pr-card-pad">
+    <h3>This Week</h3>
+    <div style="margin-top:10px;">
+      {% for booking in week_entries %}
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">{{ booking.date|date:"D, j M" }}</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>{{ booking.display_name }}</strong><span>{{ booking.user.get_full_name|default:booking.user.username }} · {{ booking.time_slot|default:"—" }}</span></div>
+        {% if booking.service %}<span class="pr-cat-tag pr-cat-tag--{{ booking.service.category }}">{{ booking.service.get_category_display }}</span>{% endif %}
+      </div>
+      {% empty %}
+      <p class="pr-text-muted">No bookings this week.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MONTH VIEW ═══ -->
+<div data-pr-cal-view="month" style="display:none;">
+  <div class="pr-card pr-card-pad">
+    <h3>{{ today|date:"F Y" }}</h3>
+    <div class="pr-cal-empty" style="padding:24px 0;">
+      <p class="pr-mb-0">{{ month_entries.count }} booking{{ month_entries.count|pluralize }} this month · <strong style="color:var(--text-heading);">₹{{ month_total_amount }}</strong> expected earnings</p>
+    </div>
+    <div style="margin-top:6px;">
+      {% for booking in month_entries %}
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">{{ booking.date|date:"j M" }}</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>{{ booking.display_name }}</strong><span>{{ booking.user.get_full_name|default:booking.user.username }}</span></div>
+        <span class="pr-badge {% if booking.status == 'assigned' %}pr-badge--upcoming{% else %}pr-badge--{{ booking.status }}{% endif %}">{{ booking.get_status_display }}</span>
+      </div>
+      {% endfor %}
+      {% for blocked in month_blocked %}
+      <div class="pr-cal-entry">
+        <span class="pr-cal-entry-time">{{ blocked.date|date:"j M" }}</span>
+        <span class="pr-cal-entry-bar"></span>
+        <div class="pr-cal-entry-body"><strong>Unavailable</strong><span>Blocked date</span></div>
+        <span class="pr-badge pr-badge--cancelled">Blocked</span>
+      </div>
+      {% endfor %}
+      {% if not month_entries and not month_blocked %}
+      <p class="pr-text-muted">Nothing scheduled this month.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

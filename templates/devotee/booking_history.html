@@ -1,0 +1,1078 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+My Bookings — SLV Consultancy
+{% endblock %}
+
+{% block app_header %}
+{% endblock %}
+
+{% block content %}
+
+<section
+    class="dv-section-app"
+    style="padding-top:14px;"
+>
+
+    <div class="dv-container">
+
+
+        <!-- =====================================================
+             FILTERS
+        ====================================================== -->
+
+        <div
+            class="dv-check-group"
+            style="margin-bottom:28px;"
+        >
+
+            <label class="dv-chip-option">
+
+                <input
+                    type="radio"
+                    name="filter"
+                    value="all"
+                    checked
+                >
+
+                <span>
+                    All
+                </span>
+
+            </label>
+
+
+            <label class="dv-chip-option">
+
+                <input
+                    type="radio"
+                    name="filter"
+                    value="upcoming"
+                >
+
+                <span>
+                    Upcoming
+                </span>
+
+            </label>
+
+
+            <label class="dv-chip-option">
+
+                <input
+                    type="radio"
+                    name="filter"
+                    value="completed"
+                >
+
+                <span>
+                    Completed
+                </span>
+
+            </label>
+
+
+            <label class="dv-chip-option">
+
+                <input
+                    type="radio"
+                    name="filter"
+                    value="cancelled"
+                >
+
+                <span>
+                    Cancelled
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <!-- =====================================================
+             BOOKING LIST
+        ====================================================== -->
+
+        <div
+            id="booking-list"
+            style="
+                display:flex;
+                flex-direction:column;
+                gap:16px;
+            "
+        >
+
+
+            <!-- =================================================
+                 NORMAL POOJA BOOKINGS
+            ================================================== -->
+
+            {% for booking in bookings %}
+
+            <a
+                href="{% url 'base:devotee_booking_details' booking_id=booking.booking_id %}"
+                class="dv-booking-card dv-reveal"
+                data-status="{{ booking.status }}"
+                data-type="booking"
+            >
+
+                <!-- IMAGE -->
+
+                <div class="dv-booking-card-img">
+
+                    {% if booking.service and booking.service.image %}
+
+                        <img
+                            src="{{ booking.service.image.url }}"
+                            alt="{{ booking.service.name }}"
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="{% static 'images/1.png' %}"
+                            alt="Pooja Service"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="dv-booking-card-body">
+
+
+                    <!-- TITLE + STATUS -->
+
+                    <div
+                        class="
+                            dv-flex
+                            dv-flex--between
+                            dv-flex--wrap
+                            dv-gap-sm
+                        "
+                    >
+
+                        <h4 class="dv-mb-0">
+
+                            {% if booking.service %}
+
+                                {{ booking.service.name }}
+
+                            {% else %}
+
+                                Priest Booking
+
+                            {% endif %}
+
+                        </h4>
+
+
+                        <!-- STATUS -->
+
+                        {% if booking.status == "pending" %}
+
+                            <span class="dv-badge">
+                                Pending
+                            </span>
+
+                        {% elif booking.status == "confirmed" %}
+
+                            <span class="dv-badge dv-badge--upcoming">
+                                Confirmed
+                            </span>
+
+                        {% elif booking.status == "assigned" %}
+
+                            <span class="dv-badge dv-badge--assigned">
+                                Priest Assigned
+                            </span>
+
+                        {% elif booking.status == "completed" %}
+
+                            <span class="dv-badge dv-badge--completed">
+                                Completed
+                            </span>
+
+                        {% elif booking.status == "cancelled" %}
+
+                            <span class="dv-badge dv-badge--cancelled">
+                                Cancelled
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- DATE / PRIEST -->
+
+                    <div class="dv-booking-card-meta">
+
+
+                        <!-- DATE -->
+
+                        <span>
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
+
+                                <line
+                                    x1="16"
+                                    y1="2"
+                                    x2="16"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="8"
+                                    y1="2"
+                                    x2="8"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="3"
+                                    y1="10"
+                                    x2="21"
+                                    y2="10"
+                                />
+
+                            </svg>
+
+                            {{ booking.date|date:"j M Y" }}
+
+                            {% if booking.time_slot %}
+
+                                , {{ booking.time_slot }}
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <!-- PRIEST -->
+
+                        <span>
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle
+                                    cx="12"
+                                    cy="8"
+                                    r="4"
+                                />
+
+                                <path
+                                    d="M4 21a8 8 0 0 1 16 0"
+                                />
+
+                            </svg>
+
+
+                            {% if booking.priest %}
+
+                                {{ booking.priest.user.get_full_name|default:booking.priest.user.username }}
+
+                            {% else %}
+
+                                Not assigned
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- FOOT -->
+
+                    <div class="dv-booking-card-foot">
+
+                        <span class="dv-booking-card-price">
+
+                            ₹{{ booking.amount }}
+
+                        </span>
+
+
+                        <span
+                            class="
+                                dv-btn
+                                dv-btn--outline
+                                dv-btn--sm
+                            "
+                        >
+
+                            View Details
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+
+<!-- =================================================
+     SAMSKARA BOOKINGS
+================================================== -->
+
+{% for samskara_booking in samskara_bookings %}
+
+<a
+    href="{% url 'base:devotee_samskara_booking_details' pk=samskara_booking.pk %}"
+    class="dv-booking-card dv-reveal"
+    data-status="{{ samskara_booking.status }}"
+    data-type="samskara"
+>
+
+    <!-- IMAGE -->
+
+    <div class="dv-booking-card-img">
+
+        {% if samskara_booking.samskara and samskara_booking.samskara.image %}
+
+            <img
+                src="{{ samskara_booking.samskara.image.url }}"
+                alt="{{ samskara_booking.samskara.name }}"
+            >
+
+        {% else %}
+
+            <img
+                src="{% static 'images/temple/temple-ceremony.jpg' %}"
+                alt="Samskara"
+            >
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div class="dv-booking-card-body">
+
+
+        <!-- TITLE + STATUS -->
+
+        <div
+            class="
+                dv-flex
+                dv-flex--between
+                dv-flex--wrap
+                dv-gap-sm
+            "
+        >
+
+            <h4 class="dv-mb-0">
+
+                {% if samskara_booking.samskara %}
+
+                    {{ samskara_booking.samskara.name }}
+
+                {% else %}
+
+                    Samskara Ceremony
+
+                {% endif %}
+
+            </h4>
+
+
+            <!-- STATUS -->
+
+            {% if samskara_booking.status == "pending" %}
+
+                <span class="dv-badge">
+                    Pending
+                </span>
+
+            {% elif samskara_booking.status == "confirmed" %}
+
+                <span class="dv-badge dv-badge--upcoming">
+                    Confirmed
+                </span>
+
+            {% elif samskara_booking.status == "assigned" %}
+
+                <span class="dv-badge dv-badge--assigned">
+                    Priest Assigned
+                </span>
+
+            {% elif samskara_booking.status == "completed" %}
+
+                <span class="dv-badge dv-badge--completed">
+                    Completed
+                </span>
+
+            {% elif samskara_booking.status == "cancelled" %}
+
+                <span class="dv-badge dv-badge--cancelled">
+                    Cancelled
+                </span>
+
+            {% else %}
+
+                <span class="dv-badge">
+                    {{ samskara_booking.status|title }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- DATE / TIME -->
+
+        <div class="dv-booking-card-meta">
+
+            <span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <rect
+                        x="3"
+                        y="4"
+                        width="18"
+                        height="18"
+                        rx="2"
+                    />
+
+                    <line
+                        x1="16"
+                        y1="2"
+                        x2="16"
+                        y2="6"
+                    />
+
+                    <line
+                        x1="8"
+                        y1="2"
+                        x2="8"
+                        y2="6"
+                    />
+
+                    <line
+                        x1="3"
+                        y1="10"
+                        x2="21"
+                        y2="10"
+                    />
+
+                </svg>
+
+                {{ samskara_booking.date|date:"j M Y" }}
+
+            </span>
+
+
+            {% if samskara_booking.time %}
+
+            <span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                    />
+
+                    <polyline
+                        points="12 7 12 12 15 14"
+                    />
+
+                </svg>
+
+                {{ samskara_booking.time }}
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        {% if samskara_booking.address %}
+
+        <div class="dv-booking-card-meta">
+
+            <span>
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"
+                    />
+
+                    <circle
+                        cx="12"
+                        cy="10"
+                        r="3"
+                    />
+
+                </svg>
+
+                {{ samskara_booking.address|truncatechars:70 }}
+
+            </span>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- PAYMENT -->
+
+        <div class="dv-booking-card-meta">
+
+            <span>
+
+                Payment
+
+                {% if samskara_booking.payment_status == "SUCCESS" %}
+
+                    <strong
+                        style="color:var(--success,#16834b);"
+                    >
+                        Successful
+                    </strong>
+
+                {% elif samskara_booking.payment_status == "PENDING" %}
+
+                    <strong>
+                        Pending
+                    </strong>
+
+                {% elif samskara_booking.payment_status == "FAILED" %}
+
+                    <strong
+                        style="color:#b42318;"
+                    >
+                        Failed
+                    </strong>
+
+                {% else %}
+
+                    <strong>
+                        {{ samskara_booking.payment_status|title }}
+                    </strong>
+
+                {% endif %}
+
+            </span>
+
+
+            {% if samskara_booking.transaction_id %}
+
+            <span>
+
+                Transaction:
+                {{ samskara_booking.transaction_id }}
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- FOOT -->
+
+        <div class="dv-booking-card-foot">
+
+            <span class="dv-booking-card-price">
+
+                ₹{{ samskara_booking.amount }}
+
+            </span>
+
+
+            <span
+                class="
+                    dv-btn
+                    dv-btn--outline
+                    dv-btn--sm
+                "
+            >
+
+                View Details
+
+            </span>
+
+        </div>
+
+    </div>
+
+</a>
+
+{% endfor %}
+            <!-- =================================================
+                 AGAMA COURSE ENROLLMENTS
+            ================================================== -->
+
+            {% for enrollment in agama_enrollments %}
+
+            <a
+                href="{% url 'base:agama_enrollment_details' pk=enrollment.pk %}"
+                class="dv-booking-card dv-reveal"
+                data-status="{{ enrollment.status }}"
+                data-type="agama"
+            >
+
+
+                <!-- IMAGE -->
+
+                <div class="dv-booking-card-img">
+
+                    {% if enrollment.course and enrollment.course.image %}
+
+                        <img
+                            src="{{ enrollment.course.image.url }}"
+                            alt="{{ enrollment.course.name }}"
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="{% static 'images/agama_training.png' %}"
+                            alt="Agama Training"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BODY -->
+
+                <div class="dv-booking-card-body">
+
+
+                    <!-- TITLE + STATUS -->
+
+                    <div
+                        class="
+                            dv-flex
+                            dv-flex--between
+                            dv-flex--wrap
+                            dv-gap-sm
+                        "
+                    >
+
+                        <h4 class="dv-mb-0">
+
+                            {% if enrollment.course %}
+
+                                {{ enrollment.course.name }}
+
+                            {% else %}
+
+                                Agama Training
+
+                            {% endif %}
+
+                        </h4>
+
+
+                        <!-- STATUS -->
+
+                        {% if enrollment.status == "confirmed" %}
+
+                            <span class="dv-badge dv-badge--upcoming">
+                                Enrolled
+                            </span>
+
+                        {% elif enrollment.status == "completed" %}
+
+                            <span class="dv-badge dv-badge--completed">
+                                Completed
+                            </span>
+
+                        {% elif enrollment.status == "cancelled" %}
+
+                            <span class="dv-badge dv-badge--cancelled">
+                                Cancelled
+                            </span>
+
+                        {% else %}
+
+                            <span class="dv-badge">
+                                {{ enrollment.status|title }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- AGAMA META -->
+
+                    <div class="dv-booking-card-meta">
+
+
+                        <!-- COURSE -->
+
+                        <span>
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path
+                                    d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
+                                />
+
+                                <path
+                                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                                />
+
+                            </svg>
+
+                            Agama Training
+
+                        </span>
+
+
+                        <!-- DATE -->
+
+                        <span>
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
+
+                                <line
+                                    x1="16"
+                                    y1="2"
+                                    x2="16"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="8"
+                                    y1="2"
+                                    x2="8"
+                                    y2="6"
+                                />
+
+                                <line
+                                    x1="3"
+                                    y1="10"
+                                    x2="21"
+                                    y2="10"
+                                />
+
+                            </svg>
+
+                            {{ enrollment.created_at|date:"j M Y" }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PAYMENT -->
+
+                    <div class="dv-booking-card-meta">
+
+                        <span>
+
+                            Payment
+
+                            {% if enrollment.payment_status == "SUCCESS" %}
+
+                                <strong
+                                    style="
+                                        color:var(--success,#16834b);
+                                    "
+                                >
+                                    Successful
+                                </strong>
+
+                            {% else %}
+
+                                <strong>
+                                    {{ enrollment.payment_status|title }}
+                                </strong>
+
+                            {% endif %}
+
+                        </span>
+
+
+                        {% if enrollment.transaction_id %}
+
+                        <span>
+
+                            Transaction:
+
+                            {{ enrollment.transaction_id }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- FOOT -->
+
+                    <div class="dv-booking-card-foot">
+
+                        <span class="dv-booking-card-price">
+
+                            ₹{{ enrollment.amount }}
+
+                        </span>
+
+
+                        <span
+                            class="
+                                dv-btn
+                                dv-btn--outline
+                                dv-btn--sm
+                            "
+                        >
+
+                            View Details
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+
+
+            <!-- =================================================
+                 EMPTY STATE
+            ================================================== -->
+
+            {% if not bookings and not agama_enrollments %}
+
+            <div
+                class="dv-card"
+                style="
+                    padding:40px;
+                    text-align:center;
+                "
+            >
+
+                <h3>
+                    No Bookings Yet
+                </h3>
+
+
+                <p class="dv-text-muted">
+
+                    You haven't booked any pooja,
+                    priest service, or Agama course yet.
+
+                </p>
+
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:center;
+                        gap:12px;
+                        flex-wrap:wrap;
+                        margin-top:20px;
+                    "
+                >
+
+                    <a
+                        href="{% url 'base:devotee_poojas' %}"
+                        class="dv-btn dv-btn--primary"
+                    >
+
+                        Book a Pooja
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'base:devotee_agama_training' %}"
+                        class="dv-btn dv-btn--outline"
+                    >
+
+                        Explore Agama Training
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- =====================================================
+             BOOK ANOTHER
+        ====================================================== -->
+
+        {% if bookings or agama_enrollments %}
+
+        <div
+            class="dv-text-center dv-reveal"
+            style="margin-top:36px;"
+        >
+
+            <a
+                href="{% url 'base:devotee_poojas' %}"
+                class="dv-btn dv-btn--primary"
+            >
+
+                Book Another Pooja
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FILTER JAVASCRIPT
+========================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const filters =
+            document.querySelectorAll(
+                'input[name="filter"]'
+            );
+
+        const bookingCards =
+            document.querySelectorAll(
+                "#booking-list .dv-booking-card"
+            );
+
+
+        filters.forEach(
+            function (filter) {
+
+                filter.addEventListener(
+                    "change",
+                    function () {
+
+                        const selected =
+                            this.value;
+
+
+                        bookingCards.forEach(
+                            function (card) {
+
+                                const status =
+                                    card.dataset.status;
+
+
+                                let show = false;
+
+
+                                /* ALL */
+
+                                if (
+                                    selected === "all"
+                                ) {
+
+                                    show = true;
+
+                                }
+
+
+                                /* UPCOMING */
+
+                                else if (
+                                    selected === "upcoming"
+                                ) {
+
+                                    show =
+                                        status === "pending" ||
+                                        status === "confirmed" ||
+                                        status === "assigned";
+
+                                }
+
+
+                                /* COMPLETED */
+
+                                else if (
+                                    selected === "completed"
+                                ) {
+
+                                    show =
+                                        status === "completed";
+
+                                }
+
+
+                                /* CANCELLED */
+
+                                else if (
+                                    selected === "cancelled"
+                                ) {
+
+                                    show =
+                                        status === "cancelled";
+
+                                }
+
+
+                                card.style.display =
+                                    show ? "" : "none";
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+{% endblock %}

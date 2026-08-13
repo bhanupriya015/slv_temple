@@ -1,0 +1,48 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}My Services — Priest Portal{% endblock %}
+{% block page_title %}My Services{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader pr-flex--between" style="justify-content:space-between;">
+    <h1 class="pr-mb-0">My Services</h1>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-chip-row" data-pr-filter-group style="margin-bottom:18px;">
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="all" checked><span>All</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="pooja"><span>Pooja</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="homa"><span>Homa &amp; Yagna</span></label>
+  <label class="pr-chip-option"><input type="radio" name="svc-filter" data-pr-filter="ceremony"><span>Samskara</span></label>
+</div>
+
+<div class="pr-cards-grid" data-pr-filter-target>
+
+  {% for service in services %}
+  <div class="pr-card pr-service-card" data-cat="{{ service.category }}">
+    <div class="pr-service-card-img">
+      {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}">{% else %}<img src="{% static 'images/1.png' %}" alt="{{ service.name }}">{% endif %}
+    </div>
+    <div class="pr-service-card-body">
+      <h4 class="pr-mb-0">{{ service.name }}</h4>
+      <div class="pr-service-card-meta">
+        <span class="pr-cat-tag pr-cat-tag--{{ service.category }}">{{ service.get_category_display }}</span>
+        <span class="pr-badge pr-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:priest_service_detail' service.pk %}" class="pr-card-link" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">View →</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="pr-empty">
+    <strong>No matching services</strong>
+    <span>Services matching your registered languages will appear here.</span>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}All Temples{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="page-eyebrow">Platform Admin</div>
+      <div class="page-title">All Temples</div>
+      <div class="page-count">{{ total_count }} temple{{ total_count|pluralize }} listed</div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:12px;">
+      <form class="search-form" method="get">
+        <input class="search-input" type="text" name="q" value="{{ query }}" placeholder="Search name, deity, or location">
+        <button class="search-btn" type="submit">Search</button>
+        {% if query %}<a class="clear-link" href="{% url 'base:temples_list' %}">Clear</a>{% endif %}
+      </form>
+      {% comment %} <a href="{% url 'base:add_temple' %}" class="search-btn" style="text-decoration:none; white-space:nowrap;">+ Add Temple</a> {% endcomment %}
+    </div>
+  </div>
+
+  <div class="list-panel">
+    {% if page_obj.object_list %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Temple</th>
+            <th>Location</th>
+            <th>Admin</th>
+            <th>Contact</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for temple in page_obj %}
+            <tr>
+              <td data-label="Temple">
+                <div class="cell-person">
+                  <div class="cell-avatar">{{ temple.name|first|upper }}</div>
+                  <div>
+                    <div class="cell-name">{{ temple.name }}</div>
+                    {% if temple.deity %}<div class="cell-sub">{{ temple.deity }}</div>{% endif %}
+                  </div>
+                </div>
+              </td>
+              <td data-label="Location">{{ temple.location|default:"—" }}</td>
+              <td data-label="Admin">{{ temple.admin.user.first_name|default:"Unassigned" }}</td>
+              <td data-label="Contact">{{ temple.contact_number|default:"—" }}</td>
+              <td data-label="Status">
+                {% if temple.is_active %}
+                  <span class="status-tag ok">Active</span>
+                {% else %}
+                  <span class="status-tag warn">Inactive</span>
+                {% endif %}
+                {% if temple.status == "pending" %}
+                  <span class="status-tag pending">Pending Approval</span>
+                {% elif temple.status == "rejected" %}
+                  <span class="status-tag warn">Rejected</span>
+                {% endif %}
+              </td>
+              <td data-label=""><a class="btn btn-outline btn-sm" href="{% url 'base:edit_temple' temple.pk %}">Edit</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if page_obj.has_previous %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">&larr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&larr;</span>
+          {% endif %}
+
+          {% for num in elided_range %}
+            {% if num == page_obj.paginator.ELLIPSIS %}
+              <span class="page-ellipsis">&hellip;</span>
+            {% elif num == page_obj.number %}
+              <span class="page-link current" aria-current="page">{{ num }}</span>
+            {% else %}
+              <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ num }}">{{ num }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">&rarr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&rarr;</span>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div class="title">No temples found</div>
+        <div class="sub">{% if query %}No results for "{{ query }}". Try a different search.{% else %}No temples have been added yet.{% endif %}</div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

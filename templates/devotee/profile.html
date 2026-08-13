@@ -1,0 +1,117 @@
+{% extends "devotee/base.html" %}
+{% load static widget_tweaks %}
+{% block title %}My Profile — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader"><h1>My Profile</h1></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app dv-profile-page" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-hero-grid">
+
+      <div class="dv-reveal">
+        <div class="dv-card dv-text-center dv-profile-avatar-card">
+          <span class="dv-icon-badge dv-profile-avatar-badge"><svg viewBox="0 0 24 24" style="width:44px;height:44px;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <h3 style="margin-top:16px; margin-bottom:2px;">{{ request.user.get_full_name|default:"Devotee" }}</h3>
+          <p class="dv-text-muted" style="font-size:0.88rem;">Member since {{ request.user.date_joined|date:"Y" }}</p>
+
+          <div class="dv-profile-summary">
+            <div class="dv-summary-row"><span>Total Bookings</span><span>{{ total_bookings }}</span></div>
+            <div class="dv-summary-row"><span>Completed</span><span>{{ completed_bookings }}</span></div>
+          </div>
+        </div>
+
+        <div class="dv-card dv-profile-links-card">
+          <h4>Quick Links</h4>
+          <div class="dv-profile-links-list">
+            <a href="{% url 'base:devotee_booking_history' %}" class="dv-flex dv-flex--between dv-profile-link-row"><span>My Bookings</span><span>›</span></a>
+            <a href="{% url 'base:devotee_payments' %}" class="dv-flex dv-flex--between dv-profile-link-row"><span>Payments</span><span>›</span></a>
+            <a href="{% url 'base:devotee_notifications' %}" class="dv-flex dv-flex--between dv-profile-link-row"><span>Notifications</span><span>›</span></a>
+            <a href="{% url 'base:devotee_about' %}" class="dv-flex dv-flex--between dv-profile-link-row"><span>About Us</span><span>›</span></a>
+            <a href="{% url 'base:devotee_contact' %}" class="dv-flex dv-flex--between dv-profile-link-row dv-profile-link-row--last"><span>Help &amp; Support</span><span>›</span></a>
+          </div>
+        </div>
+
+        <div class="dv-card dv-profile-account-card">
+          <h4>Account</h4>
+          <a href="{% url 'base:logout' %}" class="dv-signout-link dv-profile-signout">
+            <span class="dv-signout-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </span>
+            <span>Sign Out</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="dv-reveal">
+        <div class="dv-wizard-card">
+          <h3>Personal Information</h3>
+          <form method="post" action="{% url 'base:devotee_profile' %}" style="margin-top:16px;">
+            {% csrf_token %}
+            <div class="dv-form-row dv-form-row--2">
+              <div class="dv-field">
+                <input type="text" id="p-name" name="full_name" value="{{ request.user.get_full_name }}" placeholder=" ">
+                <label for="p-name">Full Name</label>
+              </div>
+              <div class="dv-field">
+                <input type="tel" id="p-phone" name="phone_number" inputmode="numeric" maxlength="13" value="{{ request.user.profile.phone_number }}" placeholder=" ">
+                <label for="p-phone">Phone Number</label>
+              </div>
+            </div>
+            <div class="dv-form-row">
+              <div class="dv-field">
+                <input type="email" id="p-email" name="email" value="{{ request.user.email }}" placeholder=" ">
+                <label for="p-email">Email Address</label>
+              </div>
+            </div>
+            <button type="submit" name="update_profile" value="1" class="dv-btn dv-btn--primary dv-btn--block">Save Changes</button>
+          </form>
+        </div>
+
+        <div class="dv-wizard-card">
+          <h3>Change Password</h3>
+          <form method="post" action="{% url 'base:devotee_profile' %}" style="margin-top:16px;">
+            {% csrf_token %}
+            {% if password_form %}
+              {% for field in password_form %}
+              <div class="dv-form-row">
+                <div class="dv-field">
+                  {{ field|attr:"placeholder: " }}
+                  <label>{{ field.label }}</label>
+                </div>
+                {% for error in field.errors %}<div style="color:#b42318; font-size:12px; margin-top:-8px; margin-bottom:8px;">{{ error }}</div>{% endfor %}
+              </div>
+              {% endfor %}
+            {% endif %}
+            <button type="submit" name="change_password" value="1" class="dv-btn dv-btn--primary dv-btn--block">Change Password</button>
+          </form>
+        </div>
+
+        <div class="dv-wizard-card dv-profile-address-card" id="saved-address" style="scroll-margin-top:80px;">
+          <h3>Saved Address</h3>
+          <div class="dv-flex dv-flex--between dv-flex--wrap dv-gap dv-profile-address-row">
+            <div class="dv-profile-address-text">
+              <strong style="display:block; color:var(--text-heading); margin-bottom:4px;">Home</strong>
+              <span class="dv-text-muted" style="font-size:0.88rem;">#42, Temple Street, Jayanagar, Bengaluru — 560041</span>
+            </div>
+            <button type="button" class="dv-btn dv-btn--ghost">Edit</button>
+          </div>
+          <button type="button" class="dv-btn dv-btn--outline dv-btn--block" style="margin-top:14px;">+ Add New Address</button>
+        </div>
+
+        <div class="dv-profile-footer">
+          <strong>SLV Consultancy</strong> · App v1.0 · <a href="tel:+918919929627" style="color:var(--gold); font-weight:600;">89199 29627</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

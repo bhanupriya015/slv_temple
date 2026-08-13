@@ -1,0 +1,43 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Notifications — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader dv-flex--between" style="width:100%;">
+      <h1>Notifications</h1>
+      <form method="post" style="margin-left:auto;">
+        {% csrf_token %}
+        <button type="submit" name="mark_all_read" value="1" class="dv-btn dv-btn--ghost">Mark all read</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container" style="max-width:760px;">
+
+    <div style="display:flex; flex-direction:column; gap:2px;">
+      {% for n in notifications %}
+      <div class="dv-card dv-reveal" style="padding:18px; display:flex; gap:14px; align-items:flex-start; {% if not n.is_read %}border-left:3px solid var(--gold);{% else %}opacity:0.75;{% endif %}">
+        <span class="dv-icon-badge {% if n.is_read %}dv-icon-badge--dark{% endif %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <div style="flex:1;">
+          <div class="dv-flex dv-flex--between dv-gap-sm">
+            <strong style="color:var(--text-heading); font-size:0.94rem;">{{ n.title }}</strong>
+            <span class="dv-text-muted" style="font-size:0.78rem;">{{ n.created_at|timesince }} ago</span>
+          </div>
+          <p class="dv-mb-0 dv-text-muted" style="font-size:0.88rem;">{{ n.message }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="dv-text-muted" style="text-align:center; padding:32px 0;">No notifications yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Temple Registration — SLV Consultancy</title>
+  <meta name="description" content="Register your temple with SLV Temple Consultancy — submit temple information for Super Admin verification.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+  <meta name="theme-color" content="#FFFBF4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/temple_admin.css' %}">
+</head>
+
+<body class="temple-admin" style="background:var(--ivory);">
+
+  <header style="display:flex; align-items:center; gap:10px; padding:16px; border-bottom:1px solid var(--border-soft); background:var(--bg-surface);">
+    <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+    <div>
+      <div style="font-family:var(--font-heading); font-weight:700; color:var(--text-heading); line-height:1.1;">SLV Consultancy</div>
+      <div style="font-family:var(--font-button); font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600;">Temple Registration</div>
+    </div>
+    <a href="{% url 'base:login' %}" style="margin-left:auto; font-family:var(--font-button); font-size:0.84rem; font-weight:600; color:var(--brown-800);">Already registered? Log in</a>
+  </header>
+
+  <main style="max-width:760px; margin-inline:auto; padding:24px 14px 60px;">
+
+    <div class="ta-text-center" style="margin-bottom:24px;">
+      <h1 style="font-size:1.6rem;">Register Your Temple</h1>
+      <p class="ta-text-muted ta-mb-0">Submit your temple's information for Super Admin verification and get access to the Temple Admin Portal.</p>
+    </div>
+
+    <div data-ta-wizard>
+      <div class="ta-wizard-progress">
+        <div class="ta-wizard-step is-active">
+          <span class="ta-wizard-step-num">1</span><span class="ta-wizard-step-label">Temple Info</span>
+        </div>
+        <div class="ta-wizard-step">
+          <span class="ta-wizard-step-num">2</span><span class="ta-wizard-step-label">Contact</span>
+        </div>
+        <div class="ta-wizard-step">
+          <span class="ta-wizard-step-num">3</span><span class="ta-wizard-step-label">Temple Details</span>
+        </div>
+        <div class="ta-wizard-step">
+          <span class="ta-wizard-step-num">4</span><span class="ta-wizard-step-label">Documents</span>
+        </div>
+        <div class="ta-wizard-step">
+          <span class="ta-wizard-step-num">5</span><span class="ta-wizard-step-label">Images</span>
+        </div>
+      </div>
+
+      <div class="ta-card ta-card-pad">
+
+        <!-- Step 1: Temple Information -->
+        <div class="ta-wizard-panel is-active">
+          <h3>Temple Information</h3>
+          <div class="ta-form-row" style="margin-top:16px;">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Temple Name</label></div>
+          </div>
+          <div class="ta-form-row ta-form-row--2">
+            <div class="ta-field">
+              <select><option value="" selected disabled hidden></option><option>Shiva Temple</option><option>Vishnu Temple</option><option>Devi Temple</option><option>Ganesha Temple</option><option>Subrahmanya Temple</option><option>Other</option></select>
+              <label>Temple Type</label>
+            </div>
+            <div class="ta-field"><input type="text" placeholder=" "><label>Established Year (if applicable)</label></div>
+          </div>
+          <div class="ta-form-row">
+            <div class="ta-field"><textarea placeholder=" "></textarea><label>Temple Description</label></div>
+          </div>
+          <div class="ta-form-row">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Address</label></div>
+          </div>
+          <div class="ta-form-row" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="ta-field"><input type="text" placeholder=" "><label>City</label></div>
+            <div class="ta-field"><input type="text" placeholder=" "><label>State</label></div>
+            <div class="ta-field"><input type="text" placeholder=" "><label>Pincode</label></div>
+          </div>
+          <div class="ta-wizard-nav">
+            <span></span>
+            <button type="button" class="ta-btn ta-btn--primary" data-ta-next>Next: Contact</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Contact -->
+        <div class="ta-wizard-panel">
+          <h3>Contact Information</h3>
+          <div class="ta-form-row ta-form-row--2" style="margin-top:16px;">
+            <div class="ta-field"><input type="tel" placeholder=" "><label>Temple Phone Number</label></div>
+            <div class="ta-field"><input type="email" placeholder=" "><label>Temple Email Address</label></div>
+          </div>
+          <div class="ta-form-row">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Contact Person Name</label></div>
+          </div>
+          <div class="ta-wizard-nav">
+            <button type="button" class="ta-btn ta-btn--outline" data-ta-prev>Back</button>
+            <button type="button" class="ta-btn ta-btn--primary" data-ta-next>Next: Temple Details</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Temple Details -->
+        <div class="ta-wizard-panel">
+          <h3>Temple Details</h3>
+          <div class="ta-form-row ta-form-row--2" style="margin-top:16px;">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Presiding Deities</label></div>
+            <div class="ta-field"><input type="text" placeholder=" "><label>Languages Spoken</label></div>
+          </div>
+          <div class="ta-form-row">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Services Offered (Pooja, Homa, Abhisheka...)</label></div>
+          </div>
+          <div class="ta-form-row">
+            <div class="ta-field"><input type="text" placeholder=" "><label>Rituals Followed / Agama Tradition</label></div>
+          </div>
+          <div class="ta-form-row ta-form-row--2">
+            <div class="ta-field"><input type="time" placeholder=" "><label>Opening Time</label></div>
+            <div class="ta-field"><input type="time" placeholder=" "><label>Closing Time</label></div>
+          </div>
+          <div class="ta-wizard-nav">
+            <button type="button" class="ta-btn ta-btn--outline" data-ta-prev>Back</button>
+            <button type="button" class="ta-btn ta-btn--primary" data-ta-next>Next: Documents</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Documents -->
+        <div class="ta-wizard-panel">
+          <h3>Documents</h3>
+          <p class="ta-text-muted" style="font-size:0.88rem;">Upload the following for Super Admin verification.</p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="ta-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <div><strong data-ta-upload-text>Temple Registration Document</strong></div>
+            </div>
+            <div class="ta-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <div><strong data-ta-upload-text>Trust / Management Document</strong></div>
+            </div>
+            <div class="ta-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg>
+              <div><strong data-ta-upload-text>Relevant Certificates</strong></div>
+            </div>
+            <div class="ta-upload">
+              <input type="file">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h6M14 13h6M4 18h16"/></svg>
+              <div><strong data-ta-upload-text>Other Supporting Documents</strong></div>
+            </div>
+          </div>
+          <div class="ta-wizard-nav">
+            <button type="button" class="ta-btn ta-btn--outline" data-ta-prev>Back</button>
+            <button type="button" class="ta-btn ta-btn--primary" data-ta-next>Next: Images</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Images -->
+        <div class="ta-wizard-panel">
+          <h3>Temple Images</h3>
+          <p class="ta-text-muted" style="font-size:0.88rem;">Upload photos of your temple to display on its profile.</p>
+          <div class="ta-upload" style="margin-top:6px;">
+            <input type="file" accept="image/*" multiple>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <div><strong data-ta-upload-text>Upload Temple Photos</strong></div>
+          </div>
+          <div class="ta-wizard-nav">
+            <button type="button" class="ta-btn ta-btn--outline" data-ta-prev>Back</button>
+            <a href="{% url 'base:temple_admin_registration_status' %}" class="ta-btn ta-btn--primary">Submit Temple Registration</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="{% static 'js/temple_admin.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,105 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Priest Dashboard{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item">Priest Dashboard</span>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-section animate-in">
+  <div class="welcome-left">
+    <div class="welcome-eyebrow">
+      <span></span>
+      🙏 Namaste, Acharya Swamy
+    </div>
+    <h1 class="welcome-title">
+      {{ request.user.first_name|default:request.user.username }}<br>
+      <span>Vedic Priest</span>
+    </h1>
+    <p class="welcome-sub">
+      You have <strong>3 rituals scheduled today</strong>. Your verification status is <span style="color:var(--gold-bright);font-weight:700;">Verified Acharya</span>.
+    </p>
+  </div>
+  <div class="welcome-right">
+    <div class="welcome-meta-card">
+      <div class="welcome-meta-label">Today's Rituals</div>
+      <div class="welcome-meta-value">3 Scheduled</div>
+    </div>
+    <div class="welcome-meta-card">
+      <div class="welcome-meta-label">Earnings (Aug)</div>
+      <div class="welcome-meta-value">₹42,500</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg></div><span class="stat-delta neutral">Today</span></div>
+    <div class="stat-value" data-count="3">0</div><div class="stat-label">Rituals Today</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--success-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg></div></div>
+    <div class="stat-value" data-count="28">0</div><div class="stat-label">Completed This Month</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--gold-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--gold-deep)"><rect x="1" y="4" width="22" height="16" rx="2"/></svg></div></div>
+    <div class="stat-value">₹<span data-count="42500">0</span></div><div class="stat-label">Earnings This Month</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+    <div class="stat-value">4.9 ★</div><div class="stat-label">Devotee Rating</div>
+  </div>
+</div>
+
+<div class="widget-grid">
+  <div class="card animate-in">
+    <div class="card-header">
+      <div class="card-title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg> Today's Schedule</div>
+    </div>
+    <div class="card-body">
+      <div class="list-item">
+        <div class="list-avatar gold">01</div>
+        <div class="list-body">
+          <div class="list-title">Satyanarayan Vrat Puja</div>
+          <div class="list-sub">Devotee: Suresh Patel · Location: Basavanagudi</div>
+        </div>
+        <div class="list-meta">
+          <div style="font-weight:700;color:var(--green);">09:30 AM</div>
+          <span class="badge badge-success" style="margin-top:4px;">Confirmed</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-avatar gold">02</div>
+        <div class="list-body">
+          <div class="list-title">Griha Pravesh Homa</div>
+          <div class="list-sub">Devotee: Anjali Mehta · Location: Indiranagar</div>
+        </div>
+        <div class="list-meta">
+          <div style="font-weight:700;color:var(--green);">01:00 PM</div>
+          <span class="badge badge-success" style="margin-top:4px;">Confirmed</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-avatar gold">03</div>
+        <div class="list-body">
+          <div class="list-title">Rudrabhishekam</div>
+          <div class="list-sub">Sri Venkateswara Temple Garbagriha</div>
+        </div>
+        <div class="list-meta">
+          <div style="font-weight:700;color:var(--green);">06:30 PM</div>
+          <span class="badge badge-gold" style="margin-top:4px;">Temple Ritual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in animate-in-delay-1">
+    <div class="card-header">
+      <div class="card-title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg> Calendar</div>
+    </div>
+    <div class="mini-cal" id="miniCalendar"></div>
+  </div>
+</div>
+{% endblock %}

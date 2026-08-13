@@ -1,0 +1,79 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Book a Priest — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Book a Priest</h1>
+        <p>Verified priests, matched to your language</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <h3 style="margin-bottom:12px; font-size:1rem;">Preferred Priest Language</h3>
+    <div class="dv-seg" data-dv-filter-group>
+      <label class="dv-seg-option"><input type="radio" name="lang-filter" data-dv-filter="all" checked><span>All</span></label>
+      <label class="dv-seg-option"><input type="radio" name="lang-filter" data-dv-filter="english"><span>English</span></label>
+      <label class="dv-seg-option"><input type="radio" name="lang-filter" data-dv-filter="kannada"><span>Kannada</span></label>
+      <label class="dv-seg-option"><input type="radio" name="lang-filter" data-dv-filter="telugu"><span>Telugu</span></label>
+      <label class="dv-seg-option"><input type="radio" name="lang-filter" data-dv-filter="tamil"><span>Tamil</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="dv-section-app" style="padding-top:0;">
+  <div class="dv-container">
+    <div class="dv-grid dv-grid--3" data-dv-filter-target>
+
+      {% for priest in priests %}
+
+        <div class="dv-card dv-reveal" style="padding:20px;" data-cat="{{ priest.languages|lower }}">
+          <div class="dv-flex dv-gap">
+            <span class="dv-icon-badge dv-icon-badge--lg">
+              {% if priest.profile_photo %}
+                <img src="{{ priest.profile_photo.url }}" alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+              {% else %}
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              {% endif %}
+            </span>
+            <div>
+              <strong style="display:block; color:var(--text-heading);">{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</strong>
+              <span class="dv-text-muted" style="font-size:0.82rem;">{{ priest.languages|default:"Not provided" }}</span>
+            </div>
+          </div>
+          <div class="dv-testimonial-stars" style="margin:12px 0;"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5L18 21l-6-4-6 4 1.5-7L2 9.5 9 9z"/></svg><span class="dv-text-muted" style="font-size:0.8rem; margin-left:4px;">Approved Priest</span></div>
+          <div class="dv-btn-row">
+            <a href="{% url 'base:devotee_priest_profile' %}?priest={{ priest.pk }}" class="dv-btn dv-btn--outline dv-btn--sm">View Profile</a>
+            <a href="{% url 'base:devotee_book_pooja' %}?flow=priest&priest={{ priest.pk }}" class="dv-btn dv-btn--primary dv-btn--sm">Book</a>
+          </div>
+        </div>
+
+      {% empty %}
+
+        <div class="dv-card dv-reveal" style="padding:20px;">
+          <div class="dv-flex dv-gap">
+            <span class="dv-icon-badge dv-icon-badge--lg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <div>
+              <strong style="display:block; color:var(--text-heading);">No Priests Available</strong>
+              <span class="dv-text-muted" style="font-size:0.82rem;">No approved priests are currently available.</span>
+            </div>
+          </div>
+        </div>
+
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

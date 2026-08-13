@@ -1,0 +1,69 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Consultancy — Temple Admin Portal{% endblock %}
+{% block page_title %}Consultancy Requests{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Temple Consultancy</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ═══ ACTIVE REQUEST STATUS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Your Requests</h3></div>
+
+  {% for req in consultancy_requests %}
+  <div class="ta-card ta-card-pad" style="margin-bottom:14px;">
+    <div class="ta-flex ta-flex--between ta-flex--wrap ta-gap-sm">
+      <h4 class="ta-mb-0">#{{ req.booking_id }}</h4>
+      <span class="ta-badge {% if req.status == 'completed' %}ta-badge--completed{% elif req.status == 'cancelled' %}ta-badge--cancelled{% else %}ta-badge--received{% endif %}">{{ req.get_status_display }}</span>
+    </div>
+    <p class="ta-text-muted" style="font-size:0.86rem; margin:8px 0 0;">{{ req.notes }}</p>
+    <p class="ta-text-muted ta-mb-0" style="font-size:0.8rem; margin-top:4px;">Submitted {{ req.created_at|date:"d M Y" }} · Preferred date {{ req.date }}</p>
+  </div>
+  {% empty %}
+  <div class="ta-card ta-card-pad" style="text-align:center; color:var(--ink-soft);">You haven't submitted any consultancy requests yet.</div>
+  {% endfor %}
+</div>
+
+<!-- ═══ NEW REQUEST FORM ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Submit a New Request</h3></div>
+  <form method="post">
+    {% csrf_token %}
+    <div class="ta-card ta-card-pad">
+      <div class="ta-form-row" style="margin-top:4px;">
+        <div class="ta-field">
+          <select name="consultancy_type">
+            <option value="" selected disabled hidden></option>
+            <option>Temple Construction</option>
+            <option>Temple Renovation</option>
+            <option>Temple Vastu</option>
+            <option>Agama Guidance</option>
+            <option>Kumbhabhishekam</option>
+            <option>Temple Management</option>
+          </select>
+          <label>Consultancy Type</label>
+        </div>
+      </div>
+      <div class="ta-form-row">
+        <div class="ta-field"><textarea name="description" placeholder=" "></textarea><label>Description</label></div>
+      </div>
+      <div class="ta-form-row ta-form-row--2">
+        <div class="ta-field"><input type="date" name="preferred_date" placeholder=" "><label>Preferred Date</label></div>
+        <div class="ta-field"><input type="text" name="contact_person" placeholder=" "><label>Contact Person</label></div>
+      </div>
+      <div class="ta-form-row ta-form-row--2">
+        <div class="ta-field"><input type="tel" name="phone" placeholder=" "><label>Phone</label></div>
+      </div>
+      <div class="ta-btn-row">
+        <button type="submit" class="ta-btn ta-btn--primary">Submit Consultancy Request</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

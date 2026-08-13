@@ -1,0 +1,92 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}All Users{% endblock %}
+
+{% block content %}
+  <div class="page-head">
+    <div>
+      <div class="page-eyebrow">Platform Admin</div>
+      <div class="page-title">All Users</div>
+      <div class="page-count">{{ total_count }} user{{ total_count|pluralize }} registered</div>
+    </div>
+
+    <form class="search-form" method="get">
+      <input class="search-input" type="text" name="q" value="{{ query }}" placeholder="Search name, phone, or email">
+      <button class="search-btn" type="submit">Search</button>
+      {% if query %}<a class="clear-link" href="{% url 'base:users_list' %}">Clear</a>{% endif %}
+    </form>
+  </div>
+
+  <div class="list-panel">
+    {% if page_obj.object_list %}
+      <div class="table-scroll">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for profile in page_obj %}
+            <tr>
+              <td data-label="Name">
+                <div class="cell-person">
+                  <div class="cell-avatar">{{ profile.user.first_name|default:profile.user.username|first|upper }}</div>
+                  <div>
+                    <div class="cell-name">{{ profile.user.first_name|default:profile.user.username }}</div>
+                    <div class="cell-sub">@{{ profile.user.username }}</div>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Phone">{{ profile.phone_number|default:"—" }}</td>
+              <td data-label="Email">{{ profile.user.email|default:"—" }}</td>
+              <td data-label="Role"><span class="status-tag role">{{ profile.get_role_display }}</span></td>
+              <td data-label="Joined">{{ profile.user.date_joined|date:"d M Y" }}</td>
+              <td data-label="Status">{% if profile.user.is_active %}<span class="status-tag ok">Active</span>{% else %}<span class="status-tag warn">Inactive</span>{% endif %}</td>
+              <td data-label=""><a class="btn btn-outline btn-sm" href="{% url 'base:user_detail' profile.pk %}">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">
+          {% if page_obj.has_previous %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">&larr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&larr;</span>
+          {% endif %}
+
+          {% for num in elided_range %}
+            {% if num == page_obj.paginator.ELLIPSIS %}
+              <span class="page-ellipsis">&hellip;</span>
+            {% elif num == page_obj.number %}
+              <span class="page-link current" aria-current="page">{{ num }}</span>
+            {% else %}
+              <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ num }}">{{ num }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <a class="page-link" href="?{% if query %}q={{ query }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">&rarr;</a>
+          {% else %}
+            <span class="page-link disabled" aria-hidden="true">&rarr;</span>
+          {% endif %}
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <div class="title">No users found</div>
+        <div class="sub">{% if query %}No results for "{{ query }}". Try a different search.{% else %}No users have registered yet.{% endif %}</div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

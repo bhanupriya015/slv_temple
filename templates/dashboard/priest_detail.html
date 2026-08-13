@@ -1,0 +1,94 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item"><a href="{% url 'base:priests_list' %}">Priests</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</h1>
+    <p class="page-subtitle">
+      {% if priest.status == "pending" %}<span class="status-tag pending">Pending Approval</span>
+      {% elif priest.status == "approved" %}<span class="status-tag ok">Approved</span>
+      {% elif priest.status == "hold" %}<span class="status-tag hold">On Hold</span>
+      {% elif priest.status == "rejected" %}<span class="status-tag warn">Rejected</span>{% endif %}
+    </p>
+  </div>
+  <div class="page-header-actions" style="display:flex;gap:8px;">
+    {% if priest.status != "approved" %}
+      <form method="post" action="{% url 'base:approve_priest' priest.pk %}">{% csrf_token %}<button type="submit" class="btn btn-outline">Approve</button></form>
+    {% endif %}
+    {% if priest.status != "hold" %}
+      <form method="post" action="{% url 'base:hold_priest' priest.pk %}">{% csrf_token %}<button type="submit" class="btn btn-outline">Hold</button></form>
+    {% endif %}
+    {% if priest.status != "rejected" %}
+      <form method="post" action="{% url 'base:reject_priest' priest.pk %}">{% csrf_token %}<button type="submit" class="btn btn-outline">Reject</button></form>
+    {% endif %}
+    <form method="post" action="{% url 'base:delete_priest' priest.pk %}" onsubmit="return confirm('Delete this priest account?');">{% csrf_token %}<button type="submit" class="btn btn-outline" style="color:#b42318;">Delete</button></form>
+  </div>
+</div>
+
+<div class="widget-grid animate-in" style="grid-template-columns: 1fr 2fr;">
+  <div class="card">
+    <div class="card-body" style="text-align:center; padding: 32px 24px;">
+      {% if priest.profile_photo %}
+        <img src="{{ priest.profile_photo.url }}" alt="" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 16px;">
+      {% else %}
+        <div style="width:100px;height:100px;border-radius:50%;background:var(--gold-tint);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--gold-deep);">
+          {{ priest.profile.user.first_name|default:priest.profile.user.username|first|upper }}
+        </div>
+      {% endif %}
+      <h3>{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</h3>
+      <div style="font-size:13px;color:var(--ink-faint);">{{ priest.profile.user.email }}</div>
+      <div style="font-size:13px;color:var(--ink-faint);">{{ priest.profile.phone_number|default:"—" }}</div>
+      {% if priest.rejection_reason %}
+        <div class="divider"></div>
+        <div style="text-align:left;font-size:13px;color:#b42318;"><strong>Rejection reason:</strong> {{ priest.rejection_reason }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3 class="card-title">Qualifications &amp; Service Details</h3></div>
+    <div class="card-body">
+      <div class="form-group"><label class="form-label">Languages</label><div>{{ priest.languages|default:"—" }}</div></div>
+      <div class="form-group"><label class="form-label">Specializations</label><div>{{ priest.specializations|default:"—" }}</div></div>
+      <div class="form-group"><label class="form-label">Service Locations</label><div>{{ priest.service_locations|default:"—" }}</div></div>
+      <div class="divider"></div>
+      <h4 style="font-family:'Cormorant Garamond',serif;font-size:18px;margin-bottom:12px;">Bank Details</h4>
+      <div class="form-row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-group"><label class="form-label">Bank Name</label><div>{{ priest.bank_name|default:"—" }}</div></div>
+        <div class="form-group"><label class="form-label">Account Holder</label><div>{{ priest.account_holder_name|default:"—" }}</div></div>
+        <div class="form-group"><label class="form-label">Account Number</label><div>{{ priest.account_number|default:"—" }}</div></div>
+        <div class="form-group"><label class="form-label">IFSC Code</label><div>{{ priest.ifsc_code|default:"—" }}</div></div>
+        <div class="form-group"><label class="form-label">UPI ID</label><div>{{ priest.upi_id|default:"—" }}</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card animate-in" style="margin-top:24px;">
+  <div class="card-header"><h3 class="card-title">Bookings ({{ bookings|length }})</h3></div>
+  <div class="card-body card-body-flush">
+    {% if bookings %}
+      <div class="table-scroll">
+      <table class="table">
+        <thead><tr><th>Booking ID</th><th>Devotee</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td data-label="Booking ID">{{ b.booking_id }}</td>
+              <td data-label="Devotee">{{ b.user.get_full_name|default:b.user.username }}</td>
+              <td data-label="Service">{% if b.service %}{{ b.service.name }}{% elif b.samskara %}{{ b.samskara.name }}{% else %}{{ b.flow|title }}{% endif %}</td>
+              <td data-label="Date">{{ b.date|date:"d M Y" }}</td>
+              <td data-label="Status"><span class="status-tag role">{{ b.get_status_display }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="title">No bookings yet</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

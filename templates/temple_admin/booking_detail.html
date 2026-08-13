@@ -1,0 +1,75 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}{{ requirement.service_name }} — Temple Admin Portal{% endblock %}
+{% block page_title %}Booking Details{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_bookings' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div>
+      <h1>{{ requirement.service_name }}</h1>
+      <p>Requirement #{{ requirement.pk }}</p>
+    </div>
+    <span class="ta-badge ta-badge--{{ requirement.status }}" style="margin-left:auto;">{{ requirement.get_status_display }}</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-detail-grid">
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <!-- Service -->
+    <div class="ta-card">
+      <div class="ta-detail-media"><img src="{% static 'images/1.png' %}" alt="{{ requirement.service_name }}"></div>
+      <div class="ta-card-pad" style="padding-top:16px;">
+        <span class="ta-cat-tag ta-cat-tag--{{ requirement.category }}">{{ requirement.get_category_display }}</span>
+        <h3 style="margin-top:8px;">{{ requirement.service_name }}</h3>
+        <p class="ta-text-muted ta-mb-0" style="font-size:0.9rem;">{{ requirement.additional_notes|default:"No additional notes provided." }}</p>
+      </div>
+    </div>
+
+    <!-- Requested by -->
+    <div class="ta-card ta-card-pad">
+      <h3>Requested By</h3>
+      <div class="ta-person-row" style="margin-top:14px;">
+        <span class="ta-person-avatar">{{ requirement.created_by.user.first_name|first|upper|default:"T" }}</span>
+        <div style="flex:1;">
+          <strong>{{ requirement.created_by.user.get_full_name|default:"Temple Admin" }}</strong>
+          <span>Requested on {{ requirement.created_at|date:"d M Y" }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Booking summary -->
+  <div>
+    <div class="ta-card ta-card-pad" style="position:sticky; top:calc(var(--ta-topbar-h) + 16px);">
+      <h3>Requirement Summary</h3>
+      <div class="ta-info-row"><span>Requirement ID</span><span>#{{ requirement.pk }}</span></div>
+      <div class="ta-info-row"><span>Service</span><span>{{ requirement.service_name }}</span></div>
+      <div class="ta-info-row"><span>Priests Needed</span><span>{{ requirement.priests_needed }}</span></div>
+      <div class="ta-info-row"><span>Location</span><span>{{ requirement.get_location_preference_display }}</span></div>
+      <div class="ta-info-row"><span>Date &amp; Time</span><span>{{ requirement.required_date }}, {{ requirement.required_time|default:"—" }}</span></div>
+      <div class="ta-info-row"><span>Language</span><span>{{ requirement.language|default:"—" }}</span></div>
+      <div class="ta-info-row"><span>Status</span><span>{{ requirement.get_status_display }}</span></div>
+
+      <div class="ta-btn-row" style="margin-top:20px; flex-direction:column; align-items:stretch;">
+        <a href="{% url 'base:temple_admin_priest_request_detail' requirement.pk %}" class="ta-btn ta-btn--outline ta-btn--block">Manage Requirement</a>
+        {% if requirement.status != "completed" and requirement.status != "cancelled" %}
+        <form method="post" action="{% url 'base:temple_admin_cancel_priest_request' requirement.pk %}" onsubmit="return confirm('Cancel this booking?');">
+          {% csrf_token %}
+          <button type="submit" class="ta-btn ta-btn--danger ta-btn--block">Cancel Booking</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

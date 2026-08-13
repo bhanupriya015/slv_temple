@@ -1,0 +1,63 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Documents — Temple Admin Portal{% endblock %}
+{% block page_title %}Documents{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader"><h1>Documents</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad">
+  {% for document in documents %}
+  <div class="ta-doc-item">
+    <span class="ta-doc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+    <div class="ta-doc-body">
+      <strong>{{ document.get_document_type_display }}</strong>
+      <span>Submitted {{ document.uploaded_at|date:"d M Y" }}</span>
+    </div>
+    <span class="ta-doc-status ta-doc-status--{% if document.status == 'verified' %}verified{% elif document.status == 'rejected' %}rejected{% else %}pending{% endif %}">
+      {% if document.status == "verified" %}<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>{% endif %}
+      {{ document.get_status_display }}
+    </span>
+    <form method="post" action="{% url 'base:temple_admin_delete_document' document.pk %}" onsubmit="return confirm('Remove this document?');" style="margin-left:10px;">
+      {% csrf_token %}
+      <button type="submit" style="border:none;background:none;cursor:pointer;color:var(--error,#b0323b);" aria-label="Remove document">✕</button>
+    </form>
+  </div>
+  {% empty %}
+  <p class="ta-text-muted">No documents uploaded yet.</p>
+  {% endfor %}
+</div>
+
+<div class="ta-section" style="margin-top:20px;">
+  <div class="ta-card ta-card-pad">
+    <h3>Upload New Document</h3>
+    <form method="post" enctype="multipart/form-data" style="margin-top:12px;">
+      {% csrf_token %}
+      <div class="ta-field" style="margin-bottom:12px;">
+        <select name="document_type" class="has-value">
+          <option value="registration">Temple Registration Document</option>
+          <option value="trust_deed">Trust / Management Document</option>
+          <option value="temple_certificate">Temple Certificate</option>
+          <option value="admin_identity">Admin Identity Document</option>
+          <option value="other">Other Document</option>
+        </select>
+        <label>Document Type</label>
+      </div>
+      <div class="ta-upload">
+        <input type="file" name="document" required>
+        <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
+        <div><strong data-ta-upload-text>Click to upload a document</strong></div>
+      </div>
+      <div class="ta-btn-row" style="margin-top:14px;">
+        <button type="submit" class="ta-btn ta-btn--primary">Upload Document</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

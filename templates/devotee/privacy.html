@@ -1,0 +1,28 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Privacy Policy — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_profile' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <h1>Privacy Policy</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container" style="max-width:680px;">
+    <div class="dv-card" style="padding:22px;">
+      <p>We collect only the information needed to schedule and confirm your bookings — your name, phone number, address and preferred language. This is shared with the assigned priest or consultant solely to fulfil your request.</p>
+      <p>We do not sell your personal information to third parties. Payment details are processed securely and are not stored on our servers.</p>
+      <p class="dv-mb-0">For any privacy-related questions, reach us via the <a href="{% url 'base:devotee_contact' %}" style="color: var(--gold); font-weight:600;">Help &amp; Support</a> page.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Temple Services — Temple Admin Portal{% endblock %}
+{% block page_title %}Temple Services{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader ta-flex--between" style="justify-content:space-between;">
+    <h1 class="ta-mb-0">Temple Services</h1>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-seg" data-ta-filter-group>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="all" checked><span>All</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="pooja"><span>Pooja</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="homa"><span>Homa</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="abhisheka"><span>Abhisheka</span></label>
+  <label class="ta-seg-option"><input type="radio" name="svc-filter" data-ta-filter="festival"><span>Festival</span></label>
+</div>
+
+<div class="ta-cards-grid" data-ta-filter-target>
+
+  {% for service in services %}
+  <div class="ta-card ta-service-card" data-cat="{{ service.category }}">
+    <div class="ta-service-card-img">
+      {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}">{% else %}<img src="{% static 'images/1.png' %}" alt="{{ service.name }}">{% endif %}
+    </div>
+    <div class="ta-service-card-body">
+      <h4 class="ta-mb-0">{{ service.name }}</h4>
+      <div class="ta-service-card-meta">
+        <span class="ta-cat-tag ta-cat-tag--{{ service.category }}">{{ service.get_category_display }}</span>
+        <span class="ta-badge ta-badge--completed">Active</span>
+      </div>
+      <a href="{% url 'base:temple_admin_service_detail' service.pk %}" style="display:inline-block;margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold);">View →</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="ta-empty">
+    <strong>No services available</strong>
+    <span>Platform services managed by SLV Consultancy will appear here.</span>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

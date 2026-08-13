@@ -1,0 +1,822 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ enrollment.course.name }} — Enrollment Details
+{% endblock %}
+
+{% block app_header %}
+
+<div class="dv-app-header">
+    <div class="dv-container">
+
+        <div class="dv-subheader">
+
+            <a
+                href="{% url 'base:devotee_booking_history' %}"
+                class="dv-subheader-back"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+            <div>
+                <h1>Enrollment Details</h1>
+                <p>Agama Training</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dv-section-app">
+
+    <div class="dv-container">
+
+        <div class="agama-enrollment-wrapper">
+
+
+            <!-- ==========================================
+                 COURSE IMAGE
+            =========================================== -->
+
+            <div class="agama-enrollment-image">
+
+                {% if enrollment.course.image %}
+
+                    <img
+                        src="{{ enrollment.course.image.url }}"
+                        alt="{{ enrollment.course.name }}"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/agama_training.png' %}"
+                        alt="{{ enrollment.course.name }}"
+                    >
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 DETAILS CARD
+            =========================================== -->
+
+            <div class="dv-wizard-card agama-enrollment-card">
+
+                <div class="agama-enrollment-status">
+
+                    {% if enrollment.payment_status == "SUCCESS" %}
+
+                        <span class="dv-badge dv-badge--completed">
+                            Payment Successful
+                        </span>
+
+                    {% else %}
+
+                        <span class="dv-badge">
+                            {{ enrollment.payment_status }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <h2>
+                    {{ enrollment.course.name }}
+                </h2>
+
+                <p class="dv-text-muted agama-enrollment-description">
+
+                    {% if enrollment.course.description %}
+
+                        {{ enrollment.course.description }}
+
+                    {% else %}
+
+                        Agama training course enrollment.
+
+                    {% endif %}
+
+                </p>
+
+
+                <!-- ======================================
+                     COURSE INFORMATION
+                ======================================= -->
+
+                <div class="agama-detail-list">
+
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Course
+                        </span>
+
+                        <strong>
+                            {{ enrollment.course.name }}
+                        </strong>
+
+                    </div>
+
+
+                    {% if enrollment.course.duration %}
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Duration
+                        </span>
+
+                        <strong>
+                            {{ enrollment.course.duration }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if enrollment.course.trainer %}
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Trainer
+                        </span>
+
+                        <strong>
+                            {{ enrollment.course.trainer }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if enrollment.course.language %}
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Language
+                        </span>
+
+                        <strong>
+                            {{ enrollment.course.language }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Enrollment ID
+                        </span>
+
+                        <strong>
+                            #{{ enrollment.pk }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Enrollment Date
+                        </span>
+
+                        <strong>
+                            {{ enrollment.created_at|date:"j M Y, h:i A" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Amount Paid
+                        </span>
+
+                        <strong class="agama-price">
+                            ₹{{ enrollment.amount }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Payment Status
+                        </span>
+
+                        <strong>
+
+                            {% if enrollment.payment_status == "SUCCESS" %}
+
+                                <span class="agama-success">
+                                    Paid
+                                </span>
+
+                            {% else %}
+
+                                {{ enrollment.payment_status }}
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    {% if enrollment.transaction_id %}
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Transaction ID
+                        </span>
+
+                        <strong class="agama-transaction">
+                            {{ enrollment.transaction_id }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    {% if enrollment.merchant_order_id %}
+
+                    <div class="agama-detail-row">
+
+                        <span>
+                            Order ID
+                        </span>
+
+                        <strong class="agama-transaction">
+                            {{ enrollment.merchant_order_id }}
+                        </strong>
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- ======================================
+                     ENROLLMENT STATUS
+                ======================================= -->
+
+                <div class="agama-confirmation-box">
+
+                    <div class="agama-confirmation-icon">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M20 6L9 17l-5-5"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Enrollment Confirmed
+                        </h4>
+
+                        <p>
+                            Your payment has been successfully received
+                            and your Agama Training enrollment is confirmed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ======================================
+                     ACTIONS
+                ======================================= -->
+
+                <div class="agama-enrollment-actions">
+
+                    <a
+                        href="{% url 'base:devotee_booking_history' %}"
+                        class="dv-btn dv-btn--outline"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M19 12H5"/>
+                            <path d="M12 19l-7-7 7-7"/>
+                        </svg>
+
+                        My Bookings
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'base:devotee_agama_training' %}"
+                        class="dv-btn dv-btn--primary"
+                    >
+                        Explore More Courses
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <path d="M5 12h14"/>
+                            <path d="M13 6l6 6-6 6"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   AGAMA ENROLLMENT DETAILS
+========================================================= */
+
+.agama-enrollment-wrapper {
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.agama-enrollment-image {
+
+    overflow: hidden;
+
+    border-radius: var(--r-lg);
+
+    background: var(--surface);
+
+    box-shadow: var(--shadow-md);
+
+    position: sticky;
+
+    top: 20px;
+}
+
+
+.agama-enrollment-image img {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.agama-enrollment-card {
+
+    padding: 30px;
+}
+
+
+.agama-enrollment-status {
+
+    margin-bottom: 12px;
+}
+
+
+.agama-enrollment-card h2 {
+
+    margin: 0;
+
+    font-size: 1.7rem;
+
+    line-height: 1.25;
+}
+
+
+.agama-enrollment-description {
+
+    margin-top: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   DETAIL LIST
+========================================================= */
+
+.agama-detail-list {
+
+    margin-top: 24px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+.agama-detail-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.agama-detail-row span {
+
+    color: var(--ink-soft);
+
+    font-size: 0.9rem;
+}
+
+
+.agama-detail-row strong {
+
+    text-align: right;
+
+    color: var(--text-heading);
+
+    font-size: 0.92rem;
+
+    word-break: break-word;
+}
+
+
+.agama-price {
+
+    font-size: 1.25rem !important;
+}
+
+
+.agama-success {
+
+    color: #15803d;
+
+    font-weight: 700;
+}
+
+
+.agama-transaction {
+
+    max-width: 230px;
+
+    font-size: 0.78rem !important;
+}
+
+
+/* =========================================================
+   CONFIRMATION
+========================================================= */
+
+.agama-confirmation-box {
+
+    display: flex;
+
+    gap: 14px;
+
+    align-items: flex-start;
+
+    margin-top: 24px;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    background: rgba(34, 197, 94, 0.08);
+
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+
+.agama-confirmation-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    flex: 0 0 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(34, 197, 94, 0.15);
+
+    color: #15803d;
+}
+
+
+.agama-confirmation-icon svg {
+
+    width: 22px;
+
+    height: 22px;
+}
+
+
+.agama-confirmation-box h4 {
+
+    margin: 0 0 4px;
+
+    font-size: 0.98rem;
+}
+
+
+.agama-confirmation-box p {
+
+    margin: 0;
+
+    color: var(--ink-soft);
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.agama-enrollment-actions {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+
+.agama-enrollment-actions .dv-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+.agama-enrollment-actions svg {
+
+    width: 18px;
+
+    height: 18px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .agama-enrollment-wrapper {
+
+        grid-template-columns: 1fr;
+
+        max-width: 700px;
+    }
+
+
+    .agama-enrollment-image {
+
+        position: static;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .dv-section-app {
+
+        padding-top: 8px;
+    }
+
+
+    .agama-enrollment-wrapper {
+
+        display: block;
+    }
+
+
+    .agama-enrollment-image {
+
+        margin-bottom: 16px;
+
+        border-radius: 18px;
+    }
+
+
+    .agama-enrollment-image img {
+
+        aspect-ratio: 16 / 10;
+    }
+
+
+    .agama-enrollment-card {
+
+        padding: 20px 16px;
+
+        border-radius: 18px;
+    }
+
+
+    .agama-enrollment-card h2 {
+
+        font-size: 1.35rem;
+    }
+
+
+    .agama-detail-row {
+
+        align-items: flex-start;
+
+        padding: 12px 0;
+
+        gap: 12px;
+    }
+
+
+    .agama-detail-row span {
+
+        flex: 0 0 38%;
+
+        font-size: 0.82rem;
+    }
+
+
+    .agama-detail-row strong {
+
+        flex: 1;
+
+        font-size: 0.85rem;
+    }
+
+
+    .agama-transaction {
+
+        max-width: 58%;
+
+        word-break: break-all;
+    }
+
+
+    .agama-confirmation-box {
+
+        padding: 13px;
+
+        gap: 10px;
+    }
+
+
+    .agama-confirmation-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+        flex-basis: 36px;
+    }
+
+
+    .agama-confirmation-icon svg {
+
+        width: 19px;
+
+        height: 19px;
+    }
+
+
+    .agama-enrollment-actions {
+
+        flex-direction: column;
+    }
+
+
+    .agama-enrollment-actions .dv-btn {
+
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .agama-enrollment-card {
+
+        padding: 17px 13px;
+    }
+
+
+    .agama-enrollment-card h2 {
+
+        font-size: 1.2rem;
+    }
+
+
+    .agama-detail-row span {
+
+        flex-basis: 35%;
+
+        font-size: 0.78rem;
+    }
+
+
+    .agama-detail-row strong {
+
+        font-size: 0.8rem;
+    }
+
+}
+
+</style>
+
+{% endblock %}

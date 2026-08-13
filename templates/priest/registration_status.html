@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Registration Status — SLV Consultancy</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+  <meta name="theme-color" content="#FFFBF4">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/priest.css' %}">
+</head>
+
+<body class="priest" style="background:var(--ivory);">
+
+  <header style="display:flex; align-items:center; gap:10px; padding:16px; border-bottom:1px solid var(--border-soft); background:var(--bg-surface);">
+    <img src="{% static 'images/logo.jpeg' %}" alt="SLV Consultancy" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+    <div>
+      <div style="font-family:var(--font-heading); font-weight:700; color:var(--text-heading); line-height:1.1;">SLV Consultancy</div>
+      <div style="font-family:var(--font-button); font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600;">Priest Portal</div>
+    </div>
+  </header>
+
+  <main style="max-width:480px; margin-inline:auto; padding:24px 16px 60px;">
+
+    <div class="pr-card">
+      <div class="pr-status-hero">
+
+        {% if priest_profile.status == "approved" %}
+        <div class="pr-status-icon pr-status-icon--approved"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2 style="margin-bottom:6px;">You're Approved!</h2>
+        <p class="pr-text-muted">Your Priest account has been approved. You can now access your dashboard and start receiving bookings.</p>
+        <span class="pr-status-pill pr-status-pill--approved">Status: Approved</span>
+        <div class="pr-text-center" style="margin-top:20px;"><a href="{% url 'base:priest_dashboard' %}" class="pr-btn pr-btn--primary">Go to Dashboard</a></div>
+
+        {% elif priest_profile.status == "rejected" %}
+        <div class="pr-status-icon pr-status-icon--rejected"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <h2 style="margin-bottom:6px;">Action Required</h2>
+        <p class="pr-text-muted">{{ priest_profile.rejection_reason|default:"Your registration requires changes before it can be approved. Please review and resubmit." }}</p>
+        <span class="pr-status-pill pr-status-pill--rejected">Status: Rejected</span>
+        <div class="pr-text-center" style="margin-top:20px;"><a href="{% url 'base:priest_profile_complete' %}" class="pr-btn pr-btn--primary">Update Profile</a></div>
+
+        {% else %}
+        <div class="pr-status-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h2 style="margin-bottom:6px;">Registration Submitted</h2>
+        <p class="pr-text-muted">Your Priest profile has been submitted for Super Admin verification. We'll notify you as soon as it's reviewed.</p>
+        <span class="pr-status-pill">Status: Pending Review</span>
+
+        <div class="pr-status-checklist">
+          <div class="pr-status-check-item is-done">
+            <span class="pr-status-check-dot"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Profile Submitted</span>
+          </div>
+          <div class="pr-status-check-item is-current">
+            <span class="pr-status-check-dot"></span>
+            <span>Admin Verification</span>
+          </div>
+          <div class="pr-status-check-item">
+            <span class="pr-status-check-dot"></span>
+            <span>Account Approval</span>
+          </div>
+        </div>
+
+        <p class="pr-text-muted" style="margin-top:24px; font-size:0.82rem;">We'll notify you in-app as soon as a decision is made.</p>
+        <div class="pr-text-center" style="margin-top:20px;">
+          <a href="{% url 'base:priest_profile_complete' %}" class="pr-btn pr-btn--outline">Update Profile</a>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>

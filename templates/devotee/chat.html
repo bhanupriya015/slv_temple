@@ -1,0 +1,36 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Support Chat — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader"><h1>Support Chat</h1></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container" style="max-width:760px;">
+    <div class="dv-card" style="padding:18px; display:flex; flex-direction:column; gap:14px; max-height:60vh; overflow-y:auto;">
+      {% for m in chat_messages %}
+        <div style="max-width:75%; {% if m.sender_role == 'devotee' %}align-self:flex-end; background:var(--gold-tint, #f6ecd8);{% else %}align-self:flex-start; background:var(--cream, #f4f1ea);{% endif %} border-radius:12px; padding:10px 14px;">
+          <div style="font-size:0.88rem; color:var(--text-heading); line-height:1.5;">{{ m.message }}</div>
+          <div style="font-size:0.72rem; color:var(--ink-faint,#8a8478); margin-top:4px;">{% if m.sender_role == 'admin' %}Support Team{% else %}You{% endif %} &middot; {{ m.created_at|date:"d M, H:i" }}</div>
+        </div>
+      {% empty %}
+        <p class="dv-text-muted" style="text-align:center; padding:24px 0;">No messages yet. Send us a message below and our team will respond shortly.</p>
+      {% endfor %}
+    </div>
+
+    <form method="post" style="display:flex; gap:10px; margin-top:16px;">
+      {% csrf_token %}
+      <input type="text" name="message" placeholder="Type your message…" required style="flex:1; border-radius:10px; border:1px solid var(--gold, #c9a24b); padding:12px 14px;">
+      <button type="submit" class="dv-btn dv-btn--primary">Send</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}{{ service.name }} — Temple Admin Portal{% endblock %}
+{% block page_title %}Service Details{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_services' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div><h1>{{ service.name }}</h1><p>{{ service.get_category_display }} · {% if service.is_active %}Active{% else %}Inactive{% endif %}</p></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-detail-grid">
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <div class="ta-card">
+      <div class="ta-detail-media">
+        {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}">{% else %}<img src="{% static 'images/1.png' %}" alt="{{ service.name }}">{% endif %}
+      </div>
+    </div>
+
+    <div class="ta-card ta-card-pad">
+      <h3>Service Details</h3>
+      <div class="ta-info-row"><span>Service Name</span><span>{{ service.name }}</span></div>
+      <div class="ta-info-row"><span>Category</span><span>{{ service.get_category_display }}</span></div>
+      <div class="ta-info-row"><span>Duration</span><span>{{ service.duration }}</span></div>
+      <div class="ta-info-row"><span>Price</span><span>₹{{ service.price }}</span></div>
+      <div class="ta-info-row"><span>Languages</span><span>{{ service.languages }}</span></div>
+      <p class="ta-text-muted" style="margin-top:12px;">{{ service.description }}</p>
+    </div>
+
+  </div>
+
+  <div>
+    <div class="ta-card ta-card-pad">
+      <h3>Status</h3>
+      <div class="ta-list-row">
+        <span class="ta-list-row-label">Visible to Devotees</span>
+        <span class="ta-badge {% if service.is_active %}ta-badge--completed{% else %}ta-badge--cancelled{% endif %}">{% if service.is_active %}Active{% else %}Inactive{% endif %}</span>
+      </div>
+      <p class="ta-text-muted" style="margin-top:12px; font-size:0.82rem;">This is a platform-wide service managed by SLV Consultancy. Contact the Super Admin to request changes.</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

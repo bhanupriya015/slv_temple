@@ -1,0 +1,1166 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ samskara.name }} | Samskara
+{% endblock %}
+
+
+{% block content %}
+
+<section class="samskara-detail-page">
+
+    <div class="dv-container">
+
+        <!-- =====================================================
+             BACK BUTTON
+        ====================================================== -->
+
+        <div class="samskara-detail-back">
+
+            <a href="javascript:history.back()">
+                <span>←</span>
+                Back
+            </a>
+
+        </div>
+
+
+        <!-- =====================================================
+             MAIN DETAIL CARD
+        ====================================================== -->
+
+        <div class="samskara-detail-card">
+
+
+            <!-- =================================================
+                 IMAGE
+            ================================================== -->
+
+            <div class="samskara-detail-image">
+
+                {% if samskara.image %}
+
+                    <img
+                        src="{{ samskara.image.url }}"
+                        alt="{{ samskara.name }}"
+                        loading="eager"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/temple/temple-ceremony.jpg' %}"
+                        alt="{{ samskara.name }}"
+                        loading="eager"
+                    >
+
+                {% endif %}
+
+
+                <!-- IMAGE OVERLAY -->
+
+                <div class="samskara-image-overlay"></div>
+
+
+                <!-- CATEGORY ON IMAGE -->
+
+                <div class="samskara-image-badge">
+
+                    {{ samskara.get_category_display }}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================== -->
+
+            <div class="samskara-detail-content">
+
+
+                <!-- CATEGORY -->
+
+                <div class="samskara-detail-category">
+
+                    <span class="category-dot"></span>
+
+                    {{ samskara.get_category_display }}
+
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1>
+                    {{ samskara.name }}
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                {% if samskara.description %}
+
+                    <p class="samskara-detail-description">
+                        {{ samskara.description }}
+                    </p>
+
+                {% else %}
+
+                    <p class="samskara-detail-description">
+                        A traditional sacred Samskara ceremony performed
+                        according to Vedic customs and rituals.
+                    </p>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                     PRICE
+                ================================================== -->
+
+                <div class="samskara-detail-price">
+
+                    <div class="price-left">
+
+                        <span class="price-label">
+                            Ceremony Price
+                        </span>
+
+                        {% if samskara.price %}
+
+                            <strong>
+                                ₹{{ samskara.price|floatformat:0 }}
+                            </strong>
+
+                        {% else %}
+
+                            <strong class="custom-price">
+                                Custom Quote
+                            </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="price-icon">
+                        ₹
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     DETAILS
+                ================================================== -->
+
+                <div class="samskara-detail-info">
+
+
+                    <!-- CEREMONY -->
+
+                    <div class="detail-info-item">
+
+                        <span class="detail-info-icon">
+                            🪔
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Ceremony
+                            </small>
+
+                            <strong>
+                                Traditional Vedic Ritual
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRIEST -->
+
+                    <div class="detail-info-item">
+
+                        <span class="detail-info-icon">
+                            👨‍🦳
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Performed By
+                            </small>
+
+                            <strong>
+                                Experienced Priest
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="detail-info-item">
+
+                        <span class="detail-info-icon">
+                            📿
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Category
+                            </small>
+
+                            <strong>
+                                {{ samskara.get_category_display }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOOKING -->
+
+                    <div class="detail-info-item">
+
+                        <span class="detail-info-icon">
+                            📅
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Booking
+                            </small>
+
+                            <strong>
+                                Select your preferred date & time
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK BUTTON
+                ================================================== -->
+
+                <div class="samskara-detail-actions">
+
+                    <a
+                        href="{% url 'base:devotee_samskara_booking' samskara.id %}"
+                        class="samskara-book-btn"
+                    >
+
+                        <span>
+                            Book This Samskara
+                        </span>
+
+                        <span class="book-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- PAYMENT NOTE -->
+
+                <div class="samskara-book-note">
+
+                    <span class="secure-icon">
+                        🔒
+                    </span>
+
+                    Secure booking • Online payment available
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             BOTTOM INFORMATION
+        ====================================================== -->
+
+        <div class="samskara-bottom-info">
+
+
+            <div class="bottom-info-card">
+
+                <div class="bottom-info-icon">
+                    🪔
+                </div>
+
+                <div>
+
+                    <strong>
+                        Authentic Ritual
+                    </strong>
+
+                    <span>
+                        Performed according to traditional customs
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-info-card">
+
+                <div class="bottom-info-icon">
+                    👨‍🦳
+                </div>
+
+                <div>
+
+                    <strong>
+                        Experienced Priests
+                    </strong>
+
+                    <span>
+                        Experienced priests for your ceremony
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-info-card">
+
+                <div class="bottom-info-icon">
+                    🔒
+                </div>
+
+                <div>
+
+                    <strong>
+                        Secure Payment
+                    </strong>
+
+                    <span>
+                        Safe and secure online payment
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.samskara-detail-page {
+    padding: 30px 0 80px;
+    min-height: calc(100vh - 80px);
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(184, 145, 61, 0.08),
+            transparent 35%
+        ),
+        var(--cream);
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.samskara-detail-back {
+    margin-bottom: 22px;
+}
+
+.samskara-detail-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--ink-soft);
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: .2s ease;
+}
+
+.samskara-detail-back a span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.samskara-detail-back a:hover {
+    color: var(--maroon);
+    transform: translateX(-3px);
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.samskara-detail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    background: var(--white);
+
+    border-radius: 26px;
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(60, 25, 15, 0.11);
+
+    border: 1px solid rgba(120, 80, 30, 0.07);
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.samskara-detail-image {
+    position: relative;
+
+    min-height: 570px;
+
+    background: var(--cream);
+
+    overflow: hidden;
+}
+
+.samskara-detail-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 570px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .6s ease;
+}
+
+.samskara-detail-card:hover
+.samskara-detail-image img {
+    transform: scale(1.025);
+}
+
+
+/* IMAGE OVERLAY */
+
+.samskara-image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.02),
+            rgba(50,15,5,0.28)
+        );
+
+    pointer-events: none;
+}
+
+
+/* IMAGE BADGE */
+
+.samskara-image-badge {
+    position: absolute;
+
+    left: 25px;
+    bottom: 25px;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.92);
+
+    color: var(--maroon-deep);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .3px;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.12);
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.samskara-detail-content {
+    padding: 52px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.samskara-detail-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    padding: 7px 13px;
+
+    margin-bottom: 16px;
+
+    border-radius: 30px;
+
+    background: var(--gold-tint);
+
+    color: var(--maroon-deep);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .2px;
+}
+
+.category-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--gold-deep);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.samskara-detail-content h1 {
+    margin: 0 0 18px;
+
+    font-family: 'Marcellus', serif;
+
+    font-size: clamp(34px, 4vw, 52px);
+
+    line-height: 1.12;
+
+    color: var(--ink);
+
+    letter-spacing: -.4px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.samskara-detail-description {
+    max-width: 600px;
+
+    margin: 0 0 27px;
+
+    color: var(--ink-soft);
+
+    font-size: 15px;
+
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.samskara-detail-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 0;
+
+    margin-bottom: 27px;
+
+    border-top: 1px solid var(--soft-beige);
+    border-bottom: 1px solid var(--soft-beige);
+}
+
+.price-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-label {
+    color: var(--ink-soft);
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.samskara-detail-price strong {
+    font-family: 'Marcellus', serif;
+
+    font-size: 32px;
+
+    line-height: 1;
+
+    color: var(--maroon);
+}
+
+.samskara-detail-price strong.custom-price {
+    font-size: 25px;
+}
+
+.price-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gold-tint);
+
+    color: var(--gold-deep);
+
+    font-family: 'Marcellus', serif;
+
+    font-size: 20px;
+
+    border: 1px solid rgba(150,110,40,.12);
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.samskara-detail-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 17px 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* INFO ITEM */
+
+.detail-info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    min-width: 0;
+}
+
+
+/* ICON */
+
+.detail-info-icon {
+    width: 41px;
+    height: 41px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gold-tint);
+
+    font-size: 17px;
+
+    border: 1px solid rgba(150,110,40,.08);
+}
+
+
+/* TEXT */
+
+.detail-info-item small {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--ink-soft);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+}
+
+.detail-info-item strong {
+    display: block;
+
+    color: var(--ink);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   BOOK BUTTON
+========================================================= */
+
+.samskara-detail-actions {
+    margin-top: 3px;
+}
+
+.samskara-book-btn {
+    width: 100%;
+    min-height: 56px;
+
+    padding: 14px 22px;
+
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--maroon),
+            var(--maroon-deep)
+        );
+
+    color: var(--gold-bright);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 12px 28px rgba(90, 14, 27, .18);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.samskara-book-btn:hover {
+    color: var(--gold-bright);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 17px 35px rgba(90, 14, 27, .25);
+}
+
+.book-arrow {
+    font-size: 20px;
+
+    line-height: 1;
+
+    transition: transform .2s ease;
+}
+
+.samskara-book-btn:hover
+.book-arrow {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   BOOK NOTE
+========================================================= */
+
+.samskara-book-note {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    margin: 11px 0 0;
+
+    color: var(--ink-soft);
+
+    font-size: 10px;
+
+    text-align: center;
+}
+
+.secure-icon {
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BOTTOM INFO
+========================================================= */
+
+.samskara-bottom-info {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+.bottom-info-card {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    background: var(--white);
+
+    border: 1px solid rgba(120,80,30,.07);
+
+    box-shadow:
+        0 8px 25px rgba(60,25,15,.05);
+}
+
+.bottom-info-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gold-tint);
+
+    font-size: 17px;
+}
+
+.bottom-info-card strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--ink);
+
+    font-size: 12px;
+}
+
+.bottom-info-card span {
+    display: block;
+
+    color: var(--ink-soft);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .samskara-detail-content {
+        padding: 38px;
+    }
+
+    .samskara-detail-info {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .samskara-detail-image,
+    .samskara-detail-image img {
+        min-height: 520px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .samskara-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .samskara-detail-image {
+        min-height: 400px;
+        height: 400px;
+    }
+
+    .samskara-detail-image img {
+        min-height: 400px;
+        height: 400px;
+    }
+
+    .samskara-detail-content {
+        padding: 35px;
+    }
+
+    .samskara-detail-info {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .samskara-detail-page {
+        padding: 18px 0 50px;
+    }
+
+
+    /* BACK */
+
+    .samskara-detail-back {
+        margin-bottom: 15px;
+    }
+
+
+    /* CARD */
+
+    .samskara-detail-card {
+        border-radius: 19px;
+
+        box-shadow:
+            0 15px 40px rgba(60,25,15,.09);
+    }
+
+
+    /* IMAGE */
+
+    .samskara-detail-image {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .samskara-detail-image img {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .samskara-image-badge {
+        left: 16px;
+        bottom: 16px;
+
+        padding: 7px 11px;
+
+        font-size: 10px;
+    }
+
+
+    /* CONTENT */
+
+    .samskara-detail-content {
+        padding: 26px 20px 24px;
+    }
+
+
+    /* CATEGORY */
+
+    .samskara-detail-category {
+        margin-bottom: 13px;
+
+        padding: 6px 11px;
+
+        font-size: 10px;
+    }
+
+
+    /* TITLE */
+
+    .samskara-detail-content h1 {
+        font-size: 31px;
+
+        margin-bottom: 14px;
+    }
+
+
+    /* DESCRIPTION */
+
+    .samskara-detail-description {
+        font-size: 13px;
+
+        line-height: 1.75;
+
+        margin-bottom: 22px;
+    }
+
+
+    /* PRICE */
+
+    .samskara-detail-price {
+        padding: 17px 0;
+
+        margin-bottom: 22px;
+    }
+
+    .samskara-detail-price strong {
+        font-size: 27px;
+    }
+
+    .samskara-detail-price strong.custom-price {
+        font-size: 22px;
+    }
+
+    .price-icon {
+        width: 40px;
+        height: 40px;
+
+        font-size: 17px;
+    }
+
+
+    /* INFO */
+
+    .samskara-detail-info {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        margin-bottom: 24px;
+    }
+
+
+    .detail-info-item {
+        gap: 10px;
+    }
+
+    .detail-info-icon {
+        width: 39px;
+        height: 39px;
+
+        font-size: 16px;
+    }
+
+    .detail-info-item strong {
+        font-size: 11px;
+    }
+
+
+    /* BUTTON */
+
+    .samskara-book-btn {
+        min-height: 53px;
+
+        font-size: 13px;
+    }
+
+
+    /* BOTTOM */
+
+    .samskara-bottom-info {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        margin-top: 14px;
+    }
+
+    .bottom-info-card {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .samskara-detail-content {
+        padding: 22px 16px;
+    }
+
+    .samskara-detail-content h1 {
+        font-size: 28px;
+    }
+
+    .samskara-detail-description {
+        font-size: 12px;
+    }
+
+    .samskara-book-btn {
+        min-height: 50px;
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

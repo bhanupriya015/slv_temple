@@ -1,0 +1,107 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Devotee Dashboard{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item">Devotee Dashboard</span>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-section animate-in">
+  <div class="welcome-left">
+    <div class="welcome-eyebrow">
+      <span></span>
+      🙏 Namaste, Devotee
+    </div>
+    <h1 class="welcome-title">
+      {{ request.user.first_name|default:request.user.username }}<br>
+      <span>Devotee Portal</span>
+    </h1>
+    <p class="welcome-sub">
+      Book Vedic pujas, donate to temples, and track your ritual schedules easily.
+    </p>
+    <div style="display:flex;gap:12px;margin-top:20px;">
+      <a href="{% url 'base:bookings' %}" class="btn btn-gold btn-sm">Book a Puja</a>
+      <a href="{% url 'base:temples' %}" class="btn btn-outline btn-sm" style="color:var(--gold-bright);border-color:rgba(201,162,75,0.3);">Explore Temples</a>
+    </div>
+  </div>
+  <div class="welcome-right">
+    <div class="welcome-meta-card">
+      <div class="welcome-meta-label">Upcoming Puja</div>
+      <div class="welcome-meta-value">Satyanarayan Vrat</div>
+    </div>
+    <div class="welcome-meta-card">
+      <div class="welcome-meta-label">Total Contributions</div>
+      <div class="welcome-meta-value">₹15,000</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg></div></div>
+    <div class="stat-value" data-count="4">0</div><div class="stat-label">Upcoming Bookings</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--success-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg></div></div>
+    <div class="stat-value" data-count="12">0</div><div class="stat-label">Completed Pujas</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap" style="background:var(--gold-tint)"><svg viewBox="0 0 24 24" style="stroke:var(--gold-deep)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67"/></svg></div></div>
+    <div class="stat-value">₹<span data-count="15000">0</span></div><div class="stat-label">Total Contributions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-top"><div class="stat-icon-wrap"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/></svg></div></div>
+    <div class="stat-value" data-count="3">0</div><div class="stat-label">Favorite Temples</div>
+  </div>
+</div>
+
+<div class="widget-grid">
+  <div class="card animate-in">
+    <div class="card-header">
+      <div class="card-title"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/></svg> My Booked Pujas</div>
+      <a href="{% url 'base:bookings' %}" class="card-link">View all</a>
+    </div>
+    <div class="card-body">
+      <div class="list-item">
+        <div class="list-avatar gold">SP</div>
+        <div class="list-body">
+          <div class="list-title">Satyanarayan Vrat Puja</div>
+          <div class="list-sub">Priest: Pandit Ramesh Sharma · Aug 15, 2026</div>
+        </div>
+        <div class="list-meta">
+          <span class="badge badge-success">Confirmed</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-avatar">GP</div>
+        <div class="list-body">
+          <div class="list-title">Griha Pravesh Homa</div>
+          <div class="list-sub">Priest: Pandit Venkatesh Bhatt · Aug 28, 2026</div>
+        </div>
+        <div class="list-meta">
+          <span class="badge badge-pending">Pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card animate-in animate-in-delay-1">
+    <div class="card-header">
+      <div class="card-title"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67"/></svg> Donation Receipts</div>
+    </div>
+    <div class="card-body">
+      <div class="list-item">
+        <div class="list-body">
+          <div class="list-title">Annadanam Fund — ₹5,000</div>
+          <div class="list-sub">Sri Venkateswara Temple · Aug 01, 2026</div>
+        </div>
+        <div class="list-meta">
+          <button class="btn btn-outline btn-sm">80G Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
