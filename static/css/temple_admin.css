@@ -1,0 +1,714 @@
+/* ==========================================================================
+   SLV Temple Consultancy — Temple Admin Portal Design System
+   Independent from superadmin.css / devotee.css / priest.css. Do not share classes.
+   A temple-operations management app, not a website and not a CRM.
+   ========================================================================== */
+
+/* ---------- 01. Tokens ---------- */
+:root {
+  --gold: #C79A3C;
+  --gold-light: #E7C878;
+  --gold-pale: #F6E8C8;
+  --cream: #FFFBF4;
+  --ivory: #FFF7EA;
+  --beige: #F4E9D6;
+  --sand: #EFE1C4;
+
+  --brown-900: #2A1F16;
+  --brown-800: #3B2C1E;
+  --brown-600: #6B5642;
+  --brown-400: #8A7358;
+  --charcoal: #241C14;
+
+  --white: #FFFFFF;
+  --border: #E9DCC0;
+  --border-soft: #F0E6D2;
+
+  --success: #2E7D4F;
+  --success-bg: #E7F5EC;
+  --warning: #B9862F;
+  --warning-bg: #FBF0DD;
+  --error: #C4443A;
+  --error-bg: #FBEAE8;
+  --info: #3B6FA0;
+  --info-bg: #EAF2FA;
+
+  --text-heading: var(--brown-900);
+  --text-body: var(--brown-600);
+  --text-muted: var(--brown-400);
+  --text-on-dark: #FBF3E3;
+
+  --bg-page: var(--cream);
+  --bg-surface: var(--white);
+  --bg-alt: var(--ivory);
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+  --font-button: "Poppins", sans-serif;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(42, 31, 22, 0.06);
+  --shadow-md: 0 10px 30px rgba(42, 31, 22, 0.10);
+  --shadow-lg: 0 24px 60px rgba(42, 31, 22, 0.16);
+  --shadow-gold: 0 14px 34px rgba(199, 154, 60, 0.28);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.18s;
+  --dur: 0.32s;
+
+  --ta-sidebar-w: 264px;
+  --ta-topbar-h: 64px;
+  --ta-appbar-h: 58px;
+  --ta-bottomnav-h: 64px;
+}
+
+/* ---------- 02. Reset ---------- */
+.temple-admin *,
+.temple-admin *::before,
+.temple-admin *::after { box-sizing: border-box; }
+
+.temple-admin {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-body);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.temple-admin img { max-width: 100%; display: block; }
+.temple-admin a { color: inherit; text-decoration: none; }
+.temple-admin ul, .temple-admin ol { margin: 0; padding: 0; list-style: none; }
+.temple-admin button { font-family: inherit; cursor: pointer; }
+.temple-admin input, .temple-admin select, .temple-admin textarea { font-family: inherit; font-size: 1rem; }
+.temple-admin svg { display: block; }
+
+.temple-admin h1, .temple-admin h2, .temple-admin h3, .temple-admin h4, .temple-admin h5 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.4em;
+}
+.temple-admin h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+.temple-admin h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 700; }
+.temple-admin h3 { font-size: 1.15rem; }
+.temple-admin h4 { font-size: 1rem; }
+.temple-admin p { margin: 0 0 1em; }
+
+/* ---------- 03. Layout helpers ---------- */
+.ta-flex { display: flex; align-items: center; }
+.ta-flex--between { justify-content: space-between; }
+.ta-flex--wrap { flex-wrap: wrap; }
+.ta-gap-sm { gap: 8px; }
+.ta-gap { gap: 14px; }
+.ta-gap-lg { gap: 24px; }
+.ta-mt-0 { margin-top: 0; }
+.ta-mb-0 { margin-bottom: 0; }
+.ta-text-center { text-align: center; }
+.ta-text-muted { color: var(--text-muted); }
+
+.ta-grid { display: grid; gap: 14px; }
+.ta-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.ta-grid--4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .ta-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 700px) { .ta-grid--2 { grid-template-columns: repeat(2, 1fr); } }
+
+.ta-cards-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .ta-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .ta-cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- 04. Buttons ---------- */
+.ta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px 22px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.ta-btn:active { transform: scale(0.97); }
+.ta-btn--primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--brown-900); box-shadow: var(--shadow-gold); }
+.ta-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(199, 154, 60, 0.36); }
+.ta-btn--outline { background: transparent; color: var(--brown-900); border-color: var(--border); }
+.ta-btn--outline:hover { border-color: var(--gold); background: var(--gold-pale); }
+.ta-btn--dark { background: var(--brown-900); color: var(--white); }
+.ta-btn--dark:hover { background: var(--charcoal); }
+.ta-btn--danger { background: var(--error-bg); color: var(--error); }
+.ta-btn--danger:hover { background: var(--error); color: var(--white); }
+.ta-btn--success { background: var(--success-bg); color: var(--success); }
+.ta-btn--success:hover { background: var(--success); color: var(--white); }
+.ta-btn--sm { padding: 9px 16px; min-height: 36px; font-size: 0.82rem; }
+.ta-btn--block { width: 100%; }
+.ta-btn[disabled] { opacity: 0.5; pointer-events: none; }
+.ta-btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 420px) { .ta-btn-row { flex-direction: column; align-items: stretch; } .ta-btn-row .ta-btn { width: 100%; } }
+
+/* ---------- 05. App Shell (sidebar desktop / drawer mobile) ---------- */
+.ta-shell { display: flex; min-height: 100vh; }
+
+.ta-sidebar {
+  width: var(--ta-sidebar-w);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 1100;
+  transform: translateX(-100%);
+  transition: transform var(--dur) var(--ease);
+}
+.ta-sidebar.is-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+@media (min-width: 992px) {
+  .ta-sidebar { position: sticky; transform: none; height: 100vh; box-shadow: none; }
+}
+
+.ta-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 18px 18px 16px; border-bottom: 1px solid var(--border-soft); }
+.ta-sidebar-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.ta-sidebar-brand-text { min-width: 0; }
+.ta-sidebar-brand-name { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--text-heading); line-height: 1.15; }
+.ta-sidebar-brand-sub { font-family: var(--font-button); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+.ta-sidebar-close { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--border-soft); margin-left: auto; flex-shrink: 0; }
+.ta-sidebar-close svg { width: 16px; height: 16px; stroke: var(--brown-800); fill: none; stroke-width: 2; }
+@media (min-width: 992px) { .ta-sidebar-close { display: none; } }
+
+.ta-sidebar-scroll { flex: 1; overflow-y: auto; padding: 12px 10px; }
+.ta-nav-label { font-family: var(--font-button); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 14px 12px 6px; }
+.ta-nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: var(--r-sm);
+  font-family: var(--font-button); font-size: 0.9rem; font-weight: 500; color: var(--brown-800);
+  position: relative;
+}
+.ta-nav-item svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; flex-shrink: 0; color: var(--gold); }
+.ta-nav-item:hover { background: var(--gold-pale); }
+.ta-nav-item.is-active { background: var(--brown-900); color: var(--gold-light); }
+.ta-nav-item.is-active svg { color: var(--gold-light); }
+.ta-nav-badge {
+  margin-left: auto; background: var(--gold); color: var(--brown-900);
+  font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: var(--r-pill);
+}
+.ta-nav-item.is-active .ta-nav-badge { background: var(--gold-light); }
+
+.ta-sidebar-footer { padding: 14px 10px; border-top: 1px solid var(--border-soft); }
+.ta-sidebar-user { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--r-md); margin-bottom: 4px; }
+.ta-sidebar-user-avatar {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  background: var(--gold-pale); color: var(--brown-900); font-family: var(--font-heading); font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+.ta-sidebar-user-info { min-width: 0; }
+.ta-sidebar-user-name { font-size: 0.88rem; font-weight: 700; color: var(--text-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-sidebar-user-role { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+.ta-drawer-overlay {
+  position: fixed; inset: 0; background: rgba(36, 28, 20, 0.4);
+  z-index: 1050; opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur);
+}
+.ta-drawer-overlay.is-open { opacity: 1; visibility: visible; }
+@media (min-width: 992px) { .ta-drawer-overlay { display: none; } }
+body.ta-lock { overflow: hidden; }
+
+/* ---------- 06. Main column / topbar ---------- */
+.ta-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.ta-topbar {
+  position: sticky; top: 0; z-index: 900;
+  height: var(--ta-appbar-h);
+  background: rgba(255, 251, 244, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex; align-items: center;
+  padding-inline: 14px;
+  gap: 10px;
+}
+@media (min-width: 992px) { .ta-topbar { height: var(--ta-topbar-h); padding-inline: 28px; } }
+
+.ta-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-surface); border: 1px solid var(--border-soft);
+  color: var(--brown-800); flex-shrink: 0; position: relative;
+}
+.ta-icon-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.ta-icon-btn .ta-dot { position: absolute; top: 6px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--error); border: 2px solid var(--bg-surface); }
+.ta-topbar-burger { display: inline-flex; }
+@media (min-width: 992px) { .ta-topbar-burger { display: none; } }
+
+.ta-topbar-brand {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1; min-width: 0; overflow: hidden;
+}
+.ta-topbar-brand img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.ta-topbar-brand span { font-family: var(--font-heading); font-weight: 700; font-size: 0.98rem; color: var(--text-heading); white-space: nowrap; }
+@media (min-width: 992px) { .ta-topbar-brand { display: none; } }
+
+.ta-topbar-title { display: none; }
+@media (min-width: 992px) {
+  .ta-topbar-title { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; color: var(--text-heading); }
+}
+
+.ta-topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ta-topbar-avatar {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  background: var(--gold-pale); color: var(--brown-900); font-family: var(--font-heading); font-weight: 700;
+  align-items: center; justify-content: center; font-size: 0.95rem;
+  display: none;
+}
+@media (min-width: 992px) { .ta-topbar-avatar { display: flex; } }
+
+.ta-content { flex: 1; padding: 16px 14px calc(var(--ta-bottomnav-h) + 24px); max-width: 1240px; width: 100%; margin-inline: auto; }
+@media (min-width: 768px) { .ta-content { padding-inline: 24px; } }
+@media (min-width: 992px) { .ta-content { padding: 24px 32px 40px; } }
+
+/* ---------- 07. Page header (inner screens) ---------- */
+.ta-page-header { margin-bottom: 18px; }
+.ta-subheader { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; gap: 12px; }
+.ta-subheader-back {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--bg-surface); border: 1px solid var(--border-soft); color: var(--brown-800); flex-shrink: 0;
+}
+.ta-subheader-back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.ta-subheader h1 { font-size: 1.3rem; margin: 0; }
+.ta-subheader p { margin: 2px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+
+.ta-greeting { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-heading); margin-bottom: 2px; }
+.ta-greeting-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+
+.ta-section { margin-bottom: 26px; }
+.ta-section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.ta-section-head h3 { margin: 0; font-size: 1.1rem; }
+.ta-section-head a { font-family: var(--font-button); font-size: 0.82rem; font-weight: 600; color: var(--gold); flex-shrink: 0; }
+
+/* ---------- 08. Cards ---------- */
+.ta-card {
+  background: var(--bg-surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+.ta-card-pad { padding: 22px; }
+
+/* ---------- 08b. Temple identity card ---------- */
+.ta-temple-card {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--r-lg);
+  padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 22px;
+}
+.ta-temple-card-icon {
+  width: 52px; height: 52px; border-radius: var(--r-md); flex-shrink: 0; overflow: hidden;
+  background: var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.ta-temple-card-icon img { width: 100%; height: 100%; object-fit: cover; }
+.ta-temple-card-body { flex: 1; min-width: 0; }
+.ta-temple-card-body strong { display: block; font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-heading); line-height: 1.2; }
+.ta-temple-card-body span { font-size: 0.82rem; color: var(--text-muted); }
+
+/* ---------- 09. Stat tiles ---------- */
+.ta-stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+@media (min-width: 640px) { .ta-stat-grid { grid-template-columns: repeat(4, 1fr); } }
+.ta-stat-card {
+  background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--r-md);
+  padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px;
+}
+.ta-stat-icon {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--gold-pale); color: var(--gold);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+}
+.ta-stat-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+.ta-stat-value { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--text-heading); line-height: 1; }
+.ta-stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; }
+
+/* ---------- 10. Category & status badges ---------- */
+.ta-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-button); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.02em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.ta-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.ta-badge--received { background: var(--info-bg); color: var(--info); }
+.ta-badge--confirmed { background: var(--gold-pale); color: #9C6F1E; }
+.ta-badge--upcoming { background: var(--info-bg); color: var(--info); }
+.ta-badge--started { background: var(--warning-bg); color: var(--warning); }
+.ta-badge--completed { background: var(--success-bg); color: var(--success); }
+.ta-badge--cancelled { background: var(--error-bg); color: var(--error); }
+.ta-badge--pending { background: var(--warning-bg); color: var(--warning); }
+.ta-badge--accepted { background: var(--info-bg); color: var(--info); }
+
+.ta-cat-tag {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-button); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: var(--r-pill);
+  background: var(--bg-alt); color: var(--brown-600); border: 1px solid var(--border-soft);
+}
+.ta-cat-tag--pooja { background: #F6E8C8; color: #8A5B12; border-color: #EAD190; }
+.ta-cat-tag--homa { background: #FBE3DA; color: #A3441C; border-color: #F3C7B4; }
+.ta-cat-tag--festival { background: #FBE3DA; color: #A3441C; border-color: #F3C7B4; }
+.ta-cat-tag--samskara { background: #E6ECF6; color: #38598F; border-color: #C9D7ED; }
+.ta-cat-tag--abhisheka { background: #EAE1F5; color: #6C4A9C; border-color: #D6C4EC; }
+.ta-cat-tag--consultancy { background: #E7F2ED; color: #2E7D4F; border-color: #C7E4D5; }
+
+/* Verification badge */
+.ta-verified { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-button); font-size: 0.76rem; font-weight: 700; color: var(--success); }
+.ta-verified svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.ta-verified--pending { color: var(--warning); }
+.ta-verified--rejected { color: var(--error); }
+
+/* ---------- 11. Filter chips ---------- */
+.ta-chip-row { display: flex; flex-wrap: wrap; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.ta-chip-row::-webkit-scrollbar { display: none; }
+.ta-chip-option { position: relative; flex-shrink: 0; }
+.ta-chip-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.ta-chip-option span {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--border); font-size: 0.84rem; font-weight: 500;
+  color: var(--brown-800); transition: all var(--dur-fast) var(--ease); white-space: nowrap;
+}
+.ta-chip-option input:checked + span { background: var(--brown-900); border-color: var(--brown-900); color: var(--gold-light); }
+
+/* ---------- 11b. Segmented filter (compact single-row control) ---------- */
+.ta-seg {
+  display: flex; gap: 2px;
+  background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: var(--r-pill);
+  padding: 3px; margin-bottom: 20px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.ta-seg::-webkit-scrollbar { display: none; }
+.ta-seg-option { position: relative; flex: 0 0 auto; }
+@media (min-width: 640px) { .ta-seg-option { flex: 1; } }
+.ta-seg-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.ta-seg-option span {
+  display: block; text-align: center; white-space: nowrap;
+  padding: 9px 16px; border-radius: var(--r-pill);
+  font-family: var(--font-button); font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+  transition: all var(--dur-fast) var(--ease);
+}
+.ta-seg-option input:checked + span { background: var(--brown-900); color: var(--gold-light); box-shadow: var(--shadow-sm); }
+.ta-seg-option input:focus-visible + span { box-shadow: 0 0 0 3px var(--gold-pale); }
+
+/* ---------- 12. Pending actions ---------- */
+.ta-action-row {
+  display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--border-soft);
+}
+.ta-action-row:last-child { border-bottom: none; }
+.ta-action-icon {
+  width: 42px; height: 42px; border-radius: var(--r-md); flex-shrink: 0;
+  background: var(--warning-bg); color: var(--warning); display: flex; align-items: center; justify-content: center;
+}
+.ta-action-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.ta-action-icon--info { background: var(--info-bg); color: var(--info); }
+.ta-action-icon--danger { background: var(--error-bg); color: var(--error); }
+.ta-action-body { flex: 1; min-width: 0; }
+.ta-action-body strong { display: block; font-size: 0.9rem; color: var(--text-heading); }
+.ta-action-body span { font-size: 0.8rem; color: var(--text-muted); }
+.ta-action-arrow { flex-shrink: 0; color: var(--gold); font-family: var(--font-button); font-size: 0.82rem; font-weight: 700; }
+
+/* ---------- 13. Priest requirement / request cards ---------- */
+.ta-req-card {
+  background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.ta-req-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ta-req-card-head h4 { margin: 0; }
+.ta-req-card-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-muted); }
+.ta-req-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.ta-req-card-meta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+.ta-req-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; row-gap: 8px; padding-top: 4px; border-top: 1px dashed var(--border-soft); }
+.ta-req-priest-count { font-family: var(--font-heading); font-weight: 700; color: var(--text-heading); }
+
+/* Priest candidate row inside a request */
+.ta-priest-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
+.ta-priest-row:last-child { border-bottom: none; }
+.ta-priest-row-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--gold-pale); }
+.ta-priest-row-body { flex: 1; min-width: 0; }
+.ta-priest-row-body strong { display: block; font-size: 0.92rem; color: var(--text-heading); }
+.ta-priest-row-body span { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ---------- 14. Booking cards (reused for temple enquiries) ---------- */
+.ta-booking-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px; background: var(--bg-surface);
+  border: 1px solid var(--border-soft); border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+}
+@media (min-width: 640px) { .ta-booking-card { flex-direction: row; align-items: center; } }
+.ta-booking-card-img { width: 100%; height: 140px; border-radius: var(--r-md); overflow: hidden; flex-shrink: 0; position: relative; }
+@media (min-width: 640px) { .ta-booking-card-img { width: 120px; height: 100px; } }
+.ta-booking-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.ta-booking-card-time {
+  position: absolute; left: 8px; bottom: 8px; background: rgba(42,31,22,0.82); color: var(--white);
+  font-family: var(--font-button); font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: var(--r-pill);
+}
+.ta-booking-card-body { flex: 1; min-width: 0; }
+.ta-booking-card-body h4 { margin-bottom: 4px; }
+.ta-booking-card-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-muted); margin: 8px 0; }
+.ta-booking-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.ta-booking-card-meta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.ta-booking-card-foot { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; justify-content: space-between; gap: 12px; }
+.ta-booking-card-price { font-family: var(--font-heading); font-weight: 700; color: var(--text-heading); }
+
+/* ---------- 15. Status timeline (shared by consultancy + festival) ---------- */
+.ta-timeline { display: flex; flex-direction: column; gap: 0; }
+.ta-timeline-item { display: flex; gap: 14px; position: relative; padding-bottom: 28px; }
+.ta-timeline-item:last-child { padding-bottom: 0; }
+.ta-timeline-marker {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt); border: 2px solid var(--border); color: var(--text-muted); z-index: 1;
+}
+.ta-timeline-marker svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.ta-timeline-item::after { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: var(--border); }
+.ta-timeline-item:last-child::after { display: none; }
+.ta-timeline-item.is-complete .ta-timeline-marker { background: var(--success); border-color: var(--success); color: var(--white); }
+.ta-timeline-item.is-complete::after { background: var(--success); }
+.ta-timeline-item.is-current .ta-timeline-marker { background: var(--gold); border-color: var(--gold); color: var(--brown-900); box-shadow: 0 0 0 5px var(--gold-pale); }
+.ta-timeline-item.is-cancelled .ta-timeline-marker { background: var(--error); border-color: var(--error); color: var(--white); }
+.ta-timeline-content strong { display: block; color: var(--text-heading); font-size: 0.95rem; margin-bottom: 2px; }
+.ta-timeline-content span { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---------- 16. Detail layout ---------- */
+.ta-detail-grid { display: grid; gap: 18px; }
+@media (min-width: 992px) { .ta-detail-grid { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+.ta-detail-media { width: 100%; aspect-ratio: 16/9; border-radius: var(--r-lg); overflow: hidden; margin-bottom: 4px; }
+.ta-detail-media img { width: 100%; height: 100%; object-fit: cover; }
+.ta-info-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.88rem; }
+.ta-info-row:last-of-type { border-bottom: none; }
+.ta-info-row span:first-child { color: var(--text-muted); }
+.ta-info-row span:last-child { color: var(--text-heading); font-weight: 600; text-align: right; }
+.ta-person-row { display: flex; align-items: center; gap: 12px; }
+.ta-person-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gold-pale); color: var(--brown-900); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem;
+}
+.ta-person-row strong { display: block; color: var(--text-heading); font-size: 0.98rem; }
+.ta-person-row span { font-size: 0.82rem; color: var(--text-muted); }
+
+/* ---------- 17. Service cards ---------- */
+.ta-service-card { display: flex; gap: 14px; padding: 14px; align-items: center; }
+.ta-service-card-img { width: 76px; height: 76px; border-radius: var(--r-md); overflow: hidden; flex-shrink: 0; }
+.ta-service-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.ta-service-card-body { flex: 1; min-width: 0; }
+.ta-service-card-body h4 { margin-bottom: 4px; }
+.ta-service-card-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.ta-toggle { position: relative; display: inline-flex; width: 40px; height: 22px; flex-shrink: 0; }
+.ta-toggle input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.ta-toggle-track { position: absolute; inset: 0; background: var(--border); border-radius: var(--r-pill); transition: background var(--dur-fast) var(--ease); }
+.ta-toggle-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); transition: transform var(--dur-fast) var(--ease); box-shadow: var(--shadow-sm); }
+.ta-toggle input:checked + .ta-toggle-track { background: var(--success); }
+.ta-toggle input:checked + .ta-toggle-track::after { transform: translateX(18px); }
+
+/* ---------- 18. Festival / activity list ---------- */
+.ta-festival-item { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--border-soft); }
+.ta-festival-item:last-child { border-bottom: none; }
+.ta-festival-date {
+  width: 54px; height: 54px; border-radius: var(--r-md); flex-shrink: 0; text-align: center;
+  background: var(--gold-pale); color: var(--brown-900); display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ta-festival-date strong { font-family: var(--font-heading); font-size: 1.15rem; line-height: 1; }
+.ta-festival-date span { font-size: 0.62rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em; }
+.ta-festival-body { flex: 1; min-width: 0; }
+.ta-festival-body strong { display: block; font-size: 0.94rem; color: var(--text-heading); }
+.ta-festival-body span { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ---------- 19. Profile / Temple profile ---------- */
+.ta-profile-header { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 16px 20px; }
+.ta-profile-avatar-wrap { position: relative; margin-bottom: 14px; }
+.ta-profile-avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold-pale); }
+.ta-profile-avatar-edit {
+  position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brown-900); color: var(--gold-light); display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-surface);
+}
+.ta-profile-avatar-edit svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.ta-profile-header h2 { margin-bottom: 4px; }
+.ta-profile-stats { display: flex; gap: 26px; margin-top: 18px; }
+.ta-profile-stat strong { display: block; font-family: var(--font-heading); font-size: 1.25rem; color: var(--text-heading); }
+.ta-profile-stat span { font-size: 0.74rem; color: var(--text-muted); }
+
+.ta-list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; }
+.ta-list-row:last-child { border-bottom: none; }
+.ta-list-row-label { display: flex; align-items: center; gap: 12px; color: var(--brown-800); font-weight: 500; }
+.ta-list-row-label svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+.ta-list-row-value { color: var(--text-muted); text-align: right; }
+.ta-list-row-chevron { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+.ta-tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.ta-tag { background: var(--gold-pale); color: var(--brown-900); font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: var(--r-pill); }
+
+/* ---------- 20. Documents ---------- */
+.ta-doc-item { display: flex; align-items: center; gap: 14px; padding: 16px 4px; border-bottom: 1px solid var(--border-soft); }
+.ta-doc-item:last-child { border-bottom: none; }
+.ta-doc-icon { width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--bg-alt); color: var(--brown-800); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ta-doc-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+.ta-doc-body { flex: 1; min-width: 0; }
+.ta-doc-body strong { display: block; font-size: 0.92rem; color: var(--text-heading); }
+.ta-doc-body span { font-size: 0.78rem; color: var(--text-muted); }
+.ta-doc-status { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+.ta-doc-status svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.ta-doc-status--verified { color: var(--success); }
+.ta-doc-status--pending { color: var(--warning); }
+.ta-doc-status--rejected { color: var(--error); }
+
+/* ---------- 21. Notifications ---------- */
+.ta-notif-item { display: flex; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--border-soft); }
+.ta-notif-item:last-child { border-bottom: none; }
+.ta-notif-item.is-unread { background: var(--gold-pale); border-radius: var(--r-md); padding: 14px 12px; border-bottom: none; margin-bottom: 4px; }
+.ta-notif-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-alt); color: var(--brown-800); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ta-notif-item.is-unread .ta-notif-icon { background: var(--brown-900); color: var(--gold-light); }
+.ta-notif-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+.ta-notif-body { flex: 1; min-width: 0; }
+.ta-notif-body strong { display: block; font-size: 0.88rem; color: var(--text-heading); font-weight: 600; }
+.ta-notif-body span { font-size: 0.8rem; color: var(--text-muted); }
+.ta-notif-time { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; display: block; }
+
+/* ---------- 22. Forms ---------- */
+.ta-form-row { display: grid; gap: 16px; margin-bottom: 16px; }
+@media (min-width: 640px) { .ta-form-row--2 { grid-template-columns: 1fr 1fr; } }
+
+.ta-field { position: relative; }
+.ta-field input:not([type=checkbox]):not([type=radio]),
+.ta-field select,
+.ta-field textarea {
+  width: 100%; border: 1.5px solid var(--border); border-radius: var(--r-md);
+  background: var(--bg-surface); padding: 20px 16px 8px; font-size: 0.96rem; color: var(--text-heading);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  min-height: 56px; appearance: none;
+}
+.ta-field textarea { min-height: 110px; padding-top: 22px; resize: vertical; }
+.ta-field input:focus, .ta-field select:focus, .ta-field textarea:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-pale);
+}
+.ta-field label {
+  position: absolute; left: 16px; top: 17px; font-size: 0.96rem; color: var(--text-muted);
+  pointer-events: none; transition: all var(--dur-fast) var(--ease); background: var(--bg-surface); padding-inline: 3px;
+}
+.ta-field input:focus + label, .ta-field input:not(:placeholder-shown) + label,
+.ta-field select:focus + label, .ta-field select.has-value + label,
+.ta-field textarea:focus + label, .ta-field textarea:not(:placeholder-shown) + label {
+  top: -9px; left: 12px; font-size: 0.72rem; color: var(--gold); font-weight: 600;
+}
+.ta-field select { cursor: pointer; }
+.ta-field-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+
+.ta-upload {
+  border: 2px dashed var(--border); border-radius: var(--r-md); padding: 24px 18px; text-align: center;
+  color: var(--text-muted); cursor: pointer; position: relative;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.ta-upload:hover, .ta-upload.is-dragover { border-color: var(--gold); background: var(--gold-pale); }
+.ta-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ta-upload svg { width: 26px; height: 26px; margin: 0 auto 8px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+.ta-upload strong { color: var(--brown-800); }
+
+/* ---------- 23. Registration wizard ---------- */
+.ta-wizard-progress { display: flex; align-items: flex-start; gap: 4px; margin-bottom: 32px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.ta-wizard-progress::-webkit-scrollbar { display: none; }
+.ta-wizard-step { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 66px; position: relative; }
+.ta-wizard-step-num {
+  width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-button); font-weight: 700; font-size: 0.8rem;
+  background: var(--bg-surface); border: 2px solid var(--border); color: var(--text-muted);
+  transition: all var(--dur) var(--ease); z-index: 1;
+}
+.ta-wizard-step-label { font-size: 0.66rem; font-weight: 500; color: var(--text-muted); text-align: center; white-space: nowrap; }
+.ta-wizard-step::after { content: ""; position: absolute; top: 15px; left: calc(50% + 20px); right: calc(-50% + 20px); height: 2px; background: var(--border); z-index: 0; }
+.ta-wizard-step:last-child::after { display: none; }
+.ta-wizard-step.is-active .ta-wizard-step-num { background: var(--gold); border-color: var(--gold); color: var(--brown-900); box-shadow: 0 0 0 5px var(--gold-pale); }
+.ta-wizard-step.is-active .ta-wizard-step-label { color: var(--brown-900); font-weight: 700; }
+.ta-wizard-step.is-done .ta-wizard-step-num { background: var(--brown-900); border-color: var(--brown-900); color: var(--gold-light); }
+.ta-wizard-step.is-done::after { background: var(--brown-900); }
+.ta-wizard-panel { display: none; }
+.ta-wizard-panel.is-active { display: block; }
+.ta-wizard-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; }
+@media (max-width: 560px) { .ta-wizard-nav { flex-direction: column; align-items: stretch; } .ta-wizard-nav .ta-btn { width: 100%; } }
+
+/* ---------- 24. Status stepper (registration + consultancy) ---------- */
+.ta-status-hero { text-align: center; padding: 32px 20px; }
+.ta-status-icon {
+  width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; background: var(--gold-pale); color: var(--gold);
+}
+.ta-status-icon svg { width: 40px; height: 40px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.ta-status-icon--approved { background: var(--success-bg); color: var(--success); }
+.ta-status-icon--rejected { background: var(--error-bg); color: var(--error); }
+.ta-status-pill { display: inline-block; margin-top: 4px; font-family: var(--font-button); font-size: 0.78rem; font-weight: 700; padding: 6px 16px; border-radius: var(--r-pill); background: var(--warning-bg); color: var(--warning); }
+.ta-status-pill--approved { background: var(--success-bg); color: var(--success); }
+.ta-status-pill--rejected { background: var(--error-bg); color: var(--error); }
+
+.ta-status-checklist { display: flex; flex-direction: column; gap: 0; max-width: 380px; margin: 28px auto 0; text-align: left; }
+.ta-status-check-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.ta-status-check-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ta-status-check-dot svg { width: 12px; height: 12px; stroke: var(--white); fill: none; stroke-width: 3; }
+.ta-status-check-item.is-done .ta-status-check-dot { background: var(--success); border-color: var(--success); }
+.ta-status-check-item.is-current .ta-status-check-dot { border-color: var(--gold); background: var(--gold-pale); }
+.ta-status-check-item span { font-size: 0.92rem; color: var(--brown-800); font-weight: 500; }
+.ta-status-check-item.is-done span { color: var(--text-heading); }
+
+/* ---------- 25. Bottom navigation (mobile) ---------- */
+.ta-bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  background: rgba(255, 251, 244, 0.97);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -6px 20px rgba(42,31,22,0.06);
+}
+@media (min-width: 992px) { .ta-bottom-nav { display: none; } }
+.ta-bottom-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 9px 4px 8px; color: var(--text-muted); position: relative; }
+.ta-bottom-nav-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.ta-bottom-nav-item span { font-family: var(--font-button); font-size: 0.65rem; font-weight: 600; }
+.ta-bottom-nav-item.is-active { color: var(--gold); }
+.ta-bottom-nav-item.is-active svg { fill: var(--gold-pale); }
+.ta-bottom-nav-item.is-active span { color: var(--brown-900); font-weight: 700; }
+.ta-bottom-nav-item .ta-dot { position: absolute; top: 5px; right: calc(50% - 16px); width: 7px; height: 7px; border-radius: 50%; background: var(--error); border: 2px solid var(--bg-surface); }
+
+/* ---------- 26. Empty states ---------- */
+.ta-empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.ta-empty-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--gold); }
+.ta-empty-icon svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.ta-empty strong { display: block; color: var(--text-heading); font-size: 1rem; margin-bottom: 4px; }
+
+/* ---------- 27. Skeleton / animations ---------- */
+.ta-skeleton { background: linear-gradient(90deg, var(--border-soft) 25%, var(--beige) 37%, var(--border-soft) 63%); background-size: 400% 100%; animation: taSkeleton 1.4s ease infinite; border-radius: var(--r-md); }
+@keyframes taSkeleton { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .temple-admin * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+/* ---------- 28. Footer strip ---------- */
+.ta-footer-strip { text-align: center; padding: 24px 14px 4px; color: var(--text-muted); font-size: 0.76rem; }
+
+/* ---------- 29. Error state ---------- */
+.ta-error-state { text-align: center; padding: 60px 20px; }
+.ta-error-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--error-bg); color: var(--error); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.ta-error-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* ---------- 30. Responsive polish ---------- */
+@media (max-width: 375px) {
+  .ta-content { padding-inline: 10px; }
+  .ta-stat-grid { gap: 10px; }
+}

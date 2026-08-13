@@ -1,0 +1,87 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Priest Registration — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Priest Registration</h1>
+        <p>Join our verified priest network</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container" style="max-width:820px;">
+    <div class="dv-wizard-card dv-reveal">
+
+      <div class="dv-text-center" style="margin-bottom:24px;">
+        <div class="dv-upload" style="max-width:180px; margin-inline:auto; border-radius:50%; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <input type="file" accept="image/*">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span data-dv-upload-text style="font-size:0.78rem;">Upload Photo</span>
+        </div>
+      </div>
+
+      <h3>Personal Details</h3>
+      <form style="margin-top:14px;">
+        <div class="dv-form-row dv-form-row--2">
+          <div class="dv-field"><input type="text" placeholder=" " required><label>Full Name</label></div>
+          <div class="dv-field"><input type="tel" inputmode="numeric" maxlength="13" placeholder=" " required><label>Phone Number</label></div>
+        </div>
+        <div class="dv-form-row dv-form-row--2">
+          <div class="dv-field"><input type="email" placeholder=" "><label>Email Address</label></div>
+          <div class="dv-field"><input type="number" placeholder=" "><label>Years of Experience</label></div>
+        </div>
+        <div class="dv-form-row">
+          <div class="dv-field"><input type="text" placeholder=" "><label>City / Location</label></div>
+        </div>
+
+        <h3 style="margin-top:30px;">Languages Spoken</h3>
+        <div class="dv-check-group" style="margin-top:12px;">
+          <label class="dv-chip-option"><input type="checkbox"><span>Kannada</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Telugu</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Tamil</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Hindi</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Sanskrit</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>English</span></label>
+        </div>
+
+        <h3 style="margin-top:30px;">Specialization</h3>
+        <div class="dv-check-group" style="margin-top:12px;">
+          <label class="dv-chip-option"><input type="checkbox"><span>Home Poojas</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Homas &amp; Yagnas</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Samskaras</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Temple Rituals</span></label>
+          <label class="dv-chip-option"><input type="checkbox"><span>Vastu &amp; Consultancy</span></label>
+        </div>
+
+        <h3 style="margin-top:30px;">Documents</h3>
+        <div class="dv-grid dv-grid--2" style="margin-top:12px;">
+          <div class="dv-upload">
+            <input type="file">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <strong data-dv-upload-text>ID Proof (Aadhaar / PAN)</strong>
+          </div>
+          <div class="dv-upload">
+            <input type="file">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <strong data-dv-upload-text>Training / Certification</strong>
+          </div>
+        </div>
+
+        <button type="button" class="dv-btn dv-btn--primary dv-btn--block" style="margin-top:30px;">Submit Application</button>
+        <p class="dv-text-muted dv-text-center" style="font-size:0.8rem; margin-top:14px;">Our team reviews every application within 2–3 business days.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

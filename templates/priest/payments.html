@@ -1,0 +1,56 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Earnings — Priest Portal{% endblock %}
+{% block page_title %}Earnings{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Payments &amp; Earnings</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-earnings-hero">
+  <div class="pr-earnings-hero-label">Total Earnings</div>
+  <div class="pr-earnings-hero-value">₹{{ total_earnings }}</div>
+  <div class="pr-earnings-hero-row">
+    <div><strong>₹{{ month_earnings }}</strong><span>This Month</span></div>
+    <div><strong>₹{{ pending_earnings }}</strong><span>Pending</span></div>
+    <div><strong>{{ completed_count }}</strong><span>Completed Payments</span></div>
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-section-head"><h3>Payment History</h3></div>
+  <div class="pr-card pr-card-pad">
+    {% for booking in bookings %}
+    <div class="pr-payment-row">
+      <span class="pr-payment-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg></span>
+      <div class="pr-payment-row-body"><strong>{{ booking.display_name }}</strong><span>{{ booking.user.get_full_name|default:booking.user.username }} · {{ booking.date }}</span></div>
+      <div class="pr-payment-row-amount">
+        <strong>₹{{ booking.amount }}</strong>
+        <span class="pr-badge {% if booking.payment_status == 'SUCCESS' %}pr-badge--completed{% elif booking.payment_status == 'FAILED' %}pr-badge--cancelled{% else %}pr-badge--upcoming{% endif %}">{{ booking.get_payment_status_display }}</span>
+      </div>
+    </div>
+    {% empty %}
+    <p class="pr-text-muted">No payment history yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-card pr-card-pad">
+    <h3>Payout Method</h3>
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Bank Account</span>
+      <span class="pr-list-row-value">{% if priest_profile.bank_name %}{{ priest_profile.bank_name }} •••• {{ priest_profile.account_number|slice:"-4:" }}{% else %}Not set up{% endif %}</span>
+    </div>
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>UPI ID</span>
+      <span class="pr-list-row-value">{{ priest_profile.upi_id|default:"Not set up" }}</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

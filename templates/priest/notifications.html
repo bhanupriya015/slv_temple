@@ -1,0 +1,31 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Notifications — Priest Portal{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader pr-flex--between" style="justify-content:space-between;">
+    <h1 class="pr-mb-0">Notifications</h1>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-card pr-card-pad">
+  {% for n in notifications %}
+  <div class="pr-notif-item {% if not n.is_read %}is-unread{% endif %}">
+    <span class="pr-notif-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+    <div class="pr-notif-body">
+      <strong>{{ n.title }}</strong>
+      <span>{{ n.message }}</span>
+      <span class="pr-notif-time">{{ n.created_at|timesince }} ago</span>
+    </div>
+  </div>
+  {% empty %}
+  <p class="pr-text-muted">No notifications yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

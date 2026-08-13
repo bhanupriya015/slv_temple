@@ -1,0 +1,63 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Payments — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_profile' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <h1>Payments</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:6px;">
+  <div class="dv-container" style="max-width:560px;">
+
+    <div class="dv-section-app-head"><h3>Saved Payment Methods</h3></div>
+    <div class="dv-card dv-reveal" style="padding:16px 18px; display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+      <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+      <div style="flex:1;"><strong style="display:block;color:var(--text-heading);">UPI</strong><span class="dv-text-muted" style="font-size:0.84rem;">ramesh@okicici</span></div>
+      <span class="dv-badge dv-badge--completed">Default</span>
+    </div>
+    <div class="dv-card dv-reveal" style="padding:16px 18px; display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <span class="dv-icon-badge"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+      <div style="flex:1;"><strong style="display:block;color:var(--text-heading);">Card</strong><span class="dv-text-muted" style="font-size:0.84rem;">HDFC •••• 4821</span></div>
+      <span class="dv-btn dv-btn--ghost">Remove</span>
+    </div>
+    <button type="button" class="dv-btn dv-btn--outline dv-btn--block" style="margin-bottom:28px;">+ Add Payment Method</button>
+
+    <div class="dv-section-app-head"><h3>Transaction History</h3></div>
+    <div class="dv-card" style="padding:6px 18px;">
+      {% for b in bookings %}
+      <div class="dv-summary-row">
+        <span>{% if b.service %}{{ b.service.name }}{% elif b.samskara %}{{ b.samskara.name }}{% else %}{{ b.flow|title }}{% endif %} <br><span style="font-size:0.76rem;">{{ b.created_at|date:"d M Y" }} &middot; {{ b.payment_method|default:"—"|upper }}</span></span>
+        <span>₹{{ b.amount }}<br>
+          {% if b.payment_status == "SUCCESS" %}<span class="dv-badge dv-badge--completed" style="margin-top:4px;">Paid</span>
+          {% elif b.payment_status == "FAILED" %}<span class="dv-badge dv-badge--cancelled" style="margin-top:4px;">Failed</span>
+          {% else %}<span class="dv-badge" style="margin-top:4px;">Pending</span>{% endif %}
+        </span>
+      </div>
+      {% endfor %}
+      {% for e in enrollments %}
+      <div class="dv-summary-row">
+        <span>{{ e.course.name }} (Agama) <br><span style="font-size:0.76rem;">{{ e.created_at|date:"d M Y" }} &middot; PhonePe</span></span>
+        <span>₹{{ e.amount }}<br>
+          {% if e.payment_status == "SUCCESS" %}<span class="dv-badge dv-badge--completed" style="margin-top:4px;">Paid</span>
+          {% elif e.payment_status == "FAILED" %}<span class="dv-badge dv-badge--cancelled" style="margin-top:4px;">Failed</span>
+          {% else %}<span class="dv-badge" style="margin-top:4px;">Pending</span>{% endif %}
+        </span>
+      </div>
+      {% endfor %}
+      {% if not bookings and not enrollments %}
+      <p class="dv-text-muted" style="text-align:center; padding:24px 0;">No transactions yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

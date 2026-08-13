@@ -1,0 +1,622 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}Explore — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <h1>Explore</h1>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+
+  <div class="dv-container">
+
+    <div class="dv-grid dv-grid--3">
+
+
+      <!-- ========================= -->
+      <!-- BOOK A POOJA -->
+      <!-- ========================= -->
+
+      {% with service=pooja_services.first %}
+
+      <a
+        href="{% url 'base:devotee_poojas' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          {% if service and service.image %}
+
+            <img
+              src="{{ service.image.url }}"
+              alt="{{ service.name }}"
+            >
+
+          {% else %}
+
+            <img
+              src="{% static 'images/home_poojas.png' %}"
+              alt="Book a Pooja"
+            >
+
+          {% endif %}
+
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2 4 7v13h16V7z"/>
+              <path d="M9 21v-6h6v6"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            {% if service %}
+              {{ service.name }}
+            {% else %}
+              Book a Pooja
+            {% endif %}
+          </h4>
+
+
+          <p>
+            {% if service %}
+              {{ service.short_description|default:"Traditional pooja services by verified priests." }}
+            {% else %}
+              Traditional pooja services by verified priests.
+            {% endif %}
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+
+              {% if service %}
+                From ₹{{ service.price }}
+              {% else %}
+                Contact for price
+              {% endif %}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      {% endwith %}
+
+
+
+      <!-- ========================= -->
+      <!-- HOMAS & YAGNAS -->
+      <!-- ========================= -->
+
+      {% with service=homa_services.first %}
+
+      <a
+        href="{% url 'base:devotee_homas' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          {% if service and service.image %}
+
+            <img
+              src="{{ service.image.url }}"
+              alt="{{ service.name }}"
+            >
+
+          {% else %}
+
+            <img
+              src="{% static 'images/homas_yagnas.png' %}"
+              alt="Homas & Yagnas"
+            >
+
+          {% endif %}
+
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            {% if service %}
+              {{ service.name }}
+            {% else %}
+              Homas &amp; Yagnas
+            {% endif %}
+          </h4>
+
+
+          <p>
+            {% if service %}
+              {{ service.short_description|default:"Traditional homa and yagna services." }}
+            {% else %}
+              Traditional homa and yagna services.
+            {% endif %}
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+
+              {% if service %}
+                From ₹{{ service.price }}
+              {% else %}
+                Contact for price
+              {% endif %}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      {% endwith %}
+
+
+
+      <!-- ========================= -->
+      <!-- BOOK A PRIEST -->
+      <!-- ========================= -->
+
+      <a
+        href="{% url 'base:devotee_priests' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          <img
+            src="{% static 'images/book_priest.png' %}"
+            alt="Book a Priest"
+          >
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            Book a Priest
+          </h4>
+
+          <p>
+            Verified priests, filtered by language.
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+              From ₹800
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- ========================= -->
+      <!-- TEMPLE CONSULTANCY -->
+      <!-- ========================= -->
+
+      {% with service=other_services.first %}
+
+      <a
+        href="{% url 'base:devotee_temple_consultancy' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          {% if service and service.image %}
+
+            <img
+              src="{{ service.image.url }}"
+              alt="{{ service.name }}"
+            >
+
+          {% else %}
+
+            <img
+              src="{% static 'images/temple_consultancy.png' %}"
+              alt="Temple Consultancy"
+            >
+
+          {% endif %}
+
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M4 21V10l8-6 8 6v11"/>
+              <path d="M9 21v-6h6v6"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            Temple Consultancy
+          </h4>
+
+          <p>
+            {% if service %}
+              {{ service.short_description|default:"Planning, renovation, Vastu and temple consultancy." }}
+            {% else %}
+              Planning, renovation, Vastu, Kumbhabhishekam.
+            {% endif %}
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+
+              {% if service %}
+                From ₹{{ service.price }}
+              {% else %}
+                Custom quote
+              {% endif %}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      {% endwith %}
+
+
+
+      <!-- ========================= -->
+      <!-- AGAMA TRAINING -->
+      <!-- ========================= -->
+
+      {% with service=festival_services.first %}
+
+      <a
+        href="{% url 'base:devotee_agama_training' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          {% if service and service.image %}
+
+            <img
+              src="{{ service.image.url }}"
+              alt="{{ service.name }}"
+            >
+
+          {% else %}
+
+            <img
+              src="{% static 'images/agama_training.png' %}"
+              alt="Agama Training"
+            >
+
+          {% endif %}
+
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            Agama Training
+          </h4>
+
+          <p>
+            {% if service %}
+              {{ service.short_description|default:"Courses in Agama Shastra and ritual practice." }}
+            {% else %}
+              Courses in Agama Shastra &amp; ritual practice.
+            {% endif %}
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+
+              {% if service %}
+                From ₹{{ service.price }}
+              {% else %}
+                From ₹3,499
+              {% endif %}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      {% endwith %}
+
+
+
+      <!-- ========================= -->
+      <!-- SAMSKARAS -->
+      <!-- ========================= -->
+
+      {% with service=samskara_services.first %}
+
+      <a
+        href="{% url 'base:devotee_samskaras' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          {% if service and service.image %}
+
+            <img
+              src="{{ service.image.url }}"
+              alt="{{ service.name }}"
+            >
+
+          {% else %}
+
+            <img
+              src="{% static 'images/samskaras.png' %}"
+              alt="Samskaras"
+            >
+
+          {% endif %}
+
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s-7-4.35-9.5-8.5C1 8.5 3 5 6.5 5 9 5 11 7 12 8.5 13 7 15 5 17.5 5 21 5 23 8.5 21.5 12.5 19 16.65 12 21 12 21z"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            {% if service %}
+              {{ service.name }}
+            {% else %}
+              Samskaras
+            {% endif %}
+          </h4>
+
+
+          <p>
+            {% if service %}
+              {{ service.short_description|default:"Traditional samskara ceremonies and rituals." }}
+            {% else %}
+              Naming ceremonies, upanayanam &amp; more.
+            {% endif %}
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+
+              {% if service %}
+                From ₹{{ service.price }}
+              {% else %}
+                Contact for price
+              {% endif %}
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      {% endwith %}
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ═══ FOR TEMPLES & PRIESTS ═══ -->
+
+<section class="dv-section-app">
+
+  <div class="dv-container">
+
+    <div class="dv-section-app-head">
+
+      <h3>
+        For Temples &amp; Priests
+      </h3>
+
+    </div>
+
+
+    <div class="dv-grid dv-grid--2">
+
+
+      <!-- TEMPLE REGISTRATION -->
+
+      <a
+        href="{% url 'base:devotee_temple_registration' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          <img
+            src="{% static 'images/temple_registration.png' %}"
+            alt="Temple Registration"
+          >
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            Temple Registration
+          </h4>
+
+          <p>
+            Register your temple trust with us.
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+              Free to apply
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- PRIEST REGISTRATION -->
+
+      <a
+        href="{% url 'base:devotee_priest_registration' %}"
+        class="dv-card dv-service-card dv-reveal"
+      >
+
+        <div class="dv-service-card-media">
+
+          <img
+            src="{% static 'images/priest_registration.png' %}"
+            alt="Priest Registration"
+          >
+
+          <span class="dv-service-card-icon">
+
+            <svg viewBox="0 0 24 24">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1"/>
+            </svg>
+
+          </span>
+
+        </div>
+
+
+        <div class="dv-service-card-body">
+
+          <h4>
+            Priest Registration
+          </h4>
+
+          <p>
+            Join our verified priest network.
+          </p>
+
+
+          <div class="dv-service-card-foot">
+
+            <span class="dv-service-card-price">
+              Free to apply
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+{% endblock %}

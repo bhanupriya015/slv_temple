@@ -1,0 +1,895 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}
+Samskaras — SLV Consultancy
+{% endblock %}
+
+
+{% block app_header %}
+
+<div class="dv-app-header">
+
+    <div class="dv-container">
+
+        <div class="dv-subheader">
+
+            <a
+                href="{% url 'base:devotee_services' %}"
+                class="dv-subheader-back"
+            >
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+
+            </a>
+
+
+            <div>
+
+                <h1>
+                    Samskaras
+                </h1>
+
+                <p>
+                    Traditional life-cycle ceremonies, done right
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section
+    class="dv-section-app samskara-list-page"
+    style="padding-top:4px;"
+>
+
+    <div class="dv-container">
+
+
+        <!-- PAGE INTRO -->
+
+        <div class="samskara-page-intro">
+
+            <span class="samskara-eyebrow">
+                SACRED CEREMONIES
+            </span>
+
+            <h2>
+                Samskaras for Every Life Stage
+            </h2>
+
+            <p>
+                Discover traditional Vedic ceremonies performed
+                according to sacred customs and rituals.
+            </p>
+
+        </div>
+
+
+        <!-- SAMSKARA GRID -->
+
+        <div class="dv-grid dv-grid--3">
+
+
+            {% for samskara in samskaras %}
+
+
+                <a
+                    href="{% url 'base:devotee_samskara_detail' samskara.pk %}"
+                    class="dv-card dv-service-card dv-reveal samskara-card"
+                >
+
+
+                    <!-- IMAGE -->
+
+                    <div class="dv-service-card-media">
+
+                        {% if samskara.image %}
+
+                            <img
+                                src="{{ samskara.image.url }}"
+                                alt="{{ samskara.name }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <img
+                                src="{% static 'images/temple/temple-ceremony.jpg' %}"
+                                alt="{{ samskara.name }}"
+                                loading="lazy"
+                            >
+
+                        {% endif %}
+
+
+                        <!-- CATEGORY -->
+
+                        {% if samskara.category %}
+
+                            <span class="samskara-category-badge">
+
+                                {{ samskara.get_category_display }}
+
+                            </span>
+
+                        {% endif %}
+
+
+                        <!-- VIEW ICON -->
+
+                        <span class="samskara-view-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                            >
+
+                                <path
+                                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3"
+                                />
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="dv-service-card-body">
+
+
+                        <h4>
+                            {{ samskara.name }}
+                        </h4>
+
+
+                        {% if samskara.description %}
+
+                            <p>
+                                {{ samskara.description }}
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                A traditional sacred ceremony
+                                performed according to Vedic customs.
+                            </p>
+
+                        {% endif %}
+
+
+                        <!-- FOOT -->
+
+                        <div class="dv-service-card-foot">
+
+
+                            <span class="dv-service-card-price">
+
+                                {% if samskara.price %}
+
+                                    ₹{{ samskara.price|floatformat:0 }}
+
+                                {% else %}
+
+                                    Custom
+
+                                {% endif %}
+
+
+                                <span>
+                                    · Book Now
+                                </span>
+
+                            </span>
+
+
+                            <span class="samskara-arrow">
+
+                                →
+
+                            </span>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </a>
+
+
+            {% empty %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="samskara-empty">
+
+                    <div class="samskara-empty-icon">
+                        🪔
+                    </div>
+
+                    <h3>
+                        No Samskaras Available
+                    </h3>
+
+                    <p>
+                        There are no Samskara ceremonies available
+                        right now. Please check again later.
+                    </p>
+
+                    <a
+                        href="{% url 'base:devotee_services' %}"
+                        class="samskara-empty-btn"
+                    >
+                        Explore Services
+                    </a>
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   SAMSKARA PAGE
+========================================================= */
+
+.samskara-list-page {
+    padding-bottom: 70px;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.samskara-page-intro {
+    max-width: 700px;
+
+    margin: 0 auto 35px;
+
+    text-align: center;
+}
+
+
+.samskara-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: var(--gold-deep);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+.samskara-page-intro h2 {
+    margin: 0 0 10px;
+
+    font-family: 'Marcellus', serif;
+
+    color: var(--ink);
+
+    font-size: clamp(28px, 4vw, 42px);
+
+    line-height: 1.2;
+}
+
+
+.samskara-page-intro p {
+    max-width: 570px;
+
+    margin: 0 auto;
+
+    color: var(--ink-soft);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.samskara-card {
+    position: relative;
+
+    overflow: hidden;
+
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.samskara-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(60, 25, 15, .13);
+
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.samskara-card .dv-service-card-media {
+    position: relative;
+
+    overflow: hidden;
+
+    height: 230px;
+
+    background: var(--cream);
+}
+
+
+.samskara-card
+.dv-service-card-media
+img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform .45s ease;
+}
+
+
+.samskara-card:hover
+.dv-service-card-media
+img {
+
+    transform: scale(1.06);
+
+}
+
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
+
+.samskara-card
+.dv-service-card-media::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,0) 45%,
+            rgba(0,0,0,.42) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CATEGORY BADGE
+========================================================= */
+
+.samskara-category-badge {
+
+    position: absolute;
+
+    top: 14px;
+    left: 14px;
+
+    z-index: 2;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.92);
+
+    color: var(--maroon-deep);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: .3px;
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================================
+   VIEW ICON
+========================================================= */
+
+.samskara-view-icon {
+
+    position: absolute;
+
+    right: 14px;
+    bottom: 14px;
+
+    z-index: 2;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.92);
+
+    box-shadow:
+        0 6px 15px rgba(0,0,0,.12);
+
+}
+
+
+.samskara-view-icon svg {
+
+    width: 18px;
+    height: 18px;
+
+    stroke: var(--maroon);
+
+    stroke-width: 1.8;
+
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+.samskara-card
+.dv-service-card-body {
+
+    padding: 20px;
+
+}
+
+
+.samskara-card
+.dv-service-card-body h4 {
+
+    margin: 0 0 8px;
+
+    color: var(--ink);
+
+    font-family: 'Marcellus', serif;
+
+    font-size: 22px;
+
+    line-height: 1.2;
+}
+
+
+.samskara-card
+.dv-service-card-body p {
+
+    margin: 0;
+
+    min-height: 48px;
+
+    color: var(--ink-soft);
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.samskara-card
+.dv-service-card-foot {
+
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid var(--soft-beige);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+
+.samskara-card
+.dv-service-card-price {
+
+    color: var(--maroon);
+
+    font-size: 17px;
+
+    font-weight: 800;
+}
+
+
+.samskara-card
+.dv-service-card-price span {
+
+    color: var(--ink-soft);
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.samskara-arrow {
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--gold-tint);
+
+    color: var(--maroon);
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    transition:
+        transform .2s ease;
+}
+
+
+.samskara-card:hover
+.samskara-arrow {
+
+    transform: translateX(4px);
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.samskara-empty {
+
+    grid-column: 1 / -1;
+
+    max-width: 520px;
+
+    margin: 40px auto;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    border:
+        1px solid var(--soft-beige);
+
+    border-radius: 20px;
+
+    background: var(--white);
+
+    box-shadow:
+        0 12px 35px rgba(60,25,15,.07);
+}
+
+
+.samskara-empty-icon {
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--gold-tint);
+
+    font-size: 25px;
+}
+
+
+.samskara-empty h3 {
+
+    margin: 0 0 8px;
+
+    color: var(--ink);
+
+    font-family: 'Marcellus', serif;
+
+    font-size: 24px;
+}
+
+
+.samskara-empty p {
+
+    margin: 0 auto 20px;
+
+    max-width: 400px;
+
+    color: var(--ink-soft);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+.samskara-empty-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0 20px;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--maroon),
+            var(--maroon-deep)
+        );
+
+    color: var(--gold-bright);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .samskara-card
+    .dv-service-card-media {
+
+        height: 210px;
+
+    }
+
+    .samskara-card
+    .dv-service-card-body {
+
+        padding: 17px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .samskara-list-page {
+
+        padding-top: 0;
+
+        padding-bottom: 45px;
+
+    }
+
+
+    .samskara-page-intro {
+
+        margin-bottom: 25px;
+
+        padding: 0 5px;
+
+    }
+
+
+    .samskara-page-intro h2 {
+
+        font-size: 28px;
+
+    }
+
+
+    .samskara-page-intro p {
+
+        font-size: 13px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-media {
+
+        height: 200px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-body {
+
+        padding: 16px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-body h4 {
+
+        font-size: 20px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-body p {
+
+        min-height: auto;
+
+        font-size: 12px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-foot {
+
+        margin-top: 14px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .samskara-page-intro h2 {
+
+        font-size: 25px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-media {
+
+        height: 185px;
+
+    }
+
+
+    .samskara-category-badge {
+
+        top: 10px;
+        left: 10px;
+
+        padding: 6px 9px;
+
+        font-size: 9px;
+
+    }
+
+
+    .samskara-view-icon {
+
+        right: 10px;
+        bottom: 10px;
+
+        width: 34px;
+        height: 34px;
+
+    }
+
+
+    .samskara-card
+    .dv-service-card-price {
+
+        font-size: 15px;
+
+    }
+
+
+    .samskara-arrow {
+
+        width: 31px;
+        height: 31px;
+
+        font-size: 16px;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,1061 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+
+{% block title %}SLV Consultancy — Book Poojas, Priests & Temple Services{% endblock %}
+
+{% block app_header %}
+
+<div class="dv-app-header dv-app-header--home">
+    <div class="dv-container">
+
+
+    <div class="dv-greeting">
+        Namaste <span>🙏</span>
+    </div>
+
+    <label class="dv-search-bar">
+
+        <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+
+        <input
+            type="text"
+            placeholder="Search temple services..."
+        >
+
+    </label>
+
+</div>
+
+
+</div>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ═══ PRIMARY SERVICE CATEGORIES ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-hscroll">
+
+        <a
+            href="{% url 'base:devotee_poojas' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2 4 7v13h16V7z"/>
+                    <path d="M9 21v-6h6v6"/>
+                </svg>
+
+            </span>
+
+            <span>Book a Pooja</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_homas' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/>
+                </svg>
+
+            </span>
+
+            <span>Homas &amp; Yagnas</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_priests' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+
+            </span>
+
+            <span>Book a Priest</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_temple_consultancy' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 21V10l8-6 8 6v11"/>
+                    <path d="M9 21v-6h6v6"/>
+                </svg>
+
+            </span>
+
+            <span>Temple Consultancy</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_agama_training' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+
+            </span>
+
+            <span>Agama Training</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_samskaras' %}"
+            class="dv-category-tile"
+        >
+
+            <span class="dv-category-tile-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21s-7-4.35-9.5-8.5C1 8.5 3 5 6.5 5 9 5 11 7 12 8.5 13 7 15 5 17.5 5 21 5 23 8.5 21.5 12.5 19 16.65 12 21 12 21z"/>
+                </svg>
+
+            </span>
+
+            <span>Samskaras</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ═══ POPULAR POOJAS ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+
+        <h3>Popular Poojas</h3>
+
+        <a href="{% url 'base:devotee_poojas' %}">
+            See all
+        </a>
+
+    </div>
+
+
+    <div class="dv-hscroll dv-hscroll--tight">
+
+        {% for service in popular_poojas %}
+
+        <a
+            href="{% url 'base:devotee_book_pooja' %}?flow=pooja&service_id={{ service.pk }}"
+            class="dv-card dv-service-card dv-hscroll-card dv-reveal"
+        >
+
+            <div class="dv-service-card-media">
+
+                {% if service.image %}
+
+                    <img
+                        src="{{ service.image.url }}"
+                        alt="{{ service.name }}"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="{% static 'images/1.png' %}"
+                        alt="{{ service.name }}"
+                    >
+
+                {% endif %}
+
+
+                <span class="dv-service-card-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2 4 7v13h16V7z"/>
+                        <path d="M9 21v-6h6v6"/>
+                    </svg>
+
+                </span>
+
+            </div>
+
+
+            <div class="dv-service-card-body">
+
+                <h4>{{ service.name }}</h4>
+
+                <p>
+                    {{ service.short_description }}
+                </p>
+
+
+                <div class="dv-service-card-foot">
+
+                    <span class="dv-service-card-price">
+                        ₹{{ service.price }}
+                    </span>
+
+
+                    <span class="dv-card-link">
+
+                        Book
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            style="
+                                fill:none;
+                                stroke:currentColor;
+                                stroke-width:2
+                            "
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p class="dv-text-muted">
+            No poojas available right now.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ═══ HOMAS & YAGNAS ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+
+        <h3>Homas &amp; Yagnas</h3>
+
+        <a href="{% url 'base:devotee_homas' %}">
+            See all
+        </a>
+
+    </div>
+
+
+    <div class="dv-hscroll dv-hscroll--tight">
+
+        {% for service in homas %}
+
+        <a
+            href="{% url 'base:devotee_book_pooja' %}?flow=homa&service_id={{ service.pk }}"
+            class="dv-homa-card dv-homa-hscroll-card dv-reveal"
+        >
+
+            <div class="dv-homa-card-media">
+
+                {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.name }}">
+                {% else %}
+                    <img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" alt="{{ service.name }}">
+                {% endif %}
+
+                <span class="dv-homa-card-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/>
+                    </svg>
+                </span>
+
+            </div>
+
+            <div class="dv-homa-card-body">
+
+                <h4>{{ service.name }}</h4>
+
+                <div class="dv-homa-card-meta">
+                    <span>{{ service.duration }}</span>
+                    <span class="dv-homa-card-price">From ₹{{ service.price }}</span>
+                </div>
+
+                <p>{{ service.short_description }}</p>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p class="dv-text-muted">
+            No homas available right now.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ═══ BOOK A PRIEST ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+
+        <h3>Book a Priest</h3>
+
+        <a href="{% url 'base:devotee_priests' %}">
+            See all
+        </a>
+
+    </div>
+
+
+    <div class="dv-hscroll dv-hscroll--tight">
+
+        {% for priest in featured_priests %}
+
+        <a
+            href="{% url 'base:devotee_priest_profile' %}?priest={{ priest.pk }}"
+            class="dv-priest-tile dv-reveal"
+        >
+
+            <div class="dv-priest-tile-photo">
+
+                {% if priest.profile_photo %}
+                    <img src="{{ priest.profile_photo.url }}" alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}">
+                {% else %}
+                    <img src="{% static 'images/book_priest.png' %}" alt="{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}">
+                {% endif %}
+
+            </div>
+
+            <div class="dv-priest-tile-body">
+
+                <h4>{{ priest.profile.user.get_full_name|default:priest.profile.user.username }}</h4>
+
+                <span class="dv-priest-tile-lang">{{ priest.languages|default:"Languages not listed" }}</span>
+
+                {% if priest.specializations %}
+                    <span class="dv-priest-tile-spec">{{ priest.specializations|truncatechars:40 }}</span>
+                {% endif %}
+
+                {% if priest.service_locations %}
+                <span class="dv-priest-tile-loc">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    {{ priest.service_locations }}
+                </span>
+                {% endif %}
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p class="dv-text-muted">
+            No priests available right now.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ═══ TEMPLE CONSULTANCY ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+        <h3>Temple Consultancy</h3>
+    </div>
+
+
+    <a
+        href="{% url 'base:devotee_temple_consultancy' %}"
+        class="dv-feature-banner dv-reveal"
+    >
+
+        <div class="dv-feature-banner-media">
+
+            <img
+                src="{% static 'images/temple/sacred-aarti.jpg' %}"
+                alt="Temple Consultancy"
+            >
+
+        </div>
+
+
+        <div class="dv-feature-banner-body">
+
+            <strong>
+                Temple Consultancy
+            </strong>
+
+            <span>
+                Construction &middot; Vastu &middot; Renovation
+            </span>
+
+        </div>
+
+
+        <span class="dv-feature-banner-arrow">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+
+        </span>
+
+    </a>
+
+</div>
+
+
+</section>
+<!-- ═══ AGAMA TRAINING ═══ -->
+<section class="dv-section-app">
+
+    <div class="dv-container">
+
+        <div class="dv-section-app-head">
+
+            <h3>Agama Training</h3>
+
+            <a href="{% url 'base:devotee_agama_training' %}">
+                See all
+            </a>
+
+        </div>
+
+
+        <div class="dv-hscroll dv-hscroll--tight">
+
+            {% for course in agama_courses %}
+
+            <a
+                href="{% url 'base:devotee_agama_course_detail' course.pk %}"
+                class="dv-course-card dv-reveal"
+            >
+
+                <div class="dv-course-card-media">
+
+                    {% if course.image %}
+
+                    <img
+                        src="{{ course.image.url }}"
+                        alt="{{ course.name }}"
+                    >
+
+                    {% else %}
+
+                    <img
+                        src="{% static 'images/agama_training.png' %}"
+                        alt="{{ course.name }}"
+                    >
+
+                    {% endif %}
+
+
+                    <span class="dv-course-card-duration">
+                        {{ course.duration }}
+                    </span>
+
+                </div>
+
+
+                <div class="dv-course-card-body">
+
+                    <h4>
+                        {{ course.name }}
+                    </h4>
+
+
+                    <span class="dv-course-card-trainer">
+
+                        {% if course.trainer %}
+                            {{ course.trainer }}
+                        {% else %}
+                            SLV Consultancy
+                        {% endif %}
+
+                    </span>
+
+
+                    <div class="dv-course-card-foot">
+
+                        <span class="dv-course-card-price">
+                            ₹{{ course.price }}
+                        </span>
+
+
+                        <span class="dv-card-link">
+
+                            Explore
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                style="
+                                    fill:none;
+                                    stroke:currentColor;
+                                    stroke-width:2
+                                "
+                            >
+
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+
+                            </svg>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            {% empty %}
+
+            <p class="dv-text-muted">
+                No training batches available right now.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ═══════════════════════════════════════════════
+     SAMSKARAS
+════════════════════════════════════════════════ -->
+
+<section class="dv-section-app">
+
+    <div class="dv-container">
+
+        <div class="dv-section-app-head">
+
+            <h3>Samskaras</h3>
+
+            <a href="{% url 'base:devotee_samskaras' %}">
+                See all
+            </a>
+
+        </div>
+
+
+        <div class="dv-hscroll dv-hscroll--tight">
+
+            {% for samskara in samskaras %}
+
+                <a
+                    href="{% url 'base:devotee_samskara_detail' samskara.id %}"
+                    class="dv-occasion-card dv-reveal"
+                >
+
+                    <!-- IMAGE -->
+
+                    <div class="dv-occasion-card-media">
+
+                        {% if samskara.image %}
+
+                            <img
+                                src="{{ samskara.image.url }}"
+                                alt="{{ samskara.name }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <img
+                                src="{% static 'images/temple/temple-ceremony.jpg' %}"
+                                alt="{{ samskara.name }}"
+                                loading="lazy"
+                            >
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="dv-occasion-card-body">
+
+                        <h4>
+                            {{ samskara.name }}
+                        </h4>
+
+
+                        {% if samskara.description %}
+
+                            <p>
+                                {{ samskara.description }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <span class="dv-occasion-card-price">
+
+                            {% if samskara.price %}
+                                ₹{{ samskara.price }}
+                            {% else %}
+                                Custom quote
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <div class="dv-card" style="padding:25px;">
+
+                    <p class="dv-text-muted dv-mb-0">
+                        No samskaras available right now.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ═══ UPCOMING BOOKING ═══ -->
+
+{% if upcoming_booking %}
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+
+        <h3>Upcoming Booking</h3>
+
+        <a href="{% url 'base:devotee_booking_history' %}">
+            See all
+        </a>
+
+    </div>
+
+
+    <a
+        href="{% url 'base:devotee_booking_details' booking_id=upcoming_booking.booking_id %}"
+        class="dv-booking-card dv-reveal"
+    >
+
+        <div class="dv-booking-card-img">
+
+            {% if upcoming_booking.service and upcoming_booking.service.image %}
+
+                <img
+                    src="{{ upcoming_booking.service.image.url }}"
+                    alt="{{ upcoming_booking.service.name }}"
+                >
+
+            {% else %}
+
+                <img
+                    src="{% static 'images/home_poojas.png' %}"
+                    alt="Upcoming Booking"
+                >
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="dv-booking-card-body">
+
+            <div class="dv-flex dv-flex--between dv-flex--wrap dv-gap-sm">
+
+                <h4 class="dv-mb-0">
+
+                    {% if upcoming_booking.service %}
+                        {{ upcoming_booking.service.name }}
+                    {% else %}
+                        Priest Booking
+                    {% endif %}
+
+                </h4>
+
+
+                {% if upcoming_booking.status == "assigned" %}
+
+                    <span class="dv-badge dv-badge--assigned">
+                        Priest Assigned
+                    </span>
+
+                {% elif upcoming_booking.status == "confirmed" %}
+
+                    <span class="dv-badge dv-badge--assigned">
+                        Confirmed
+                    </span>
+
+                {% else %}
+
+                    <span class="dv-badge">
+                        Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="dv-booking-card-meta">
+
+                <span>
+
+                    <svg viewBox="0 0 24 24">
+                        <rect
+                            x="3"
+                            y="4"
+                            width="18"
+                            height="18"
+                            rx="2"
+                        />
+                        <line
+                            x1="16"
+                            y1="2"
+                            x2="16"
+                            y2="6"
+                        />
+                        <line
+                            x1="8"
+                            y1="2"
+                            x2="8"
+                            y2="6"
+                        />
+                        <line
+                            x1="3"
+                            y1="10"
+                            x2="21"
+                            y2="10"
+                        />
+                    </svg>
+
+                    {{ upcoming_booking.date|date:"j M Y" }},
+                    {{ upcoming_booking.time_slot }}
+
+                </span>
+
+
+                {% if upcoming_booking.priest %}
+
+                <span>
+
+                    <svg viewBox="0 0 24 24">
+                        <circle
+                            cx="12"
+                            cy="8"
+                            r="4"
+                        />
+                        <path
+                            d="M4 21a8 8 0 0 1 16 0"
+                        />
+                    </svg>
+
+                    {{ upcoming_booking.priest.user.get_full_name|default:upcoming_booking.priest.user.username }}
+
+                </span>
+
+                {% else %}
+
+                <span>
+                    Priest not assigned
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="dv-booking-card-foot">
+
+                <span class="dv-booking-card-price">
+                    ₹{{ upcoming_booking.amount }}
+                </span>
+
+
+                <span class="dv-btn dv-btn--outline dv-btn--sm">
+                    Track Booking
+                </span>
+
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+
+</section>
+
+{% endif %}
+
+<!-- ═══ FESTIVAL POOJAS ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+        <h3>Festival Poojas</h3>
+    </div>
+
+
+    <a
+        href="{% url 'base:devotee_services' %}"
+        class="dv-feature-banner dv-reveal"
+    >
+
+        <div class="dv-feature-banner-media">
+
+            <img
+                src="{% static 'images/temple/sacred-aarti.jpg' %}"
+                alt="Festival Poojas"
+            >
+
+        </div>
+
+
+        <div class="dv-feature-banner-body">
+
+            <strong>
+                Special Festival Poojas
+            </strong>
+
+            <span>
+                Auspicious day bookings &amp; seasonal homas
+            </span>
+
+        </div>
+
+
+        <span class="dv-feature-banner-arrow">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+
+        </span>
+
+    </a>
+
+</div>
+
+
+</section>
+
+<!-- ═══ QUICK ACTIONS ═══ -->
+
+<section class="dv-section-app">
+
+
+<div class="dv-container">
+
+    <div class="dv-section-app-head">
+        <h3>Quick Actions</h3>
+    </div>
+
+
+    <div class="dv-quick-actions">
+
+        <a
+            href="{% url 'base:devotee_booking_history' %}"
+            class="dv-quick-action"
+        >
+
+            <span class="dv-quick-action-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <rect
+                        x="3"
+                        y="4"
+                        width="18"
+                        height="18"
+                        rx="2"
+                    />
+                    <line
+                        x1="16"
+                        y1="2"
+                        x2="16"
+                        y2="6"
+                    />
+                    <line
+                        x1="8"
+                        y1="2"
+                        x2="8"
+                        y2="6"
+                    />
+                    <line
+                        x1="3"
+                        y1="10"
+                        x2="21"
+                        y2="10"
+                    />
+                </svg>
+
+            </span>
+
+            <span>My Bookings</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_priests' %}"
+            class="dv-quick-action"
+        >
+
+            <span class="dv-quick-action-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="4"
+                    />
+                    <path
+                        d="M4 21a8 8 0 0 1 16 0"
+                    />
+                </svg>
+
+            </span>
+
+            <span>Find a Priest</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_profile' %}#saved-address"
+            class="dv-quick-action"
+        >
+
+            <span class="dv-quick-action-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"
+                    />
+                    <circle
+                        cx="12"
+                        cy="10"
+                        r="3"
+                    />
+                </svg>
+
+            </span>
+
+            <span>Saved Address</span>
+
+        </a>
+
+
+        <a
+            href="{% url 'base:devotee_services' %}"
+            class="dv-quick-action"
+        >
+
+            <span class="dv-quick-action-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 21V10l8-6 8 6v11"/>
+                    <path d="M9 21v-6h6v6"/>
+                </svg>
+
+            </span>
+
+            <span>Temple Services</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}{{ service.name|default:"Service Details" }} — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <h1>{{ service.name|default:"Service Details" }}</h1>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    <div class="dv-hero-grid">
+
+      <div class="dv-reveal">
+        {% if service.image %}
+          <img src="{{ service.image.url }}" alt="{{ service.name }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); box-shadow:var(--shadow-md);">
+        {% else %}
+          <img src="{% static 'images/home_poojas.png' %}" alt="{{ service.name }}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); box-shadow:var(--shadow-md);">
+        {% endif %}
+
+        <div style="margin-top:36px;">
+          <h3>About this service</h3>
+          <p>{{ service.description|default:service.short_description|default:"Details for this service will be shared closer to your booking." }}</p>
+
+          {% if service.included_items %}
+          <h3 style="margin-top:28px;">What's included</h3>
+          <div class="dv-grid dv-grid--2" style="gap:12px;">
+            {% for item in service.included_items.splitlines %}
+            <div class="dv-flex dv-gap-sm"><span class="dv-icon-badge" style="width:34px;height:34px;"><svg viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M20 6 9 17l-5-5"/></svg></span><span>{{ item }}</span></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if service.excluded_items %}
+          <h3 style="margin-top:28px;">What's not included</h3>
+          <div class="dv-grid dv-grid--2" style="gap:12px;">
+            {% for item in service.excluded_items.splitlines %}
+            <div class="dv-flex dv-gap-sm"><span>{{ item }}</span></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="dv-reveal">
+        <div class="dv-wizard-card" style="position:sticky; top:calc(var(--nav-height) + 20px);">
+          <h2 style="margin-bottom:4px;">{{ service.name|default:"Service" }}</h2>
+          <p class="dv-text-muted" style="font-size:0.9rem;">{{ service.get_category_display }}</p>
+          <div class="dv-summary-total" style="margin-top:0; border-top:none; padding-top:0;">
+            <strong>₹{{ service.price|default:"—" }}</strong>
+            <span class="dv-text-muted" style="font-size:0.84rem;">{{ service.duration }}</span>
+          </div>
+          {% if service %}
+          <a href="{% url 'base:devotee_book_pooja' %}?flow={{ service.category }}&service_id={{ service.pk }}" class="dv-btn dv-btn--primary dv-btn--block" style="margin-top:18px;">Book This Service</a>
+          {% endif %}
+          <a href="tel:+918919929627" class="dv-btn dv-btn--outline dv-btn--block" style="margin-top:12px;">Call to Ask a Question</a>
+
+          <div style="margin-top:26px; padding-top:22px; border-top:1px solid var(--border-soft);">
+            <p class="dv-mb-0" style="font-size:0.82rem; color:var(--text-muted);">Exact priest assignment is confirmed after booking, based on your date, location and language ({{ service.languages|default:"as available" }}).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related_services %}
+<section class="dv-section dv-section--alt">
+  <div class="dv-container">
+    <div class="dv-section-head dv-section-head--center dv-reveal">
+      <div class="devotee-eyebrow">You may also like</div>
+      <h2>Related services</h2>
+    </div>
+    <div class="dv-grid dv-grid--4">
+      {% for s in related_services %}
+      <a href="{% url 'base:devotee_service_details' %}?service_id={{ s.pk }}" class="dv-card dv-service-card dv-reveal">
+        <div class="dv-service-card-media" style="aspect-ratio:1/1;">
+          {% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}">{% else %}<img src="{% static 'images/home_poojas.png' %}" alt="{{ s.name }}">{% endif %}
+        </div>
+        <div class="dv-service-card-body">
+          <h4>{{ s.name }}</h4>
+          <div class="dv-service-card-foot"><span class="dv-service-card-price">₹{{ s.price }}</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

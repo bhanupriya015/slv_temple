@@ -1,0 +1,70 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Edit Temple{% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item"><a href="{% url 'base:dashboard' %}">Dashboard</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item"><a href="{% url 'base:temples_list' %}">Temples</a></span><span class="breadcrumb-sep">/</span><span class="breadcrumb-item">{{ temple.name }}</span>{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">{{ temple.name }}</h1>
+    <p class="page-subtitle">
+      {% if temple.is_active %}<span class="status-tag ok">Active</span>{% else %}<span class="status-tag warn">Inactive</span>{% endif %}
+      {% if temple.status == "approved" %}<span class="status-tag ok">Approved</span>
+      {% elif temple.status == "rejected" %}<span class="status-tag warn">Rejected</span>
+      {% else %}<span class="status-tag pending">Pending Approval</span>{% endif %}
+    </p>
+  </div>
+  <div class="page-header-actions">
+    <form method="post" action="{% url 'base:toggle_temple_active' temple.pk %}" onsubmit="return confirm('{% if temple.is_active %}Deactivate{% else %}Activate{% endif %} this temple?')">
+      {% csrf_token %}
+      <button type="submit" class="btn {% if temple.is_active %}btn-outline{% else %}btn-primary{% endif %}">
+        {% if temple.is_active %}Deactivate{% else %}Activate{% endif %}
+      </button>
+    </form>
+    {% if temple.status != "approved" %}
+    <form method="post" action="{% url 'base:approve_temple' temple.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Approve Temple</button>
+    </form>
+    {% endif %}
+    {% if temple.status != "rejected" %}
+    <form method="post" action="{% url 'base:reject_temple' temple.pk %}" onsubmit="return confirm('Reject this temple registration?')">
+      {% csrf_token %}
+      <input type="hidden" name="rejection_reason" value="Please review and update your temple registration details.">
+      <button type="submit" class="btn btn-outline">Reject Temple</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card animate-in" style="max-width:700px;">
+  <div class="card-header"><h3 class="card-title">Temple Details</h3></div>
+  <div class="card-body">
+    <form method="post" class="premium-form">
+      {% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Temple Name</label>
+        <input type="text" name="name" class="form-input" value="{{ temple.name }}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deity</label>
+        <input type="text" name="deity" class="form-input" value="{{ temple.deity }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input type="text" name="location" class="form-input" value="{{ temple.location }}" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contact Number</label>
+        <input type="text" name="contact_number" class="form-input" value="{{ temple.contact_number }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-input" rows="5">{{ temple.description }}</textarea>
+      </div>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

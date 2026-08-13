@@ -1,0 +1,65 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}My Profile — Priest Portal{% endblock %}
+{% block page_title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="pr-card">
+  <div class="pr-profile-header">
+    <div class="pr-profile-avatar-wrap">
+      {% if priest_profile.profile_photo %}
+      <img class="pr-profile-avatar" src="{{ priest_profile.profile_photo.url }}" alt="{{ request.user.get_full_name }}">
+      {% else %}
+      <img class="pr-profile-avatar" src="{% static 'images/author-1.jpg' %}" alt="{{ request.user.get_full_name }}">
+      {% endif %}
+    </div>
+    <h2 class="pr-mb-0">{{ request.user.get_full_name|default:request.user.username }}</h2>
+    {% if priest_profile.status == "approved" %}
+    <span class="pr-verified" style="margin-top:6px;"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Verified Priest</span>
+    {% endif %}
+
+    <div class="pr-profile-stats">
+      <div class="pr-profile-stat"><strong>{{ priest_profile.experience_years|default:"—" }}{% if priest_profile.experience_years %} yrs{% endif %}</strong><span>Experience</span></div>
+      <div class="pr-profile-stat"><strong>{{ total_bookings }}</strong><span>Bookings</span></div>
+      <div class="pr-profile-stat"><strong>{{ completed_bookings }}</strong><span>Completed</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="pr-section" style="margin-top:20px;">
+  <div class="pr-card pr-card-pad">
+    <h3>About</h3>
+    <div class="pr-list-row"><span class="pr-list-row-label"><svg viewBox="0 0 24 24"><path d="M12 2 4 7v13h16V7z"/><path d="M9 21v-6h6v6"/></svg>Specialization</span><span class="pr-list-row-value">{{ priest_profile.specializations|default:"—" }}</span></div>
+    <div class="pr-list-row"><span class="pr-list-row-label"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Qualification</span><span class="pr-list-row-value">{{ priest_profile.qualification|default:"—" }}</span></div>
+    <div class="pr-list-row"><span class="pr-list-row-label"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Service Locations</span><span class="pr-list-row-value">{{ priest_profile.service_locations|default:"—" }}</span></div>
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-card pr-card-pad">
+    <h3>Languages</h3>
+    <div class="pr-tag-list">
+      {% for lang in languages_list %}<span class="pr-tag">{{ lang }}</span>{% empty %}<span class="pr-text-muted">No languages added yet.</span>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="pr-section">
+  <div class="pr-card pr-card-pad">
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Availability</span>
+      <a href="{% url 'base:priest_availability' %}" class="pr-flex pr-gap-sm" style="color:var(--gold); font-weight:600; font-size:0.86rem;">Manage<svg class="pr-list-row-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="pr-list-row">
+      <span class="pr-list-row-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Documents</span>
+      <a href="{% url 'base:priest_documents' %}" class="pr-flex pr-gap-sm" style="color:var(--gold); font-weight:600; font-size:0.86rem;">View<svg class="pr-list-row-chevron" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<div class="pr-btn-row">
+  <a href="{% url 'base:priest_settings' %}" class="pr-btn pr-btn--primary">Edit Profile</a>
+</div>
+
+{% endblock %}

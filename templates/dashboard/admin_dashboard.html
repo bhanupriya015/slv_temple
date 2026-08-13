@@ -1,0 +1,1147 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Dashboard {% endblock %}
+{% block breadcrumb %}<span class="breadcrumb-item">Dashboard</span>{% endblock %}
+
+{% block content %}
+<!-- WELCOME BANNER -->
+<div class="welcome-section animate-in">
+  <div class="welcome-left">
+    <div class="welcome-eyebrow"><span></span> SLV Temple Consultancy</div>
+    <h1 class="welcome-title">Welcome back, <span>Admin</span></h1>
+    <p class="welcome-sub">Here is what's happening across your temple network today. You have 12 pending approvals and
+      4 new bookings.</p>
+  </div>
+  <div class="welcome-right">
+    {% comment %} <div class="welcome-meta-card">
+      <div class="welcome-meta-label">Today's Collections</div>
+      <div class="welcome-meta-value">₹ 42,500</div>
+    </div> {% endcomment %}
+    {% comment %} <button class="btn btn-primary" style="width: 100%; justify-content: center;">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      </svg>
+      Generate Report
+    </button> {% endcomment %}
+  </div>
+</div>
+
+<!-- QUICK STATISTICS -->
+<div class="stats-grid animate-in animate-in-delay-1">
+    <a href="{% url 'base:users_list' %}" class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon-wrap"><svg viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 0 0 0 20" />
+          <path d="M2 12h20" />
+        </svg></div>
+      
+    </div>
+    <div class="stat-value" >{{ total_users }}</div>
+    <div class="stat-label">Total Users</div>
+   </a>
+    <a href="{% url 'base:temples_list' %}" class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon-wrap" style="background:var(--maroon-soft)"><svg viewBox="0 0 24 24"
+          style="stroke:var(--maroon)">
+          <path d="M4 21V10l8-6 8 6v11" />
+          <path d="M9 21v-6h6v6" />
+        </svg></div>
+
+    </div>
+    <div class="stat-value" >{{ total_temples }}</div>
+    <div class="stat-label">Registered Temples</div>
+ </a>
+
+   <a href="{% url 'base:priests_list' %}" class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon-wrap" style="background:rgba(53,39,31,0.08)"><svg viewBox="0 0 24 24"
+          style="stroke:var(--ink-soft)">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M5.5 21a7 7 0 0 1 13 0" />
+          <path d="M12 11v4" />
+        </svg></div>
+
+    </div>
+    <div class="stat-value">{{ total_priests }}</div>
+    <div class="stat-label">Active Priests</div>
+  </a>
+  
+  <a href="{% url 'base:service_list' %}" class="stat-card">
+    <div class="stat-top">
+      <div class="stat-icon-wrap" style="background:var(--danger-tint)"><svg viewBox="0 0 24 24"
+          style="stroke:var(--danger)">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg></div>
+     
+    </div>
+    <div class="stat-value" >{{ total_services }}</div>
+    <div class="stat-label">Pooja Services</div>
+   </a>
+
+
+<a href="{% url 'base:agama' %}" class="stat-card">
+
+    <div class="stat-top">
+
+        <div
+            class="stat-icon-wrap"
+            style="background:var(--success-tint)"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                style="stroke:var(--success)"
+            >
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+
+                <path d="M6.5 2H20v20H6.5
+                         A2.5 2.5 0 0 1 4 19.5v-15
+                         A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+        </div>
+
+    </div>
+
+    <div class="stat-value">
+        {{ total_agama_courses }}
+    </div>
+
+    <div class="stat-label">
+        Agama Courses
+    </div>
+
+</a>
+<a href="{% url 'base:samskaras' %}" class="stat-card">
+
+    <div class="stat-top">
+
+        <div
+            class="stat-icon-wrap"
+            style="background:var(--gold-tint)"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                style="stroke:var(--gold-deep)"
+            >
+                <path d="M12 2v20"/>
+                <path d="M5 7h14"/>
+                <path d="M5 17h14"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </div>
+
+    </div>
+
+    <div class="stat-value">
+        {{ total_samskaras }}
+    </div>
+
+    <div class="stat-label">
+        Samskaras
+    </div>
+
+</a>
+</div>
+
+<!-- DASHBOARD MAIN GRIDS -->
+<div class="animate-in animate-in-delay-2" style="margin-bottom: var(--sp-4);">
+
+  <!-- RECENT BOOKINGS & APPROVALS -->
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg> Pending Actions & Recent Bookings</h3>
+      <a href="{% url 'base:bookings' %}" class="card-link">View All</a>
+    </div>
+    <div class="card-body card-body-flush">
+      <div class="table-wrap" style="border:none; border-radius:0;">
+        <table class="data-table" style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th
+                style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">
+                Booking ID</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">
+                Service</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">
+                Devotee</th>
+              <th
+                style="padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">
+                Status</th>
+              <th
+                style="padding: 16px 24px; text-align: right; font-size: 11px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; border-bottom: 1px solid var(--soft-beige);">
+                Action</th>
+            </tr>
+          </thead>
+        <tbody>
+
+    {% for booking in recent_bookings %}
+
+    <tr>
+
+        <!-- BOOKING ID -->
+
+        <td
+            data-label="Booking ID"
+            style="
+                padding:16px 24px;
+                border-bottom:1px solid var(--soft-beige);
+                font-weight:600;
+                color:var(--ink);
+            "
+        >
+
+            #{{ booking.booking_id }}
+
+        </td>
+
+
+        <!-- SERVICE -->
+
+        <td
+            data-label="Service"
+            style="
+                padding:16px 24px;
+                border-bottom:1px solid var(--soft-beige);
+            "
+        >
+
+            <div
+                style="
+                    font-weight:600;
+                    color:var(--ink);
+                "
+            >
+
+                {% if booking.service %}
+                    {{ booking.service.name }}
+                {% else %}
+                    Priest Booking
+                {% endif %}
+
+            </div>
+
+            <div
+                style="
+                    font-size:12px;
+                    color:var(--ink-faint);
+                "
+            >
+
+                {{ booking.date|date:"d M Y" }}
+
+                {% if booking.time_slot %}
+                    , {{ booking.time_slot }}
+                {% endif %}
+
+            </div>
+
+        </td>
+
+
+        <!-- DEVOTEE -->
+
+        <td
+            data-label="Devotee"
+            style="
+                padding:16px 24px;
+                border-bottom:1px solid var(--soft-beige);
+            "
+        >
+
+            <div
+                style="
+                    display:flex;
+                    align-items:center;
+                    gap:10px;
+                "
+            >
+
+                <div
+                    class="profile-avatar"
+                    style="
+                        width:28px;
+                        height:28px;
+                        font-size:10px;
+                    "
+                >
+
+                    {{ booking.user.first_name|default:booking.user.username|slice:":1"|upper }}
+
+                </div>
+
+                <span>
+
+                    {{ booking.user.get_full_name|default:booking.user.username }}
+
+                </span>
+
+            </div>
+
+        </td>
+
+
+        <!-- STATUS -->
+
+        <td
+            data-label="Status"
+            style="
+                padding:16px 24px;
+                border-bottom:1px solid var(--soft-beige);
+            "
+        >
+
+            {% if booking.status == "pending" %}
+
+                <span class="badge badge-warning">
+                    Pending
+                </span>
+
+            {% elif booking.status == "confirmed" %}
+
+                <span class="badge badge-success">
+                    Confirmed
+                </span>
+
+            {% elif booking.status == "assigned" %}
+
+                <span class="badge badge-success">
+                    Priest Assigned
+                </span>
+
+            {% elif booking.status == "completed" %}
+
+                <span class="badge badge-success">
+                    Completed
+                </span>
+
+            {% elif booking.status == "cancelled" %}
+
+                <span class="badge badge-danger">
+                    Cancelled
+                </span>
+
+            {% else %}
+
+                <span class="badge">
+                    {{ booking.get_status_display }}
+                </span>
+
+            {% endif %}
+
+        </td>
+
+
+        <!-- ACTION -->
+
+        <td
+            data-label="Action"
+            style="
+                padding:16px 24px;
+                border-bottom:1px solid var(--soft-beige);
+                text-align:right;
+            "
+        >
+
+            <a
+                href="{% url 'base:bookings' %}"
+                class="btn btn-outline"
+                style="
+                    padding:4px 10px;
+                    font-size:11px;
+                "
+            >
+                Review
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td
+            colspan="5"
+            style="
+                padding:40px 24px;
+                text-align:center;
+                color:var(--ink-faint);
+            "
+        >
+
+            No bookings found.
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<!-- =========================================================
+     PRIEST REGISTRATION REQUESTS
+========================================================= -->
+
+<div class="card" style="margin-top:24px;">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            Priest Registration Requests
+        </h3>
+
+        <a
+            href="{% url 'base:priest_applications' %}"
+            class="card-link"
+        >
+            View All
+        </a>
+
+    </div>
+
+    <div class="card-body card-body-flush">
+
+        <div
+            class="table-wrap"
+            style="border:none; border-radius:0;"
+        >
+
+            <table
+                class="data-table"
+                style="width:100%; border-collapse:collapse;"
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Priest
+                        </th>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Specializations
+                        </th>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Location
+                        </th>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Status
+                        </th>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:right;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for priest in priest_requests %}
+
+                    <tr>
+
+                        <!-- PRIEST -->
+
+                        <td
+                            data-label="Priest"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            <div
+                                style="
+                                    display:flex;
+                                    align-items:center;
+                                    gap:10px;
+                                "
+                            >
+
+                                <div
+                                    class="profile-avatar"
+                                    style="
+                                        width:32px;
+                                        height:32px;
+                                        font-size:11px;
+                                    "
+                                >
+
+                                    {{ priest.profile.user.first_name|default:priest.profile.user.username|slice:":1"|upper }}
+
+                                </div>
+
+                                <div>
+
+                                    <div
+                                        style="
+                                            font-weight:600;
+                                            color:var(--ink);
+                                        "
+                                    >
+
+                                        {{ priest.profile.user.get_full_name|default:priest.profile.user.username }}
+
+                                    </div>
+
+                                    <div
+                                        style="
+                                            font-size:12px;
+                                            color:var(--ink-faint);
+                                        "
+                                    >
+
+                                        {{ priest.languages }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- SPECIALIZATIONS -->
+
+                        <td
+                            data-label="Specializations"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            {{ priest.specializations }}
+
+                        </td>
+
+
+                        <!-- LOCATION -->
+
+                        <td
+                            data-label="Location"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            {{ priest.service_locations }}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td
+                            data-label="Status"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            <span class="badge badge-warning">
+                                Pending Approval
+                            </span>
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td
+                            data-label="Action"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                                text-align:right;
+                            "
+                        >
+
+                            <a
+                                href="{% url 'base:priest_applications' %}"
+                                class="btn btn-outline"
+                                style="
+                                    padding:4px 10px;
+                                    font-size:11px;
+                                "
+                            >
+                                Review
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            style="
+                                padding:40px 24px;
+                                text-align:center;
+                                color:var(--ink-faint);
+                            "
+                        >
+
+                            No pending priest registration requests.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+  <!-- =========================================================
+     AGAMA COURSE ENROLLMENTS
+========================================================= -->
+
+<div
+    class="card"
+    style="margin-top:24px;"
+>
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+
+            <svg
+                viewBox="0 0 24 24"
+            >
+                <path
+                    d="M4 19.5A2.5 2.5 0 0 1
+                       6.5 17H20"
+                />
+
+                <path
+                    d="M6.5 2H20v20H6.5
+                       A2.5 2.5 0 0 1 4 19.5v-15
+                       A2.5 2.5 0 0 1 6.5 2z"
+                />
+            </svg>
+
+            Agama Course Bookings
+
+        </h3>
+
+
+        <span class="card-link">
+
+            {{ total_agama_enrollments }} Enrollments
+
+        </span>
+
+    </div>
+
+
+    <div class="card-body card-body-flush">
+
+        <div
+            class="table-wrap"
+            style="
+                border:none;
+                border-radius:0;
+            "
+        >
+
+            <table
+                class="data-table"
+                style="
+                    width:100%;
+                    border-collapse:collapse;
+                "
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Enrollment
+                        </th>
+
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Course
+                        </th>
+
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Devotee
+                        </th>
+
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Amount
+                        </th>
+
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Payment
+                        </th>
+
+
+                        <th
+                            style="
+                                padding:16px 24px;
+                                text-align:left;
+                                font-size:11px;
+                                font-weight:700;
+                                color:var(--ink-faint);
+                                text-transform:uppercase;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+                            Date
+                        </th>
+                        <th
+    style="
+        padding:16px 24px;
+        text-align:right;
+        font-size:11px;
+        font-weight:700;
+        color:var(--ink-faint);
+        text-transform:uppercase;
+        border-bottom:1px solid var(--soft-beige);
+    "
+>
+    Action
+</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for enrollment in recent_agama_enrollments %}
+
+                    <tr>
+
+
+                        <!-- ENROLLMENT ID -->
+
+                        <td
+                            data-label="Enrollment"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                                font-weight:600;
+                                color:var(--ink);
+                            "
+                        >
+
+                            #{{ enrollment.pk }}
+
+                        </td>
+
+
+                        <!-- COURSE -->
+
+                        <td
+                            data-label="Course"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            <div
+                                style="
+                                    display:flex;
+                                    align-items:center;
+                                    gap:10px;
+                                "
+                            >
+
+                                {% if enrollment.course.image %}
+
+                                <img
+                                    src="{{ enrollment.course.image.url }}"
+                                    alt="{{ enrollment.course.name }}"
+                                    style="
+                                        width:42px;
+                                        height:42px;
+                                        object-fit:cover;
+                                        border-radius:8px;
+                                    "
+                                >
+
+                                {% else %}
+
+                                <img
+                                    src="{% static 'images/agama_training.png' %}"
+                                    alt="Agama Training"
+                                    style="
+                                        width:42px;
+                                        height:42px;
+                                        object-fit:cover;
+                                        border-radius:8px;
+                                    "
+                                >
+
+                                {% endif %}
+
+
+                                <div>
+
+                                    <div
+                                        style="
+                                            font-weight:600;
+                                            color:var(--ink);
+                                        "
+                                    >
+
+                                        {{ enrollment.course.name }}
+
+                                    </div>
+
+                                    <div
+                                        style="
+                                            font-size:12px;
+                                            color:var(--ink-faint);
+                                        "
+                                    >
+
+                                        {{ enrollment.course.duration }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- DEVOTEE -->
+
+                        <td
+                            data-label="Devotee"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            <div
+                                style="
+                                    display:flex;
+                                    align-items:center;
+                                    gap:10px;
+                                "
+                            >
+
+                                <div
+                                    class="profile-avatar"
+                                    style="
+                                        width:32px;
+                                        height:32px;
+                                        font-size:11px;
+                                    "
+                                >
+
+                                    {{ enrollment.user.first_name|default:enrollment.user.username|slice:":1"|upper }}
+
+                                </div>
+
+
+                                <div>
+
+                                    <div
+                                        style="
+                                            font-weight:600;
+                                            color:var(--ink);
+                                        "
+                                    >
+
+                                        {{ enrollment.user.get_full_name|default:enrollment.user.username }}
+
+                                    </div>
+
+
+                                    <div
+                                        style="
+                                            font-size:12px;
+                                            color:var(--ink-faint);
+                                        "
+                                    >
+
+                                        {{ enrollment.user.email }}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- AMOUNT -->
+
+                        <td
+                            data-label="Amount"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                                font-weight:700;
+                            "
+                        >
+
+                            ₹{{ enrollment.amount }}
+
+                        </td>
+
+
+                        <!-- PAYMENT -->
+
+                        <td
+                            data-label="Payment"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                            "
+                        >
+
+                            {% if enrollment.payment_status == "SUCCESS" %}
+
+                                <span class="badge badge-success">
+                                    Paid
+                                </span>
+
+                            {% elif enrollment.payment_status == "PENDING" %}
+
+                                <span class="badge badge-warning">
+                                    Pending
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-danger">
+                                    Failed
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- DATE -->
+
+                        <td
+                            data-label="Date"
+                            style="
+                                padding:16px 24px;
+                                border-bottom:1px solid var(--soft-beige);
+                                color:var(--ink-soft);
+                            "
+                        >
+
+                            {{ enrollment.created_at|date:"d M Y" }}
+
+                            <div
+                                style="
+                                    font-size:11px;
+                                    color:var(--ink-faint);
+                                "
+                            >
+
+                                {{ enrollment.created_at|date:"h:i A" }}
+
+                            </div>
+
+                        </td>
+
+                        <td
+    data-label="Action"
+    style="
+        padding:16px 24px;
+        border-bottom:1px solid var(--soft-beige);
+        text-align:right;
+    "
+>
+    <a
+        href="{% url 'base:admin_agama_enrollment_details' enrollment.pk %}"
+        class="btn btn-outline"
+        style="
+            padding:6px 12px;
+            font-size:11px;
+        "
+    >
+        View
+    </a>
+</td>
+
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            style="
+                                padding:40px 24px;
+                                text-align:center;
+                                color:var(--ink-faint);
+                            "
+                        >
+
+                            No Agama course enrollments yet.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+{% endblock %}

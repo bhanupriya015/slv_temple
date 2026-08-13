@@ -1,0 +1,77 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}{{ requirement.service_name }} — Priest Request{% endblock %}
+{% block page_title %}Priest Request{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader">
+    <a href="{% url 'base:temple_admin_priest_requests' %}" class="ta-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div><h1>{{ requirement.service_name }}</h1><p>Requirement #{{ requirement.pk }}</p></div>
+    <span class="ta-badge ta-badge--{{ requirement.status }}" style="margin-left:auto;">{{ requirement.get_status_display }}</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-detail-grid">
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <!-- Requirement summary -->
+    <div class="ta-card ta-card-pad">
+      <span class="ta-cat-tag ta-cat-tag--{{ requirement.category }}">{{ requirement.get_category_display }}</span>
+      <h3 style="margin-top:8px;">Requirement Details</h3>
+      <div class="ta-info-row"><span>Number of Priests</span><span>{{ requirement.priests_needed }}</span></div>
+      <div class="ta-info-row"><span>Required Date</span><span>{{ requirement.required_date }}</span></div>
+      <div class="ta-info-row"><span>Time</span><span>{{ requirement.required_time|default:"—" }}</span></div>
+      <div class="ta-info-row"><span>Language</span><span>{{ requirement.language|default:"—" }}</span></div>
+      <div class="ta-info-row"><span>Experience Preferred</span><span>{{ requirement.experience_preference|default:"—" }}</span></div>
+      <div class="ta-info-row"><span>Location</span><span>{{ requirement.get_location_preference_display }}</span></div>
+      <div class="ta-info-row"><span>Additional Requirement</span><span>{{ requirement.additional_notes|default:"—" }}</span></div>
+    </div>
+
+  </div>
+
+  <!-- Status + actions -->
+  <div>
+    <div class="ta-card ta-card-pad" style="position:sticky; top:calc(var(--ta-topbar-h) + 16px);">
+      <h3>Request Status</h3>
+      <div class="ta-timeline" style="margin-top:14px;">
+        <div class="ta-timeline-item is-complete">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="ta-timeline-content"><strong>Requirement Created</strong><span>{{ requirement.created_at|date:"d M Y, g:i A" }}</span></div>
+        </div>
+        <div class="ta-timeline-item {% if requirement.status == 'accepted' or requirement.status == 'confirmed' or requirement.status == 'completed' %}is-complete{% elif requirement.status == 'pending' %}is-current{% endif %}">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+          <div class="ta-timeline-content"><strong>Priests Notified</strong><span>{% if requirement.status == 'pending' %}Awaiting Super Admin{% else %}Accepted{% endif %}</span></div>
+        </div>
+        <div class="ta-timeline-item {% if requirement.status == 'confirmed' or requirement.status == 'completed' %}is-complete{% elif requirement.status == 'accepted' %}is-current{% endif %}">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="ta-timeline-content"><strong>Confirmed</strong><span>{% if requirement.status == 'confirmed' or requirement.status == 'completed' %}Confirmed{% else %}Pending{% endif %}</span></div>
+        </div>
+        <div class="ta-timeline-item {% if requirement.status == 'completed' %}is-complete{% endif %}">
+          <span class="ta-timeline-marker"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20"/><path d="M2 12h20"/></svg></span>
+          <div class="ta-timeline-content"><strong>Completed</strong><span>{% if requirement.status == 'completed' %}Completed{% else %}Pending{% endif %}</span></div>
+        </div>
+      </div>
+
+      <div class="ta-btn-row" style="margin-top:20px; flex-direction:column; align-items:stretch;">
+        {% if requirement.status == "pending" %}
+        <form method="post" action="{% url 'base:temple_admin_advance_priest_request' requirement.pk %}">{% csrf_token %}<button type="submit" class="ta-btn ta-btn--primary ta-btn--block">Mark as Accepted</button></form>
+        {% elif requirement.status == "accepted" %}
+        <form method="post" action="{% url 'base:temple_admin_advance_priest_request' requirement.pk %}">{% csrf_token %}<button type="submit" class="ta-btn ta-btn--primary ta-btn--block">Confirm Priests</button></form>
+        {% elif requirement.status == "confirmed" %}
+        <form method="post" action="{% url 'base:temple_admin_advance_priest_request' requirement.pk %}">{% csrf_token %}<button type="submit" class="ta-btn ta-btn--primary ta-btn--block">Mark as Completed</button></form>
+        {% endif %}
+        {% if requirement.status != "completed" and requirement.status != "cancelled" %}
+        <form method="post" action="{% url 'base:temple_admin_cancel_priest_request' requirement.pk %}" onsubmit="return confirm('Cancel this requirement?');">{% csrf_token %}<button type="submit" class="ta-btn ta-btn--danger ta-btn--block">Cancel Requirement</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

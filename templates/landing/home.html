@@ -1,0 +1,568 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="description" content="SLV Temple Consultancy & Priest Services connects devotees, priests and temples across India — verified priest bookings, home poojas, homas & yagas, Agama-compliant temple consultancy and priest training.">
+<meta name="keywords" content="SLV Temple Consultancy, Temple Consultancy, Priest Services, Home Pooja Booking, Temple Registration, Agama Training, Hindu Temple Services, Homa Yaga, Satyanarayana Pooja, Kumbhabhisheka, Temple Projects, Priest Network, Bengaluru">
+<meta name="author" content="SLV Temple Consultancy & Priest Services">
+<title>SLV Temple Consultancy &amp; Priest Services | Connecting Temples, Priests &amp; Devotees</title>
+
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/favicon_io/apple-touch-icon.png' %}">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon_io/favicon-32x32.png' %}">
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon_io/favicon-16x16.png' %}">
+<link rel="manifest" href="{% static 'images/favicon_io/site.webmanifest' %}">
+<link rel="icon" type="image/x-icon" href="{% static 'images/favicon_io/favicon.ico' %}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link href="{% static 'css/landing.css' %}" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== Navbar ===================== -->
+<header class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="#home" class="nav-logo">
+      <img src="{% static 'images/opt/logo.jpg' %}" alt="SLV Temple Consultancy logo">
+      <span class="nav-logo-text"><strong>SLV</strong><span>Temple Consultancy</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-gold btn-sm">Book Consultation</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-gold btn-sm">Book Consultation</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="home">
+  <div class="hero-track" id="heroSlider">
+    <div class="hero-slide active" style="background-image:url('{% static 'images/temple/homa-fire-ceremony.jpg' %}')" role="img" aria-label="A colorful South Indian temple gopuram"></div>
+    <div class="hero-slide" style="background-image:url('{% static 'images/temple/sacred-aarti.jpg' %}')" role="img" aria-label="Devotees performing aarti at a temple ghat during sunset"></div>
+    <div class="hero-slide" style="background-image:url('{% static 'images/temple/hero-temple-consultancy.jpg' %}')" role="img" aria-label="An ancient temple beside a sacred pond"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-text-slider" id="heroTextSlider">
+        <div class="hero-text-slide active">
+          <span class="eyebrow">Trusted Across India</span>
+          <h1 class="reveal">Connecting Temples, Priests <span class="amp">&amp;</span> <em>Devotees.</em></h1>
+          <p class="reveal reveal-delay-1">One trusted platform for temple consultation, home poojas, Agama guidance, priest training, temple projects and religious services.</p>
+        </div>
+        <div class="hero-text-slide">
+          <span class="eyebrow">Verified &amp; Experienced</span>
+          <h1>Sacred Rituals, Performed with <em>Devotion.</em></h1>
+          <p>From Satyanarayana Pooja to Homas and Yagas, our verified priests bring every ritual to life with authentic Vedic procedure and heartfelt devotion.</p>
+        </div>
+        <div class="hero-text-slide">
+          <span class="eyebrow">Agama-Compliant Guidance</span>
+          <h1>Trusted Temple Consultancy, <em>Nationwide.</em></h1>
+          <p>End-to-end support for temple construction, renovation and Kumbhabhisheka — guided by Agama Shastra expertise at every step.</p>
+        </div>
+      </div>
+
+      <div class="hero-cta-row reveal reveal-delay-2">
+        <a href="#services" class="btn btn-gold">Explore Services</a>
+        <a href="#contact" class="btn btn-outline-light">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <i class="fa-solid fa-circle-check"></i>
+    <div><strong>Verified Priests</strong><span>Background &amp; Agama checked</span></div>
+  </div>
+
+  <div class="hero-slider-dots" id="heroSliderDots"></div>
+</section>
+
+<!-- ===================== Services ===================== -->
+<section class="bg-white" id="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>Complete Temple <span class="amp">&amp;</span> Priest Services Under One Roof</h2>
+      <p>From a single home pooja to a full temple consecration — every service is coordinated with verified expertise and Agama-compliant care.</p>
+    </div>
+
+    <div class="grid services-grid">
+      <article class="service-card reveal">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/temple/home-poojas-sanskars.jpg' %}" alt="Traditional pooja thali set up for a home ceremony" loading="lazy"></div>
+          <span class="service-num">01</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-house-chimney"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Home Poojas <span class="amp">&amp;</span> Sanskars</h3>
+          <p>From Satyanarayana Pooja to housewarming and naming ceremonies, our verified priests bring every home ritual to life with devotion and precision.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal reveal-delay-1">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" alt="Priests performing a home havan fire ceremony" loading="lazy"></div>
+          <span class="service-num">02</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-fire"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Homas <span class="amp">&amp;</span> Yagas</h3>
+          <p>Sacred fire ceremonies — Ganapathi Homa, Navagraha Homa, Rudra Homa and more — performed with authentic Vedic procedure.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal reveal-delay-2">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="A temple consecration ceremony with priests and devotees gathered" loading="lazy"></div>
+          <span class="service-num">03</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-landmark"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Temple Services <span class="amp">&amp;</span> Projects</h3>
+          <p>End-to-end consultancy for temple construction, renovation and Kumbhabhisheka, guided by Agama-compliant planning at every stage.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/opt/Agama Guidance.jpg' %}" alt="Agama Shastra and Vastu Shastra reference texts" loading="lazy"></div>
+          <span class="service-num">04</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-book-open"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Agama Guidance</h3>
+          <p>Structured guidance on Agama Shastra and temple ritual practice for trustees, priests and institutions seeking authentic counsel.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal reveal-delay-1">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/temple/priest-training-group.jpeg' %}" alt="A senior priest teaching young boys ritual procedure in a group" loading="lazy"></div>
+          <span class="service-num">05</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-graduation-cap"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Priest Training</h3>
+          <p>Mentorship programs that prepare young priests in scripture, ritual procedure and temple protocol under experienced scholars.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="service-card reveal reveal-delay-2">
+        <div class="service-img">
+          <div class="service-img-inner"><img src="{% static 'images/temple/priest-network.jpg' %}" alt="A priest performing rituals before a temple deity" loading="lazy"></div>
+          <span class="service-num">06</span>
+          <span class="service-icon-badge"><i class="fa-solid fa-people-group"></i></span>
+        </div>
+        <div class="service-body">
+          <h3>Priest Network</h3>
+          <p>A verified network connecting qualified priests with temples and devotee families, matched by language, tradition and location.</p>
+          <a href="#contact" class="service-link">Book This Service <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== About ===================== -->
+<section class="bg-beige" id="about">
+  <div class="container about-grid">
+    <div class="about-images reveal">
+      <div class="about-img-main"><img src="{% static 'images/opt/logo.jpg' %}" alt="SLV Temple Consultancy logo"></div>
+    </div>
+
+    <div class="about-content reveal reveal-delay-1">
+      <span class="eyebrow">About SLV Consultancy</span>
+      <h2 style="margin-bottom:26px;">Connecting Temples, Priests <span class="amp">&amp;</span> Devotees</h2>
+
+      <div class="about-block">
+        <h3><i class="fa-solid fa-om"></i> Who We Are</h3>
+        <p>SLV Temple Consultancy &amp; Priest Services is a dedicated platform bringing together devotees, priests and temples across India — making it simple to arrange authentic poojas, homas and temple support, wherever you are.</p>
+      </div>
+      <div class="about-block">
+        <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+        <p>To be India's most trusted name in spiritual consultancy — the first place devotees, priests and temple trusts turn to for guidance rooted in tradition.</p>
+      </div>
+      <div class="about-block">
+        <h3><i class="fa-solid fa-hands-praying"></i> Our Mission</h3>
+        <p>To deliver expert, Agama-compliant consulting for devotees and temples alike, conducted with sincerity, respect and reverence at every step.</p>
+      </div>
+      <div class="about-block">
+        <h3><i class="fa-solid fa-shield-heart"></i> Why Choose Us</h3>
+        <p>A verified network of experienced priests, transparent processes, and genuine care for the sanctity of every ritual — so you can focus on the devotion, not the logistics.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><strong data-count="120" data-suffix="+">0</strong><span>Temple Projects</span></div>
+        <div class="stat"><strong data-count="85" data-suffix="+">0</strong><span>Priests Connected</span></div>
+        <div class="stat"><strong data-count="950" data-suffix="+">0</strong><span>Religious Services</span></div>
+        <div class="stat"><strong data-count="2400" data-suffix="+">0</strong><span>Satisfied Devotees</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Process ===================== -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>A Simple Path From Enquiry to Ceremony</h2>
+      <p>Five clear steps take you from a first message to a completed, meaningful ritual.</p>
+    </div>
+
+    <div class="process-track">
+      <div class="process-step reveal">
+        <div class="process-num"><i class="fa-solid fa-comment-dots"></i><small>1</small></div>
+        <h3>Share Requirement</h3>
+        <p>Tell us your pooja, temple project or consultancy need — online or over a call.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num"><i class="fa-solid fa-handshake"></i><small>2</small></div>
+        <h3>Consultation</h3>
+        <p>Our team understands your requirement and recommends the right priest or service.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num"><i class="fa-solid fa-clipboard-list"></i><small>3</small></div>
+        <h3>Planning</h3>
+        <p>We plan the date, rituals, materials and logistics in line with Agama tradition.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num"><i class="fa-solid fa-fire-flame-curved"></i><small>4</small></div>
+        <h3>Execution</h3>
+        <p>Verified priests carry out the service with complete devotion and accuracy.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-num"><i class="fa-solid fa-circle-check"></i><small>5</small></div>
+        <h3>Completion</h3>
+        <p>You receive a seamless, satisfying spiritual experience from start to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Why Choose Us ===================== -->
+<section class="bg-dark">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow eyebrow-white">Why Choose Us</span>
+      <h2>Your Trusted Partner for Temple <span class="amp">&amp;</span> Priest Services</h2>
+      <p>Committed to respectful, expert consulting for meaningful spiritual journeys.</p>
+    </div>
+
+    <div class="grid why-grid">
+      <div class="why-card reveal">
+        <span class="icon-circle"><i class="fa-solid fa-user-check"></i></span>
+        <h3>Verified Priests</h3>
+        <p>Every priest is background-checked and vetted for scriptural knowledge before joining our network.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="icon-circle"><i class="fa-solid fa-book"></i></span>
+        <h3>Authentic Agama Guidance</h3>
+        <p>Recommendations grounded in Agama Shastra, not shortcuts, for every temple and ritual.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="icon-circle"><i class="fa-solid fa-place-of-worship"></i></span>
+        <h3>Trusted Temple Consultancy</h3>
+        <p>From renovation to Kumbhabhisheka, trusted by temple trusts across Karnataka and beyond.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="icon-circle"><i class="fa-solid fa-users"></i></span>
+        <h3>Experienced Team</h3>
+        <p>Scholars and coordinators with deep, hands-on experience of temple traditions.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="icon-circle"><i class="fa-solid fa-scale-balanced"></i></span>
+        <h3>Transparent Process</h3>
+        <p>Clear pricing, honest timelines, and no hidden surprises at any step.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="icon-circle"><i class="fa-solid fa-hand-holding-heart"></i></span>
+        <h3>End-to-End Support</h3>
+        <p>From first enquiry to the final aarti, we stay with you throughout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Gallery ===================== -->
+<section class="bg-beige" id="gallery">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Moments From Our Temple <span class="amp">&amp;</span> Priest Services</h2>
+      <p>A glimpse into the rituals, consultations and traditions we help bring to life.</p>
+    </div>
+
+    <div class="gallery-masonry reveal">
+      <div class="gallery-item"><img src="{% static 'images/temple/gallery-sacred-aarti.jpg' %}" alt="Priests performing a large Ganga Aarti ceremony with flaming lamps" loading="lazy"><span class="img-num">01</span><div class="gallery-overlay"><span>Sacred Aarti</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/opt/Priest Network.jpg' %}" alt="A family walking through a temple corridor in Karnataka" loading="lazy"><span class="img-num">02</span><div class="gallery-overlay"><span>Devotee Consultation</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/temple/gallery-evening-aarti.jpg' %}" alt="Hands lighting a traditional brass oil lamp" loading="lazy"><span class="img-num">03</span><div class="gallery-overlay"><span>Evening Aarti</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/temple/pooja-essentials-flatlay.jpeg' %}" alt="A flat lay of pooja essentials — coconut, banana, flowers, kumkum and incense" loading="lazy"><span class="img-num">04</span><div class="gallery-overlay"><span>Pooja Essentials</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/temple/devotee-consultation.jpg' %}" alt="The ancient Shore Temple at Mahabalipuram under a blue sky" loading="lazy"><span class="img-num">05</span><div class="gallery-overlay"><span>Temple Heritage</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/opt/Agama Guidance.jpg' %}" alt="Hands examining an ancient handwritten Sanskrit manuscript" loading="lazy"><span class="img-num">06</span><div class="gallery-overlay"><span>Agama Study</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/temple/gallery-traditional-thali.jpg' %}" alt="An ornate decorated puja thali with diya and offerings" loading="lazy"><span class="img-num">07</span><div class="gallery-overlay"><span>Traditional Thali</span><i class="fa-solid fa-expand"></i></div></div>
+      <div class="gallery-item"><img src="{% static 'images/opt/Home Poojas & Sanskars.jpeg' %}" alt="A home altar with a carved wooden Ganesh, diya and brass items" loading="lazy"><span class="img-num">08</span><div class="gallery-overlay"><span>Home Altar</span><i class="fa-solid fa-expand"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Testimonials ===================== -->
+<section class="bg-white" id="testimonials">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Trusted by Devotees, Temples <span class="amp">&amp;</span> Priests</h2>
+    </div>
+
+    <div class="testimonial-slider reveal">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"SLV Temple Consultancy made our Satyanarayana Pooja booking simple and hassle-free. The priest arrived on time and performed every ritual with complete devotion."</p>
+          <div class="t-author">
+            <span class="t-avatar">RK</span>
+            <span class="t-author-info"><strong>Ramesh Kumar</strong><span>Bengaluru</span></span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"We received excellent guidance for our temple renovation and Kumbhabhisheka. Their knowledge of Agama tradition was genuinely impressive from day one."</p>
+          <div class="t-author">
+            <span class="t-avatar">LT</span>
+            <span class="t-author-info"><strong>Lakshmi Temple Trust</strong><span>Mysuru</span></span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="quote">"The booking process was easy, and the priest explained every step of the ritual beautifully. We are truly grateful for such a thoughtful, respectful service."</p>
+          <div class="t-author">
+            <span class="t-avatar">S<span class="amp">&amp;</span>F</span>
+            <span class="t-author-info"><strong>Sowmya <span class="amp">&amp;</span> Family</strong><span>Hyderabad</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="bg-beige" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-images reveal">
+      <div class="faq-img-1"><img src="{% static 'images/temple/temple-services-projects.jpg' %}" alt="Temple courtyard with the SLV Consultancy mission notebook" loading="lazy"><span class="img-num">01</span></div>
+      <div class="faq-img-2"><img src="{% static 'images/opt/logo.jpg' %}" alt="SLV Temple Consultancy logo" loading="lazy"><span class="img-num">02</span></div>
+    </div>
+
+    <div class="faq-content reveal reveal-delay-1">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2 style="margin-bottom:30px;">Common Questions About Our Services</h2>
+
+      <div class="faq-accordion" id="faqAccordion">
+        <div class="accordion-item active">
+          <button class="accordion-btn" aria-expanded="true">How can I book a pooja?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel" style="max-height:200px;"><p>Reach out via call, WhatsApp or the contact form with your preferred pooja, date, time, location and language — our team confirms every detail and coordinates a verified priest for you.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Are all priests verified?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel"><p>Yes. Every priest registered with SLV Temple Consultancy is verified for qualifications, experience and traditional knowledge before being assigned to any devotee or temple.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">What services does SLV Temple Consultancy provide?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel"><p>Home poojas and sanskars, homas and yagas, temple consultancy and projects, Agama guidance, priest training, and priest network placement — all under one roof.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">How do I pay for a booked service?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel"><p>Once your booking is confirmed by our team, we'll share simple, convenient payment options — UPI, bank transfer or cash — no hidden charges.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">Do you serve areas outside Karnataka?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel"><p>Yes. While we're based in Bengaluru, our priest network and consultancy services extend across India — share your location and we'll coordinate accordingly.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" aria-expanded="false">How are priests matched to my requirement?<i class="fa-solid fa-plus"></i></button>
+          <div class="accordion-panel"><p>We consider your language, region, tradition and the specific ritual to match you with the most suitable verified priest from our network.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Contact ===================== -->
+<section class="bg-white" id="contact">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Ready to Book a Pooja or Plan a Temple Project?</h2>
+      <p>Reach out for verified priest bookings, temple consultancy, or Agama guidance — our team responds promptly across India.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Contact Details</h3>
+        <div class="contact-item">
+          <span class="icon-circle"><i class="fa-solid fa-phone"></i></span>
+          <div><p>Call Us 24/7</p><a href="tel:+918919929627">+91 89199 29627</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-circle"><i class="fa-solid fa-envelope"></i></span>
+          <div><p>Email Us</p><a href="mailto:naraharihari30@gmail.com">naraharihari30@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-circle"><i class="fa-solid fa-location-dot"></i></span>
+          <div><p>Visit Us</p><strong>Lakshmi Venkateswara Swamy Temple, GPR Grand Layout, Chandapura, Bengaluru, Karnataka 560099</strong></div>
+        </div>
+        <div class="contact-item">
+          <span class="icon-circle"><i class="fa-solid fa-clock"></i></span>
+          <div><p>Working Hours</p><strong>Mon – Sun, 7:00 AM – 9:00 PM</strong></div>
+        </div>
+
+        <div class="contact-map">
+          <iframe src="https://maps.google.com/maps?q=Chandapura%2C%20Bengaluru%2C%20Karnataka&t=&z=13&ie=UTF8&iwloc=&output=embed" title="Map to SLV Temple Consultancy, Chandapura, Bengaluru" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="contact-form-box reveal reveal-delay-1">
+        <form id="contactForm" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <input type="text" id="name" name="name" placeholder=" " data-required required>
+              <label for="name">Full Name</label>
+              <span class="field-error">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <input type="tel" id="phone" name="phone" placeholder=" " data-required required>
+              <label for="phone">Phone Number</label>
+              <span class="field-error">Please enter a valid phone number.</span>
+            </div>
+          </div>
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder=" " data-required required>
+            <label for="email">Email Address</label>
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+          <div class="field select-filled">
+            <select id="service" name="service" data-required required>
+              <option value="Home Poojas & Sanskars">Home Poojas &amp; Sanskars</option>
+              <option value="Homas & Yagas">Homas &amp; Yagas</option>
+              <option value="Temple Services & Projects">Temple Services &amp; Projects</option>
+              <option value="Agama Guidance">Agama Guidance</option>
+              <option value="Priest Training">Priest Training</option>
+              <option value="Priest Network">Priest Network</option>
+            </select>
+            <label for="service">Service Required</label>
+          </div>
+          <div class="field">
+            <textarea id="message" name="message" placeholder=" " data-required required></textarea>
+            <label for="message">Your Message</label>
+            <span class="field-error">Please tell us a little about your requirement.</span>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Send Message</button>
+          <p class="form-note">Submitting opens your email app with the details pre-filled to naraharihari30@gmail.com.</p>
+          <div class="form-success" id="formSuccess"><i class="fa-solid fa-circle-check"></i> Thank you — your email app should now be open. We'll respond shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="footer-logo">
+          <img src="{% static 'images/opt/logo.jpg' %}" alt="SLV Temple Consultancy logo">
+          <strong>SLV Temple Consultancy</strong>
+        </a>
+        <p>Dedicated to connecting temples, priests and devotees through trusted spiritual services, home poojas, temple consultancy and authentic religious guidance across India.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Home Poojas &amp; Sanskars</a></li>
+          <li><a href="#services">Homas &amp; Yagas</a></li>
+          <li><a href="#services">Temple Services &amp; Projects</a></li>
+          <li><a href="#services">Agama Guidance</a></li>
+          <li><a href="#services">Priest Training</a></li>
+          <li><a href="#services">Priest Network</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links footer-contact-links">
+          <li><a href="tel:+918919929627"><i class="fa-solid fa-phone"></i><span>+91 89199 29627</span></a></li>
+          <li><a href="mailto:naraharihari30@gmail.com"><i class="fa-solid fa-envelope"></i><span>naraharihari30@gmail.com</span></a></li>
+          <li><a href="#contact"><i class="fa-solid fa-location-dot"></i><span>Lakshmi Venkateswara Swamy Temple, GPR Grand Layout, Chandapura, Bengaluru, Karnataka 560099</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 SLV Temple Consultancy &amp; Priest Services. All Rights Reserved.</p>
+      <p> <a href="#home">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== Lightbox ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+  <img src="" alt="">
+  <button class="lightbox-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<script src="{% static 'js/landing.js' %}"></script>
+</body>
+</html>

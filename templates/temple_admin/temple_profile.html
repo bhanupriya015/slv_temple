@@ -1,0 +1,41 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Temple Profile — Temple Admin Portal{% endblock %}
+{% block page_title %}Temple Profile{% endblock %}
+
+{% block content %}
+
+<div class="ta-card">
+  <div class="ta-detail-media" style="aspect-ratio:21/9;"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="{{ temple.name }}"></div>
+  <div class="ta-card-pad" style="text-align:center;">
+    <h2 class="ta-mb-0">{{ temple.name }}</h2>
+    {% if temple.status == "approved" %}<span class="ta-verified" style="margin-top:6px;"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Verified Temple</span>{% endif %}
+  </div>
+</div>
+
+<div class="ta-section" style="margin-top:20px;">
+  <div class="ta-card ta-card-pad">
+    <h3>Edit Temple Details</h3>
+    <form method="post" style="margin-top:12px;">
+      {% csrf_token %}
+      <div class="ta-form-row">
+        <div class="ta-field"><input type="text" name="name" placeholder=" " value="{{ temple.name }}" required><label>Temple Name</label></div>
+      </div>
+      <div class="ta-form-row ta-form-row--2">
+        <div class="ta-field"><input type="text" name="deity" placeholder=" " value="{{ temple.deity }}"><label>Presiding Deity</label></div>
+        <div class="ta-field"><input type="text" name="contact_number" placeholder=" " value="{{ temple.contact_number }}"><label>Contact Number</label></div>
+      </div>
+      <div class="ta-form-row">
+        <div class="ta-field"><input type="text" name="location" placeholder=" " value="{{ temple.location }}" required><label>Location</label></div>
+      </div>
+      <div class="ta-form-row">
+        <div class="ta-field"><textarea name="description" placeholder=" ">{{ temple.description }}</textarea><label>Description</label></div>
+      </div>
+      <div class="ta-btn-row">
+        <button type="submit" class="ta-btn ta-btn--primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

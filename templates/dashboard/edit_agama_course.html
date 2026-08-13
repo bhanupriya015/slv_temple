@@ -1,0 +1,340 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Edit {{ course.name }}{% endblock %}
+
+{% block breadcrumb %}
+
+<span class="breadcrumb-item">
+    <a href="{% url 'base:dashboard' %}">
+        Dashboard
+    </a>
+</span>
+
+<span class="breadcrumb-sep">/</span>
+
+<span class="breadcrumb-item">
+    <a href="{% url 'base:agama' %}">
+        Agama Courses
+    </a>
+</span>
+
+<span class="breadcrumb-sep">/</span>
+
+<span class="breadcrumb-item">
+    Edit Course
+</span>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div class="page-header-left">
+
+        <h1 class="page-title">
+            Edit Agama Course
+        </h1>
+
+        <p class="page-subtitle">
+            Update course details, pricing and training information.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div
+    class="service-card"
+    style="max-width:850px;"
+>
+
+    <div class="service-card-body">
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="premium-form"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Course Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-input"
+                    value="{{ course.name }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Fee (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="price"
+                    class="form-input"
+                    value="{{ course.price }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DURATION -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Duration
+                </label>
+
+                <input
+                    type="text"
+                    name="duration"
+                    class="form-input"
+                    value="{{ course.duration }}"
+                    placeholder="e.g. 8 weeks"
+                >
+
+            </div>
+
+
+            <!-- FORMAT -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Format
+                </label>
+
+                <select
+                    name="course_format"
+                    class="form-input"
+                >
+
+                    <option
+                        value="online"
+                        {% if course.course_format == "online" %}
+                            selected
+                        {% endif %}
+                    >
+                        Online
+                    </option>
+
+                    <option
+                        value="in_person"
+                        {% if course.course_format == "in_person" %}
+                            selected
+                        {% endif %}
+                    >
+                        In-Person
+                    </option>
+
+                    <option
+                        value="hybrid"
+                        {% if course.course_format == "hybrid" %}
+                            selected
+                        {% endif %}
+                    >
+                        Hybrid
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TRAINER -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Trainer
+                </label>
+
+                <input
+                    type="text"
+                    name="trainer"
+                    class="form-input"
+                    value="{{ course.trainer }}"
+                    placeholder="e.g. Acharya Venkatesh"
+                >
+
+            </div>
+
+
+            <!-- ICON -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Icon
+                </label>
+
+                <input
+                    type="text"
+                    name="icon"
+                    class="form-input"
+                    value="{{ course.icon|default:'📖' }}"
+                >
+
+            </div>
+
+
+            <!-- CURRENT IMAGE -->
+
+            {% if course.image %}
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Current Image
+                </label>
+
+                <div>
+
+                    <img
+                        src="{{ course.image.url }}"
+                        alt="{{ course.name }}"
+                        style="
+                            width:220px;
+                            height:140px;
+                            object-fit:cover;
+                            border-radius:12px;
+                            display:block;
+                        "
+                    >
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- NEW IMAGE -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Change Image
+                </label>
+
+                <input
+                    type="file"
+                    name="image"
+                    class="form-input"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    class="form-input form-textarea"
+                    rows="5"
+                    placeholder="Detailed course description..."
+                >{{ course.description }}</textarea>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="form-group">
+
+                <label
+                    class="form-label"
+                    style="display:flex;align-items:center;gap:10px;"
+                >
+
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        {% if course.is_active %}
+                            checked
+                        {% endif %}
+                    >
+
+                    Course is Active
+
+                </label>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div
+                style="
+                    display:flex;
+                    gap:12px;
+                    margin-top:25px;
+                    flex-wrap:wrap;
+                "
+            >
+
+                <a
+                    href="{% url 'base:agama' %}"
+                    class="btn btn-outline"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

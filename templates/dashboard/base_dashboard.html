@@ -1,0 +1,847 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} — SLV Temple Consultancy</title>
+  <meta name="description"
+    content="{% block meta_description %}SLV Temple Consultancy Enterprise Admin Dashboard{% endblock %}">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Marcellus&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Super Admin Dashboard CSS -->
+  <link rel="stylesheet" href="{% static 'css/superadmin.css' %}">
+  
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+<style>
+
+  :root{
+    --maroon-deep:  #5A0E1B;
+    --maroon:       #7A1526;
+    --maroon-soft:  #F6E9E9;
+    --gold:         #C9A24B;
+    --gold-bright:  #E8C878;
+    --gold-tint:    #F8EFDA;
+    --ivory:        #FBF5E9;
+    --ivory-card:   #FFFCF5;
+    --ink:          #2B1B13;
+    --ink-soft:     #6B5A4C;
+    --ink-faint:    #8F7C6E;
+    --line:         #EDE2C9;
+    --ok:           #2F6B4F;
+    --ok-tint:      #E6F2EC;
+    --warn:         #B0323B;
+    --warn-tint:    #FDF0EE;
+    --sidebar-w:    250px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    min-height:100vh;
+  }
+
+  a{ text-decoration:none; color:inherit; }
+
+ 
+  /* ---- List-page specific ---- */
+
+  .page-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+    margin-bottom:22px;
+  }
+  .page-eyebrow{
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:6px;
+  }
+  .page-title{ font-family:'Marcellus', serif; font-size:26px; color:var(--ink); }
+  .page-count{ font-size:13px; color:var(--ink-soft); margin-top:4px; }
+
+  .search-form{ display:flex; gap:10px; }
+  .search-form .search-input{
+    width:260px; max-width:60vw;
+    padding:10px 14px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fff;
+    font-family:'Poppins', sans-serif;
+    font-size:13px;
+    color:var(--ink);
+    outline:none;
+    transition:.2s ease;
+  }
+  .search-form .search-input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,75,0.16); }
+  .search-form .search-btn{
+    padding:10px 18px;
+    border-radius:9px;
+    border:1px solid var(--maroon-deep);
+    background:var(--maroon-deep);
+    color:var(--gold-bright);
+    font-family:'Poppins', sans-serif;
+    font-size:13px; font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+  }
+  .search-form .search-btn:hover{ background:var(--maroon); }
+  .clear-link{
+    align-self:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-decoration:underline;
+  }
+
+  .list-panel{
+    background:var(--ivory-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+
+  .table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+  .table{ width:100%; border-collapse:collapse; }
+  .table thead th{
+    text-align:left; font-size:11px; letter-spacing:0.6px; text-transform:uppercase;
+    color:var(--ink-faint); font-weight:600;
+    padding:16px 22px;
+    background:var(--maroon-soft);
+    border-bottom:1px solid var(--line);
+  }
+  .table tbody td{
+    padding:15px 22px;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+    vertical-align:middle;
+  }
+  .table tbody tr:last-child td{ border-bottom:none; }
+  .table tbody tr{ transition: background .15s ease; }
+  .table tbody tr:hover{ background:#FBF6E9; }
+
+  .cell-person{ display:flex; align-items:center; gap:12px; }
+  .cell-avatar{
+    width:38px; height:38px; border-radius:9px; flex-shrink:0;
+    background:linear-gradient(155deg, var(--gold-tint), #EFDCB0);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--maroon-deep); font-family:'Marcellus', serif; font-size:13.5px;
+    border:1px solid var(--gold);
+  }
+  .cell-name{ font-weight:600; color:var(--ink); }
+  .cell-sub{ font-size:11.5px; color:var(--ink-soft); margin-top:1px; }
+
+  .status-tag{
+    display:inline-block;
+    font-size:10.5px; font-weight:600;
+    padding:3px 10px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .status-tag.ok{ background:var(--ok-tint); color:var(--ok); }
+  .status-tag.warn{ background:var(--warn-tint); color:var(--warn); }
+  .status-tag.role{ background:var(--gold-tint); color:var(--maroon-deep); border:1px solid var(--gold); }
+  .status-tag.pending{ background:var(--gold-tint); color:var(--maroon-deep); border:1px solid var(--gold); }
+  .status-tag.hold{ background:var(--line); color:var(--ink-soft); }
+
+  .empty-state{
+    text-align:center;
+    padding:70px 20px;
+    color:var(--ink-soft);
+  }
+  .empty-state .icon{
+    width:52px; height:52px; margin:0 auto 16px;
+    border-radius:50%;
+    background:var(--gold-tint);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .empty-state .icon svg{ width:24px; height:24px; stroke:var(--maroon-deep); fill:none; stroke-width:1.6; }
+  .empty-state .title{ font-family:'Marcellus', serif; font-size:16px; color:var(--ink); margin-bottom:4px; }
+  .empty-state .sub{ font-size:13px; }
+
+  .pagination{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    padding:20px 22px;
+    border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .page-link{
+    min-width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 10px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:#fff;
+    font-size:12.5px; font-weight:600;
+    color:var(--ink-soft);
+    transition:.15s ease;
+  }
+  .page-link:hover{ border-color:var(--gold); color:var(--maroon-deep); }
+  .page-link.current{
+    background:var(--maroon-deep); border-color:var(--maroon-deep); color:var(--gold-bright);
+  }
+  .page-link.disabled{ opacity:0.4; pointer-events:none; }
+  .page-ellipsis{ color:var(--ink-faint); font-size:12.5px; padding:0 4px; }
+
+  /* Responsive table -> stacked cards on small screens */
+  @media (max-width:780px){
+    .sidebar{ transform:translateX(-100%); }
+    .main{ margin-left:0; }
+    .content{ padding:20px 16px 48px; }
+
+    .table thead{ display:none; }
+    .table, .table tbody, .table tbody tr, .table tbody td{ display:block; width:100%; }
+    .table tbody tr{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .table tbody td{
+      border:none;
+      padding:6px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      text-align:right;
+    }
+    .table tbody td::before{
+      content: attr(data-label);
+      font-size:10.5px;
+      letter-spacing:0.5px;
+      text-transform:uppercase;
+      color:var(--ink-faint);
+      font-weight:600;
+      text-align:left;
+    }
+    .cell-person{ justify-content:flex-end; }
+    .page-head{ align-items:stretch; }
+    .search-form .search-input{ width:100%; max-width:none; }
+  }
+
+</style>
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══ SHELL ═══ -->
+  <div class="dash-shell">
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Desktop collapse toggle -->
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <!-- ═══ BRAND LOGO ═══ -->
+      <a href="{% url 'base:dashboard' %}" class="sidebar-brand" style="cursor:pointer;">
+        <div class="sidebar-brand-logo-wrap">
+          <img src="{% static 'images/logo.jpeg' %}" alt="SLV Logo" class="sidebar-brand-logo">
+        </div>
+        <div class="sidebar-brand-text">
+          <div class="sidebar-brand-name">SLV Temple<br>Consultancy</div>
+          <div class="sidebar-brand-sub">Management Suite</div>
+        </div>
+      </a>
+
+      <!-- ═══ SCROLLABLE NAV ═══ -->
+      <div class="sidebar-nav-scroll">
+
+        <!-- ── PLATFORM ADMIN (Superuser) ── -->
+        {% if request.user.is_superuser %}
+        <div class="nav-section">
+          <div class="nav-label">Platform</div>
+          <a href="{% url 'base:dashboard' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            data-tooltip="Overview">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg></span>
+            <span class="nav-item-label">Overview</span>
+          </a>
+          <a href="{% url 'base:temples' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'temples' %}active{% endif %}"
+            data-tooltip="Temples">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M4 21V10l8-6 8 6v11" />
+                <path d="M9 21v-6h6v6" />
+              </svg></span>
+            <span class="nav-item-label">Temples</span>
+          </a>
+          <a href="{% url 'base:priests' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'priests' %}active{% endif %}"
+            data-tooltip="Priests">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="4" />
+                <path d="M5.5 21a7 7 0 0 1 13 0" />
+                <path d="M12 11v4" />
+              </svg></span>
+            <span class="nav-item-label">Priests</span>
+            <span class="nav-badge">6</span>
+          </a>
+          <a href="{% url 'base:devotees' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'devotees' %}active{% endif %}"
+            data-tooltip="Devotees">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></span>
+            <span class="nav-item-label">Devotees</span>
+          </a>
+          <a href="{% url 'base:bookings' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'bookings' %}active{% endif %}"
+            data-tooltip="Bookings">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">Bookings</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Services</div>
+          <a href="{% url 'base:poojas' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'poojas' %}active{% endif %}"
+            data-tooltip="Poojas">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0 0 20" />
+                <path d="M12 2c2 4 4 6 4 10s-2 6-4 8" />
+                <path d="M12 2c-2 4-4 6-4 10s2 6 4 8" />
+                <path d="M2 12h20" />
+              </svg></span>
+            <span class="nav-item-label">Poojas</span>
+          </a>
+          <a href="{% url 'base:hire_priest' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'hire_priest' %}active{% endif %}"
+            data-tooltip="Hire Priest">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="4" />
+                <path d="M5.5 21a7 7 0 0 1 13 0" />
+                <path d="M20 11l2 2-4 4" />
+              </svg></span>
+            <span class="nav-item-label">Hire Priest</span>
+          </a>
+          <a href="{% url 'base:homas' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'homas' %}active{% endif %}"
+            data-tooltip="Homas & Yagnas">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2C8 6 6 9 6 13a6 6 0 0 0 12 0c0-4-2-7-6-11z" />
+                <path d="M9 17c0 1.5 1 3 3 3s3-1.5 3-3" />
+              </svg></span>
+            <span class="nav-item-label">Homas & Yagnas</span>
+          </a>
+          <a href="{% url 'base:samskaras' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'samskaras' %}active{% endif %}"
+            data-tooltip="Samskaras">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <path d="M9 22V12h6v10" />
+              </svg></span>
+            <span class="nav-item-label">Samskaras</span>
+          </a>
+          <a href="{% url 'base:agama' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'agama' %}active{% endif %}"
+            data-tooltip="Agama Courses">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg></span>
+            <span class="nav-item-label">Agama Courses</span>
+          </a>
+          <a href="{% url 'base:consultancy' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'consultancy' %}active{% endif %}"
+            data-tooltip="Consultancy">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg></span>
+            <span class="nav-item-label">Consultancy</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Finance</div>
+          <a href="{% url 'base:payments' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'payments' %}active{% endif %}"
+            data-tooltip="Payments">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">Payments</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">System</div>
+          <a href="{% url 'base:notifications' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}"
+            data-tooltip="Notifications">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg></span>
+            <span class="nav-item-label">Notifications</span>
+            {% if nav_unread_notification_count %}<span class="nav-badge">{{ nav_unread_notification_count }}</span>{% endif %}
+          </a>
+        </div>
+        {% endif %}
+
+        <!-- ── TEMPLE ADMIN ── -->
+        {% with role=request.user.profile.role %}
+        {% if role == 'temple_admin' %}
+        <div class="nav-section">
+          <div class="nav-label">My Temple</div>
+          <a href="{% url 'base:dashboard' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            data-tooltip="Overview">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg></span>
+            <span class="nav-item-label">Overview</span>
+          </a>
+          <a href="{% url 'base:bookings' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'bookings' %}active{% endif %}"
+            data-tooltip="Bookings">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">Bookings</span>
+          </a>
+          <a href="{% url 'base:priests' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'priests' %}active{% endif %}"
+            data-tooltip="Priests">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="4" />
+                <path d="M5.5 21a7 7 0 0 1 13 0" />
+              </svg></span>
+            <span class="nav-item-label">My Priests</span>
+          </a>
+          <a href="{% url 'base:poojas' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'poojas' %}active{% endif %}"
+            data-tooltip="Poojas">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0 0 20" />
+                <path d="M2 12h20" />
+              </svg></span>
+            <span class="nav-item-label">Poojas</span>
+          </a>
+          <a href="{% url 'base:payments' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'payments' %}active{% endif %}"
+            data-tooltip="Payments">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">Payments</span>
+          </a>
+        </div>
+        {% endif %}
+
+        <!-- ── PRIEST ── -->
+        {% if role == 'priest' %}
+        <div class="nav-section">
+          <div class="nav-label">My Work</div>
+          <a href="{% url 'base:dashboard' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            data-tooltip="Overview">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg></span>
+            <span class="nav-item-label">Overview</span>
+          </a>
+          <a href="{% url 'base:bookings' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'bookings' %}active{% endif %}"
+            data-tooltip="My Bookings">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">My Bookings</span>
+          </a>
+          <a href="{% url 'base:payments' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'payments' %}active{% endif %}"
+            data-tooltip="Earnings">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">Earnings</span>
+          </a>
+        </div>
+        {% endif %}
+
+        <!-- ── DEVOTEE ── -->
+        {% if role == 'devotee' %}
+        <div class="nav-section">
+          <div class="nav-label">My Account</div>
+          <a href="{% url 'base:dashboard' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            data-tooltip="Overview">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg></span>
+            <span class="nav-item-label">Overview</span>
+          </a>
+          <a href="{% url 'base:bookings' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'bookings' %}active{% endif %}"
+            data-tooltip="My Bookings">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg></span>
+            <span class="nav-item-label">My Bookings</span>
+          </a>
+          <a href="{% url 'base:poojas' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'poojas' %}active{% endif %}"
+            data-tooltip="Book Pooja">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0 0 20" />
+                <path d="M2 12h20" />
+              </svg></span>
+            <span class="nav-item-label">Book Pooja</span>
+          </a>
+          <a href="{% url 'base:hire_priest' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'hire_priest' %}active{% endif %}"
+            data-tooltip="Hire Priest">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="7" r="4" />
+                <path d="M5.5 21a7 7 0 0 1 13 0" />
+              </svg></span>
+            <span class="nav-item-label">Hire Priest</span>
+          </a>
+          <a href="{% url 'base:temples' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'temples' %}active{% endif %}"
+            data-tooltip="Find Temples">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M4 21V10l8-6 8 6v11" />
+                <path d="M9 21v-6h6v6" />
+              </svg></span>
+            <span class="nav-item-label">Find Temples</span>
+          </a>
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- ── COMMON: Account ── -->
+        <div class="nav-section">
+          <div class="nav-label">Account</div>
+          <a href="{% url 'base:profile' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}"
+            data-tooltip="Profile">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></span>
+            <span class="nav-item-label">Profile</span>
+          </a>
+          <a href="{% url 'base:admin_chat_list' %}"
+            class="nav-item {% if request.resolver_match.url_name == 'admin_chat_list' or request.resolver_match.url_name == 'admin_chat_detail' %}active{% endif %}"
+            data-tooltip="Support Chat">
+            <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg></span>
+            <span class="nav-item-label">Support Chat</span>
+          </a>
+        </div>
+
+      </div><!-- /sidebar-nav-scroll -->
+
+      <!-- ═══ SIDEBAR FOOTER ═══ -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">{% if request.user.first_name %}{{ request.user.first_name|first|upper }}{% else %}{{ request.user.username|first|upper }}{% endif %}</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+            <div class="sidebar-user-role">
+              {% if request.user.is_superuser %}Super Admin
+              {% else %}{{ request.user.profile.get_role_display|default:"User" }}{% endif %}
+            </div>
+          </div>
+        </div>
+        <a href="{% url 'base:logout' %}" class="nav-item sidebar-logout" data-tooltip="Sign Out">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg></span>
+          <span class="nav-item-label">Sign Out</span>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <div class="dash-main" id="dashMain">
+
+      <!-- ═══ TOP BAR ═══ -->
+      <header class="topbar">
+        <!-- Left: Mobile Hamburger + Breadcrumb -->
+        <div class="topbar-left">
+          <!-- Mobile menu toggle -->
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Breadcrumb (desktop only) -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'base:dashboard' %}" class="breadcrumb-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                style="width:14px;height:14px;display:inline;vertical-align:-2px">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+              SLV
+            </a>
+            <span class="breadcrumb-sep">/</span>
+            {% block breadcrumb %}
+            <a href="{% url 'base:dashboard' %}" class="breadcrumb-item">Dashboard</a>
+            {% endblock %}
+          </nav>
+
+          <!-- Global Search (desktop only) -->
+          <div class="topbar-search">
+            <svg class="search-icon" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" class="search-input" id="globalSearch" placeholder="Search anything... (Ctrl+K)"
+              autocomplete="off" aria-label="Global search">
+            <div class="search-dropdown" id="searchDropdown">
+              <div class="search-result-group">
+                <div class="search-result-label">Temples</div>
+                <div class="search-result-item">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 21V10l8-6 8 6v11" />
+                  </svg>
+                  <div>
+                    <div class="search-result-text">Sri Venkateswara Temple</div>
+                    <div class="search-result-sub">Tirupati, Andhra Pradesh</div>
+                  </div>
+                </div>
+              </div>
+              <div class="search-result-group">
+                <div class="search-result-label">Priests</div>
+                <div class="search-result-item">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M5.5 21a7 7 0 0 1 13 0" />
+                  </svg>
+                  <div>
+                    <div class="search-result-text">Pandit Ramesh Sharma</div>
+                    <div class="search-result-sub">Vedic Rituals · Verified</div>
+                  </div>
+                </div>
+              </div>
+              <div class="divider" style="margin:6px 0"></div>
+              <div class="search-result-item"
+                style="justify-content:center;color:var(--gold-deep);font-size:12.5px;font-weight:600;">
+                View all results →
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Center: Logo -->
+        <a href="{% url 'base:dashboard' %}" class="mobile-topbar-logo">
+          <img src="{% static 'images/logo.jpeg' %}" alt="SLV Logo" class="mobile-logo-img">
+        </a>
+
+        <!-- Right: Actions -->
+        <div class="topbar-right">
+          <!-- Date Badge (desktop only) -->
+          <div class="date-badge">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="currentDate">Loading…</span>
+          </div>
+
+          <!-- Notifications -->
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            {% if nav_unread_notification_count %}<span class="notif-dot"></span>{% endif %}
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div class="profile-dropdown-wrap" id="profileDropdownWrap">
+            <div class="profile-trigger" data-dropdown id="profileTrigger">
+              <div class="profile-avatar" style="flex-shrink:0;">{% if request.user.first_name %}{{ request.user.first_name|first|upper }}{% else %}{{ request.user.username|first|upper }}{% endif %}</div>
+              <div class="profile-info" style="display:none;flex-direction:column;min-width:0;overflow:hidden;"
+                id="profileInfoText">
+                <div class="profile-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+                <div class="profile-role">{% if request.user.is_superuser %}Super Admin{% else %}{{ request.user.profile.get_role_display|default:"User" }}{% endif %}</div>
+              </div>
+              <svg class="profile-caret" viewBox="0 0 24 24" style="flex-shrink:0;">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <div class="profile-dropdown-menu">
+              <a href="{% url 'base:profile' %}" class="dropdown-item">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                My Profile
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="{% url 'base:logout' %}" class="dropdown-item danger">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══ CONTENT ═══ -->
+      <main class="dash-content">
+
+        <!-- Flash Messages -->
+        {% if messages %}
+        {% for message in messages %}
+        <div class="flash-message {{ message.tags }}" data-auto-dismiss role="alert">
+          {% if message.tags == 'success' %}
+          <svg viewBox="0 0 24 24">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          {% elif message.tags == 'error' %}
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="15" y1="9" x2="9" y2="15" />
+            <line x1="9" y1="9" x2="15" y2="15" />
+          </svg>
+          {% elif message.tags == 'warning' %}
+          <svg viewBox="0 0 24 24">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          {% else %}
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          {% endif %}
+          <span class="flash-text">{{ message }}</span>
+          <button class="flash-close" aria-label="Dismiss">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+      </main>
+
+    </div><!-- /dash-main -->
+  </div><!-- /dash-shell -->
+
+  <!-- ═══ NOTIFICATION PANEL ═══ -->
+  <div class="notif-panel" id="notifPanel" role="complementary" aria-label="Notifications">
+    <div class="notif-header">
+      <span class="notif-title">Notifications</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="notif-count">{{ nav_unread_notification_count }}</span>
+      </div>
+    </div>
+
+    <div class="notif-list">
+      {% for n in nav_recent_notifications %}
+      <div class="notif-item {% if not n.is_read %}unread{% endif %}">
+        <div class="notif-icon {% if not n.is_read %}gold{% endif %}">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+        <div class="notif-text">
+          <div class="notif-msg"><strong>{{ n.title }}</strong> — {{ n.message }}</div>
+          <div class="notif-time">{{ n.created_at|timesince }} ago</div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="notif-item" style="text-align:center;color:var(--ink-faint);padding:20px;">No notifications yet.</div>
+      {% endfor %}
+    </div>
+
+    <div class="notif-footer">
+      <a href="{% url 'base:notifications' %}">View all notifications</a>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST STACK ═══ -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Dashboard JS -->
+  <script src="{% static 'js/superadmin.js' %}"></script>
+  <script>lucide.createIcons();</script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

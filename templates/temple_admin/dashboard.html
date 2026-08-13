@@ -1,0 +1,95 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Dashboard — Temple Admin Portal{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-greeting">Good Day, {{ request.user.first_name|default:request.user.username }} <span>🙏</span></div>
+  <div class="ta-greeting-sub">{% now "l, j F Y" %} · Here's what's happening at your temple today</div>
+
+  <div class="ta-temple-card">
+    <span class="ta-temple-card-icon"><img src="{% static 'images/temple/temple-ceremony.jpg' %}" alt="{{ temple.name }}"></span>
+    <div class="ta-temple-card-body">
+      <strong>{{ temple.name }}</strong>
+      <span>{{ temple.location }}</span>
+    </div>
+    <span class="ta-verified"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Verified</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-stat-grid">
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+    <span class="ta-stat-value">{{ pending_requirements_count }}</span>
+    <span class="ta-stat-label">Pending Priest Requests</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <span class="ta-stat-value">{{ accepted_requirements_count }}</span>
+    <span class="ta-stat-label">Accepted / Confirmed</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+    <span class="ta-stat-value">{{ total_requirements_count }}</span>
+    <span class="ta-stat-label">Total Requirements</span>
+  </div>
+  <div class="ta-stat-card">
+    <span class="ta-stat-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.35A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+    <span class="ta-stat-value">{{ consultancy_requests_count }}</span>
+    <span class="ta-stat-label">Consultancy Requests</span>
+  </div>
+</div>
+
+<!-- ═══ PRIEST REQUIREMENTS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Priest Requirements</h3><a href="{% url 'base:temple_admin_priest_requests' %}">See all</a></div>
+
+  <div style="display:flex; flex-direction:column; gap:14px;">
+    {% for requirement in requirements %}
+    <a href="{% url 'base:temple_admin_priest_request_detail' requirement.pk %}" class="ta-req-card">
+      <div class="ta-req-card-head">
+        <div>
+          <h4>{{ requirement.service_name }}</h4>
+          <span class="ta-cat-tag ta-cat-tag--{{ requirement.category }}" style="margin-top:4px;">{{ requirement.get_category_display }}</span>
+        </div>
+        <span class="ta-badge ta-badge--{{ requirement.status }}">{{ requirement.get_status_display }}</span>
+      </div>
+      <div class="ta-req-card-meta">
+        <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> {{ requirement.required_date }}, {{ requirement.required_time|default:"—" }}</span>
+        <span><svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4M4 11h16M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg> {{ requirement.language|default:"Any language" }}</span>
+      </div>
+      <div class="ta-req-card-foot">
+        <span class="ta-req-priest-count">{{ requirement.priests_needed }} Priest{{ requirement.priests_needed|pluralize }} Needed</span>
+        <span class="ta-btn ta-btn--outline ta-btn--sm">View Request</span>
+      </div>
+    </a>
+    {% empty %}
+    <div class="ta-card ta-card-pad" style="text-align:center; color:var(--ink-soft);">No priest requirements yet. <a href="{% url 'base:temple_admin_priest_requirements' %}">Create one →</a></div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ═══ CONSULTANCY REQUESTS ═══ -->
+<div class="ta-section">
+  <div class="ta-section-head"><h3>Recent Consultancy Requests</h3><a href="{% url 'base:temple_admin_consultancy' %}">See all</a></div>
+  <div class="ta-card ta-card-pad">
+    {% for request_item in consultancy_requests %}
+    <div class="ta-action-row">
+      <span class="ta-action-icon ta-action-icon--info"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.35A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg></span>
+      <div class="ta-action-body">
+        <strong>#{{ request_item.booking_id }}</strong>
+        <span>{{ request_item.notes|truncatechars:60 }}</span>
+      </div>
+      <span class="ta-action-arrow">{{ request_item.get_status_display }}</span>
+    </div>
+    {% empty %}
+    <p style="color:var(--ink-soft);">No consultancy requests yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

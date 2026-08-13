@@ -1,0 +1,117 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Booking #{{ booking.booking_id }} — Priest Portal{% endblock %}
+{% block page_title %}Booking Details{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader">
+    <a href="{% url 'base:priest_bookings' %}" class="pr-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div>
+      <h1>{{ booking.display_name }}</h1>
+      <p>#{{ booking.booking_id }}</p>
+    </div>
+    <span class="pr-badge {% if booking.status == 'assigned' %}pr-badge--upcoming{% else %}pr-badge--{{ booking.status }}{% endif %}" style="margin-left:auto;">{{ booking.get_status_display }}</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-detail-grid">
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <!-- Service (exact booked service + relevant image) -->
+    <div class="pr-card">
+      <div class="pr-detail-media">
+        {% if booking.service.image %}<img src="{{ booking.service.image.url }}" alt="{{ booking.service.name }}">
+        {% elif booking.samskara.image %}<img src="{{ booking.samskara.image.url }}" alt="{{ booking.samskara.name }}">
+        {% else %}<img src="{% static 'images/1.png' %}" alt="Booking">{% endif %}
+      </div>
+      <div class="pr-card-pad" style="padding-top:16px;">
+        {% if booking.service %}<span class="pr-cat-tag pr-cat-tag--{{ booking.service.category }}">{{ booking.service.get_category_display }}</span>{% endif %}
+        <h3 style="margin-top:8px;">{{ booking.display_name }}</h3>
+        <p class="pr-text-muted pr-mb-0" style="font-size:0.9rem;">{% if booking.service %}{{ booking.service.short_description }}{% elif booking.samskara %}{{ booking.samskara.description }}{% endif %}</p>
+      </div>
+    </div>
+
+    <!-- Status timeline -->
+    <div class="pr-card pr-card-pad">
+      <h3>Booking Status</h3>
+      <div class="pr-timeline" style="margin-top:14px;">
+        <div class="pr-timeline-item is-complete">
+          <span class="pr-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="pr-timeline-content"><strong>Booking Received</strong><span>{{ booking.created_at|date:"d M Y, g:i A" }}</span></div>
+        </div>
+        <div class="pr-timeline-item {% if booking.status == 'assigned' or booking.status == 'completed' %}is-complete{% elif booking.status == 'cancelled' %}{% else %}is-current{% endif %}">
+          <span class="pr-timeline-marker"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="pr-timeline-content"><strong>Accepted</strong><span>{% if booking.status == 'assigned' or booking.status == 'completed' %}{{ booking.updated_at|date:"d M Y, g:i A" }} by you{% elif booking.status == 'cancelled' %}Rejected{% else %}Pending{% endif %}</span></div>
+        </div>
+        <div class="pr-timeline-item {% if booking.status == 'completed' %}is-complete{% endif %}">
+          <span class="pr-timeline-marker"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <div class="pr-timeline-content"><strong>Completed</strong><span>{% if booking.status == 'completed' %}{{ booking.updated_at|date:"d M Y, g:i A" }}{% else %}Pending{% endif %}</span></div>
+        </div>
+      </div>
+      {% if booking.status == "cancelled" and booking.notes %}
+      <p class="pr-text-muted" style="margin-top:12px; font-size:0.85rem;">{{ booking.notes }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Devotee details -->
+    <div class="pr-card pr-card-pad">
+      <h3>Devotee Details</h3>
+      <div class="pr-person-row" style="margin-top:14px;">
+        <span class="pr-person-avatar">{{ booking.user.first_name|first|upper|default:booking.user.username|first|upper }}</span>
+        <div style="flex:1;">
+          <strong>{{ booking.user.get_full_name|default:booking.user.username }}</strong>
+          <span>Booked on {{ booking.created_at|date:"d M Y" }}</span>
+        </div>
+        {% if booking.contact %}<a href="tel:{{ booking.contact }}" class="pr-btn pr-btn--outline pr-btn--sm">Call</a>{% endif %}
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="pr-card pr-card-pad">
+      <h3>Location</h3>
+      <p class="pr-mb-0" style="margin-top:8px;">{{ booking.address }}</p>
+    </div>
+
+  </div>
+
+  <!-- Booking summary + actions -->
+  <div>
+    <div class="pr-card pr-card-pad" style="position:sticky; top:calc(var(--pr-topbar-h) + 16px);">
+      <h3>Booking Summary</h3>
+      <div class="pr-info-row"><span>Booking ID</span><span>#{{ booking.booking_id }}</span></div>
+      <div class="pr-info-row"><span>Service</span><span>{{ booking.display_name }}</span></div>
+      {% if booking.service %}<div class="pr-info-row"><span>Category</span><span>{{ booking.service.get_category_display }}</span></div>{% endif %}
+      <div class="pr-info-row"><span>Date &amp; Time</span><span>{{ booking.date }}, {{ booking.time_slot|default:"—" }}</span></div>
+      <div class="pr-info-row"><span>Language</span><span>{{ booking.language|default:"—" }}</span></div>
+      <div class="pr-info-row"><span>Pooja Items</span><span>{{ booking.pooja_items|default:"—" }}</span></div>
+      <div class="pr-info-row"><span>Amount</span><span>₹{{ booking.amount }}</span></div>
+      <div class="pr-info-row"><span>Payment</span><span>{{ booking.payment_method|default:"—" }} — {{ booking.get_payment_status_display }}</span></div>
+      <div class="pr-info-row"><span>Status</span><span>{{ booking.get_status_display }}</span></div>
+
+      <div class="pr-btn-row" style="margin-top:20px; flex-direction:column; align-items:stretch;">
+        {% if booking.status == "pending" or booking.status == "confirmed" %}
+        <form method="post" action="{% url 'base:priest_accept_booking' booking.booking_id %}">
+          {% csrf_token %}
+          <button type="submit" class="pr-btn pr-btn--success pr-btn--block">Accept Booking</button>
+        </form>
+        {% endif %}
+        {% if booking.contact %}<a href="tel:{{ booking.contact }}" class="pr-btn pr-btn--outline pr-btn--block">Contact Devotee</a>{% endif %}
+        {% if booking.status == "pending" or booking.status == "confirmed" or booking.status == "assigned" %}
+        <form method="post" action="{% url 'base:priest_reject_booking' booking.booking_id %}" onsubmit="return confirm('Reject this booking?');">
+          {% csrf_token %}
+          <input type="text" name="rejection_reason" placeholder="Reason for rejection (optional)" class="pr-input" style="margin-bottom:8px;width:100%;">
+          <button type="submit" class="pr-btn pr-btn--danger pr-btn--block">Reject Booking</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "temple_admin/base.html" %}
+{% load static %}
+{% block title %}Notifications — Temple Admin Portal{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+
+{% block app_header %}
+<div class="ta-page-header">
+  <div class="ta-subheader ta-flex--between" style="justify-content:space-between;">
+    <h1 class="ta-mb-0">Notifications</h1>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="ta-card ta-card-pad">
+  {% for n in notifications %}
+  <div class="ta-notif-item {% if not n.is_read %}is-unread{% endif %}">
+    <span class="ta-notif-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+    <div class="ta-notif-body">
+      <strong>{{ n.title }}</strong>
+      <span>{{ n.message }}</span>
+      <span class="ta-notif-time">{{ n.created_at|timesince }} ago</span>
+    </div>
+  </div>
+  {% empty %}
+  <p class="ta-text-muted">No notifications yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}{{ service.name }} — Priest Portal{% endblock %}
+{% block page_title %}Service Details{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader">
+    <a href="{% url 'base:priest_services' %}" class="pr-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+    <div><h1>{{ service.name }}</h1><p>{{ service.get_category_display }} · {% if service.is_active %}Active{% else %}Inactive{% endif %}</p></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-detail-grid">
+  <div style="display:flex; flex-direction:column; gap:16px;">
+
+    <div class="pr-card">
+      <div class="pr-detail-media">
+        {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}">{% else %}<img src="{% static 'images/1.png' %}" alt="{{ service.name }}">{% endif %}
+      </div>
+    </div>
+
+    <div class="pr-card pr-card-pad">
+      <h3>Service Details</h3>
+      <div class="pr-info-row"><span>Service Name</span><span>{{ service.name }}</span></div>
+      <div class="pr-info-row"><span>Category</span><span>{{ service.get_category_display }}</span></div>
+      <div class="pr-info-row"><span>Duration</span><span>{{ service.duration }}</span></div>
+      <div class="pr-info-row"><span>Price</span><span>₹{{ service.price }}</span></div>
+      <div class="pr-info-row"><span>Languages</span><span>{{ service.languages }}</span></div>
+      <div class="pr-info-row"><span>Location</span><span>{% if service.home_service %}Home Service{% endif %}{% if service.home_service and service.temple_service %} &amp; {% endif %}{% if service.temple_service %}Temple Service{% endif %}</span></div>
+      <p class="pr-text-muted" style="margin-top:12px;">{{ service.description }}</p>
+    </div>
+
+  </div>
+
+  <div>
+    <div class="pr-card pr-card-pad">
+      <h3>Status</h3>
+      <div class="pr-list-row">
+        <span class="pr-list-row-label">Visible to Devotees</span>
+        <span class="pr-badge {% if service.is_active %}pr-badge--completed{% else %}pr-badge--cancelled{% endif %}">{% if service.is_active %}Active{% else %}Inactive{% endif %}</span>
+      </div>
+      <p class="pr-text-muted" style="margin-top:12px; font-size:0.82rem;">This is a platform-wide service managed by SLV Consultancy. Contact the Super Admin to request changes.</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

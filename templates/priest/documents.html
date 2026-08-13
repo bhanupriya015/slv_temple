@@ -1,0 +1,62 @@
+{% extends "priest/base.html" %}
+{% load static %}
+{% block title %}Documents — Priest Portal{% endblock %}
+{% block page_title %}Documents{% endblock %}
+
+{% block app_header %}
+<div class="pr-page-header">
+  <div class="pr-subheader"><h1>Documents</h1></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="pr-card pr-card-pad">
+  {% for document in documents %}
+  <div class="pr-doc-item">
+    <span class="pr-doc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+    <div class="pr-doc-body">
+      <strong>{{ document.get_document_type_display }}</strong>
+      <span>Submitted {{ document.uploaded_at|date:"d M Y" }}</span>
+    </div>
+    <span class="pr-doc-status pr-doc-status--{% if document.status == 'verified' %}verified{% elif document.status == 'rejected' %}rejected{% else %}pending{% endif %}">
+      {% if document.status == "verified" %}<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>{% endif %}
+      {{ document.get_status_display }}
+    </span>
+    <form method="post" action="{% url 'base:priest_delete_document' document.pk %}" onsubmit="return confirm('Remove this document?');" style="margin-left:10px;">
+      {% csrf_token %}
+      <button type="submit" style="border:none;background:none;cursor:pointer;color:var(--error,#b0323b);" aria-label="Remove document">✕</button>
+    </form>
+  </div>
+  {% empty %}
+  <p class="pr-text-muted">No documents uploaded yet.</p>
+  {% endfor %}
+</div>
+
+<div class="pr-section" style="margin-top:20px;">
+  <div class="pr-card pr-card-pad">
+    <h3>Upload New Document</h3>
+    <form method="post" enctype="multipart/form-data" style="margin-top:12px;">
+      {% csrf_token %}
+      <div class="pr-field" style="margin-bottom:12px;">
+        <select name="document_type" class="has-value">
+          <option value="qualification">Qualification Certificate</option>
+          <option value="identity">Identity Document (Aadhaar)</option>
+          <option value="agama_certificate">Agama Training Certificate</option>
+          <option value="other">Other Document</option>
+        </select>
+        <label>Document Type</label>
+      </div>
+      <div class="pr-upload">
+        <input type="file" name="document" required>
+        <svg viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><polyline points="7 9 12 4 17 9"/><line x1="12" y1="4" x2="12" y2="16"/></svg>
+        <div><strong data-pr-upload-text>Click to upload a document</strong></div>
+      </div>
+      <div class="pr-btn-row" style="margin-top:14px;">
+        <button type="submit" class="pr-btn pr-btn--primary">Upload Document</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

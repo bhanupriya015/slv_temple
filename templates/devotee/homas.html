@@ -1,0 +1,60 @@
+{% extends "devotee/base.html" %}
+{% load static %}
+{% block title %}Homas &amp; Yagnas — SLV Consultancy{% endblock %}
+
+{% block app_header %}
+<div class="dv-app-header">
+  <div class="dv-container">
+    <div class="dv-subheader">
+      <a href="{% url 'base:devotee_services' %}" class="dv-subheader-back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+      <div>
+        <h1>Homas &amp; Yagnas</h1>
+        <p>Sacred fire rituals performed by verified priests</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<section class="dv-section-app" style="padding-top:4px;">
+  <div class="dv-container">
+    {% if services %}
+    <div class="dv-homa-grid">
+
+      {% for service in services %}
+      <a href="{% url 'base:devotee_book_pooja' %}?flow=homa&service_id={{ service.pk }}" class="dv-homa-card dv-reveal">
+        <div class="dv-homa-card-media">
+          {% if service.image %}
+            <img src="{{ service.image.url }}" alt="{{ service.name }}">
+          {% else %}
+            <img src="{% static 'images/temple/homa-fire-ceremony.jpg' %}" alt="{{ service.name }}">
+          {% endif %}
+          <span class="dv-homa-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2c2 4-2 5-2 8a2 2 0 0 0 4 0c1 2 0 4-2 6-3-1-6-4-6-8 0-3 3-4 6-6z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="dv-homa-card-body">
+          <h4>{{ service.name }}</h4>
+          <div class="dv-homa-card-meta">
+            <span>{{ service.duration }}</span>
+            <span class="dv-homa-card-price">From ₹{{ service.price }}</span>
+          </div>
+          <p>{{ service.short_description }}</p>
+        </div>
+      </a>
+      {% endfor %}
+
+    </div>
+    {% else %}
+    <div class="dv-empty-state dv-reveal">
+      <p class="dv-text-muted">No homas or yagnas are listed right now. Please check back soon.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
